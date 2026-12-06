@@ -1,22 +1,34 @@
-# Alates CMS — Collaborative Content Ecosystem
+<p align="center">
+  <img src="./site/assets/alates-logo.jpg" alt="Alates CMS Logo" width="110" />
+</p>
 
-**One Colony. Infinite Possibilities.**
+<h1 align="center">Alates CMS</h1>
+<p align="center">
+  <strong>Collaborative Content Ecosystem — One Colony. Infinite Possibilities.</strong>
+</p>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-ea580c.svg)](./LICENSE)
-[![Go Version](https://img.shields.io/badge/Go-1.22%2B-00ADD8?logo=go&logoColor=white)](https://go.dev/)
-[![GitHub Stars](https://img.shields.io/github/stars/triandi30/alates?style=flat&color=0f2421)](https://github.com/triandi30/alates/stargazers)
-[![GitHub Last Commit](https://img.shields.io/github/last-commit/triandi30/alates?color=0369a1)](https://github.com/triandi30/alates/commits/main)
-[![Active Installations](https://img.shields.io/endpoint?url=https://alates.org/api/telemetry/badge)](https://alates.org/#statistik)
+<p align="center">
+  <a href="https://github.com/triandi30/alates/releases/latest"><img src="https://img.shields.io/github/v/release/triandi30/alates?color=3858e9" alt="Latest Release"></a>
+  <a href="https://github.com/triandi30/alates/releases"><img src="https://img.shields.io/github/downloads/triandi30/alates/total?color=e86c1a" alt="Total Downloads"></a>
+  <a href="https://github.com/triandi30/alates/stargazers"><img src="https://img.shields.io/github/stars/triandi30/alates?color=0f2421" alt="GitHub Stars"></a>
+  <a href="https://go.dev/"><img src="https://img.shields.io/badge/Go-1.22%2B-00ADD8?logo=go&logoColor=white" alt="Go Version"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License MIT"></a>
+  <a href="https://alates.org/#stats"><img src="https://img.shields.io/endpoint?url=https://alates.org/api/telemetry/badge" alt="Active Installations"></a>
+</p>
 
 **Alates** is an open-source, WordPress-inspired content management system written in **Go** and compiled into a **single self-contained executable binary**. It includes an embedded SQLite database, the **Alates Sayap** drag-and-drop visual page builder with **self-hosted TinyMCE 6**, **SEO Pro**, configurable **Ad Slots & Sidebar Widgets**, and **5 flagship industry themes** with live demos before activation.
 
-Official showcase & live telemetry dashboard: **[alates.org](https://alates.org)**
+<p align="center">
+  <img src="./site/assets/demos/hero-conseil.jpg" alt="Alates Conseil BizPro Showcase" width="760" />
+</p>
+
+Official website & live showcase: **[alates.org](https://alates.org)**
 
 ---
 
 ## Key Features
 
-- **5-Minute Setup Wizard (`/install`)**: First-run guided setup for administrator account creation, site title, branding, and optional starter content.
+- **5-Minute Setup Wizard (`/install`)**: Guided first-run setup for administrator account creation, site title, branding, and optional starter content.
 - **Alates Sayap Visual Page Builder + TinyMCE 6**:
   - Elementor-style drag-and-drop block workspace with **Content / Style / Advanced** tabs, **Navigator Layer Tree**, **Undo/Redo**, **Templates Library**, and live **Desktop / Tablet / Mobile** viewport switching.
   - Bundled self-hosted **TinyMCE 6** rich editor with full multi-row wrapped toolbars exposed directly without collapsed menus.
@@ -27,7 +39,7 @@ Official showcase & live telemetry dashboard: **[alates.org](https://alates.org)
   - **Korpora Enterprise** (*Enterprise & Financial Institutions*)
   - **Akademika Edu Pro** (*Universities & Research Institutes*)
   - **Starter Suite**: *Modern SaaS*, *Minimalist Studio*, and *Editorial Press* — all previewable via **Live Demo** before activation and supporting one-click demo layout import.
-- **Monetization Widgets, Ad Slots & Sidebar Menus**: Manage `728x90` header leaderboards, `300x250` sidebar ad promos, post-bottom banners, custom AdSense/HTML snippets, dynamic sidebar menus, categories, and recent post lists.
+- **Monetization Widgets, Ad Slots & Sidebar Menus**: Manage `728x90` header leaderboards, `300x250` sidebar ad promos, post-bottom banners, custom AdSense/HTML snippets, sidebar navigation menus, categories, and recent article feeds.
 - **Alates SEO Pro**: Real-time Google SERP snippet preview, Schema.org JSON-LD output, Open Graph metadata, focus keyword scoring, plus automatic `/sitemap.xml` and `/robots.txt`.
 - **Headless REST API**: Public JSON endpoints at `/api/v1/site`, `/api/v1/posts`, and `/api/v1/pages`.
 - **Usage Statistics & Privacy-First Telemetry**: Built-in anonymous installation counter and theme/OS adoption analytics with full opt-out support.
@@ -36,19 +48,39 @@ Official showcase & live telemetry dashboard: **[alates.org](https://alates.org)
 
 ## Quick Start
 
-### Option 1: One-Line Installer (Linux / macOS)
+### Option 1: One-Line Installer (Downloads Pre-Built Binary Automatically)
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/triandi30/alates/main/install.sh | bash
+cd alates && ./bin/alates
 ```
 
-### Option 2: Clone & Build From Source (Go 1.22+)
+### Option 2: Direct Pre-Built Binary Downloads (`v1.0.0`)
+
+Download the standalone binary for your server directly from **[GitHub Releases](https://github.com/triandi30/alates/releases/latest)**:
+
+| Platform | Binary Asset |
+|---|---|
+| Linux x86_64 | `alates-linux-amd64` |
+| Linux ARM64 | `alates-linux-arm64` |
+| macOS Apple Silicon | `alates-darwin-arm64` |
+| macOS Intel | `alates-darwin-amd64` |
+| Windows x86_64 | `alates-windows-amd64.exe` |
+
+### Option 3: Build From Source (Go 1.22+)
 
 ```bash
 git clone https://github.com/triandi30/alates.git
 cd alates
 CGO_ENABLED=0 go build -ldflags="-s -w" -o bin/alates ./cmd/alates
 ./bin/alates
+```
+
+### Option 4: Docker
+
+```bash
+docker build -t alates-cms .
+docker run -d -p 8080:8080 -v alates_data:/data alates-cms
 ```
 
 Once running, open in your browser:
@@ -72,7 +104,7 @@ To help track ecosystem adoption when Alates is installed and run in production,
 - `GET /api/telemetry/stats` — Returns JSON summary (`total_installations`, `active_30d`, `active_24h`, `by_theme`, `by_os`)
 - `GET /api/telemetry/badge` — Returns Shields.io endpoint JSON for live repository badges
 
-Live community metrics are published at **[https://alates.org/#statistik](https://alates.org/#statistik)**, and GitHub repository traffic/clones/stars are tracked directly under this repository's **Insights → Traffic** tab.
+Live community metrics are published at **[https://alates.org/#stats](https://alates.org/#stats)**, and GitHub repository traffic/clones/stars are tracked directly under this repository's **Insights → Traffic** tab.
 
 ### How to Opt Out
 Disable anonymous telemetry at any time via either:

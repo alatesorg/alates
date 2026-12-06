@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /telemetry_store/
+
+Sitemap: https://alates.org/sitemap.xml
