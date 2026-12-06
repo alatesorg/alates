@@ -244,13 +244,13 @@ CGO_ENABLED=0 go build -ldflags="-s -w" -o bin/alates ./cmd/alates
       <div class="al-container">
         <div class="al-sec-head">
           <h2>Statistik Penggunaan Ekosistem Alates</h2>
-          <p>Data telemetri anonim langsung dari instalasi aktif Alates CMS (tanpa domain pribadi, IP, atau data sensitif — dapat dinonaktifkan kapan saja).</p>
+          <p>Pantau adopsi instalasi aktif Alates CMS, distribusi tema, sistem operasi server, dan aktivitas repositori GitHub secara real-time.</p>
         </div>
         <div class="al-stats-grid">
           <div class="al-stat-card"><div class="al-stat-val" id="stTotal">&mdash;</div><div class="al-stat-lbl">Total Instalasi Unik</div></div>
           <div class="al-stat-card"><div class="al-stat-val" id="st30d">&mdash;</div><div class="al-stat-lbl">Aktif (30 Hari Terakhir)</div></div>
-          <div class="al-stat-card"><div class="al-stat-val" id="st24h">&mdash;</div><div class="al-stat-lbl">Aktif (24 Jam Terakhir)</div></div>
           <div class="al-stat-card"><div class="al-stat-val" id="stContent">&mdash;</div><div class="al-stat-lbl">Halaman &amp; Artikel Diterbitkan</div></div>
+          <div class="al-stat-card"><div class="al-stat-val" id="stGhStars">&mdash;</div><div class="al-stat-lbl">GitHub Stars (<span id="stGhForks">0</span> forks)</div></div>
         </div>
         <div class="al-stats-break">
           <div class="al-break-card">
@@ -258,8 +258,11 @@ CGO_ENABLED=0 go build -ldflags="-s -w" -o bin/alates ./cmd/alates
             <div id="stThemes" style="color:var(--al-muted);font-size:13.5px;">Memuat statistik tema...</div>
           </div>
           <div class="al-break-card">
-            <h3>Sistem Operasi Server</h3>
+            <h3>Sistem Operasi Server &amp; Telemetri</h3>
             <div id="stOS" style="color:var(--al-muted);font-size:13.5px;">Memuat statistik platform...</div>
+            <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--al-border);font-size:12.5px;color:var(--al-muted);">
+              Endpoint publik: <code>GET /api/telemetry/stats</code> &bull; Opt-out via <code>-no-telemetry</code> atau Admin Settings.
+            </div>
           </div>
         </div>
       </div>
@@ -405,17 +408,25 @@ CGO_ENABLED=0 go build -ldflags="-s -w" -o bin/alates ./cmd/alates
         const st = await res.json();
         document.getElementById('stTotal').textContent = st.total_installations ?? 0;
         document.getElementById('st30d').textContent = st.active_30d ?? 0;
-        document.getElementById('st24h').textContent = st.active_24h ?? 0;
         document.getElementById('stContent').textContent = (st.total_posts || 0) + (st.total_pages || 0);
-        renderBars('stThemes', st.by_theme, 'Belum ada laporan instalasi aktif — jadilah pengguna pertama dari GitHub.');
+        renderBars('stThemes', st.by_theme, 'Belum ada laporan instalasi aktif — instalasi pertama dari GitHub akan otomatis tercatat di sini.');
         renderBars('stOS', st.by_os, 'Menunggu ping telemetri anonim pertama.');
       } catch (_) {
         document.getElementById('stTotal').textContent = '0';
         document.getElementById('st30d').textContent = '0';
-        document.getElementById('st24h').textContent = '0';
         document.getElementById('stContent').textContent = '0';
         document.getElementById('stThemes').textContent = 'Statistik live aktif otomatis setelah server Alates mengirimkan ping anonim pertama.';
         document.getElementById('stOS').textContent = 'Endpoint API: /api/telemetry/stats';
+      }
+      try {
+        const ghRes = await fetch('https://api.github.com/repos/triandi30/alates');
+        if (ghRes.ok) {
+          const gh = await ghRes.json();
+          document.getElementById('stGhStars').textContent = gh.stargazers_count ?? 0;
+          document.getElementById('stGhForks').textContent = gh.forks_count ?? 0;
+        }
+      } catch (_) {
+        document.getElementById('stGhStars').textContent = '0';
       }
     })();
   </script>

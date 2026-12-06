@@ -97,11 +97,12 @@ window.GP = (() => {
           <h3>At a Glance</h3>
           <p><strong>Active Theme:</strong> ${esc(me.settings.active_theme)}</p>
           <p><strong>Homepage Mode:</strong> ${esc(me.settings.homepage_mode === 'page' ? 'Static Page (Drag & Drop)' : 'Latest Posts')}</p>
-          <p><strong>Headless JSON API:</strong> <code>/api/v1/posts</code> &bull; <code>/api/v1/pages</code></p>
+          <p><strong>Usage Telemetry:</strong> ${me.settings.telemetry_disabled ? 'Disabled (Opted Out)' : 'Active (Anonymous Heartbeat)'}</p>
+          <p><strong>Headless &amp; Stats API:</strong> <code>/api/v1/posts</code> &bull; <code>/api/telemetry/stats</code></p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;">
             <a href="#themes" class="gp-btn gp-btn-secondary gp-btn-sm">Customize Theme</a>
             <a href="#menus" class="gp-btn gp-btn-secondary gp-btn-sm">Edit Menus</a>
-            <a href="#plugins" class="gp-btn gp-btn-secondary gp-btn-sm">Manage Plugins</a>
+            <a href="#settings" class="gp-btn gp-btn-secondary gp-btn-sm">Telemetry &amp; Settings</a>
           </div>
         </div>
       </div>
