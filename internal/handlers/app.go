@@ -129,18 +129,20 @@ func (s *Server) Routes() http.Handler {
 
 	mux.HandleFunc("GET /api/contact", s.requireAdminAPI(s.handleAPIListContacts))
 
-	// SEO / Crawlers
+	// SEO / Crawlers / Feeds
 	mux.HandleFunc("GET /sitemap.xml", s.handleSitemap)
 	mux.HandleFunc("GET /robots.txt", s.handleRobots)
+	mux.HandleFunc("GET /feed", s.handleRSSFeed)
+	mux.HandleFunc("GET /rss.xml", s.handleRSSFeed)
 
-	// Public Frontend
-	mux.HandleFunc("GET /blog", s.handleBlogArchive)
-	mux.HandleFunc("GET /category/{slug}", s.handleCategoryArchive)
-	mux.HandleFunc("GET /post/{slug}", s.handleSinglePost)
-	mux.HandleFunc("GET /{slug}", s.handleSinglePage)
-	mux.HandleFunc("GET /", s.handleHome)
+	// Public Frontend (respects Maintenance Mode when active)
+	mux.HandleFunc("GET /blog", s.withMaintenanceCheck(s.handleBlogArchive))
+	mux.HandleFunc("GET /category/{slug}", s.withMaintenanceCheck(s.handleCategoryArchive))
+	mux.HandleFunc("GET /post/{slug}", s.withMaintenanceCheck(s.handleSinglePost))
+	mux.HandleFunc("GET /{slug}", s.withMaintenanceCheck(s.handleSinglePage))
+	mux.HandleFunc("GET /", s.withMaintenanceCheck(s.handleHome))
 
-	return mux
+	return s.withSecurityHeaders(mux)
 }
 
 func (s *Server) currentUser(r *http.Request) *models.User {

@@ -990,11 +990,17 @@ func (s *Store) ApplyThemeDemo(themeSlug string, authorID int64) (*models.Conten
 // GetActivePlugins returns a map of pluginSlug -> bool.
 func (s *Store) GetActivePlugins() (map[string]bool, error) {
 	res := map[string]bool{
-		"sayap":    true,
-		"seo-sitemap":  true,
-		"reading-time": true,
-		"contact-form": true,
-		"custom-css":   true,
+		"sayap":             true,
+		"seo-sitemap":       true,
+		"reading-time":      true,
+		"contact-form":      true,
+		"custom-css":        true,
+		"social-share":      true,
+		"table-of-contents": true,
+		"code-highlight":    true,
+		"rss-feed":          true,
+		"security-headers":  true,
+		"maintenance-mode":  false,
 	}
 	raw, ok, err := s.GetOption("active_plugins")
 	if err != nil || !ok || raw == "" {
@@ -1039,11 +1045,17 @@ func (s *Store) InstallSite(siteTitle, tagline, username, email, password string
 		return nil, err
 	}
 	_ = s.SaveActivePlugins(map[string]bool{
-		"sayap":    true,
-		"seo-sitemap":  true,
-		"reading-time": true,
-		"contact-form": true,
-		"custom-css":   true,
+		"sayap":             true,
+		"seo-sitemap":       true,
+		"reading-time":      true,
+		"contact-form":      true,
+		"custom-css":        true,
+		"social-share":      true,
+		"table-of-contents": true,
+		"code-highlight":    true,
+		"rss-feed":          true,
+		"security-headers":  true,
+		"maintenance-mode":  false,
 	})
 
 	if installDemo {

@@ -46,6 +46,24 @@ Official website & live showcase: **[alates.org](https://alates.org)**
 
 ---
 
+## 11 Free Built-In WordPress-Equivalent Plugins
+
+All plugins ship compiled into Alates under the MIT license—no paid Pro upgrades or third-party PHP dependencies required:
+
+| Slug | Plugin | WordPress Equivalent | Default |
+| :--- | :--- | :--- | :--- |
+| `sayap` | **Sayap Visual Builder** | Gutenberg / Elementor | Active |
+| `seo-sitemap` | **SEO Pro & Sitemaps** | Yoast SEO / Rank Math | Active |
+| `rss-feed` | **RSS 2.0 Feed** (`/feed`, `/rss.xml`) | WordPress Core Feeds | Active |
+| `social-share` | **Social Share** (X, LinkedIn, WhatsApp, Copy) | Shared Counts / AddToAny | Active |
+| `table-of-contents` | **Table of Contents** (H2/H3 jump links) | Easy Table of Contents | Active |
+| `code-highlight` | **Code Highlight** (`<pre>` & `<code>` styling) | SyntaxHighlighter Evolved | Active |
+| `contact-form` | **Contact Form & Submissions Inbox** | Contact Form 7 / WPForms | Active |
+| `reading-time` | **Reading Time Estimator** | Reading Time WP | Active |
+| `custom-css` | **Custom CSS Customizer** | Simple Custom CSS | Active |
+| `security-headers` | **Security Hardening Headers** | Wordfence / Security Headers | Active |
+| `maintenance-mode` | **Maintenance Mode** (HTTP 503 for guests) | WP Maintenance Mode | Off (toggleable) |
+
 ## Quick Start
 
 ### Option 1: One-Line Installer (Downloads Pre-Built Binary Automatically)
