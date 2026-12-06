@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO_SLUG="${ALATES_REPO_SLUG:-triandi30/alates}"
+REPO_SLUG="${ALATES_REPO_SLUG:-alatesorg/alates}"
 INSTALL_DIR="${ALATES_DIR:-alates}"
 
 echo "==> Alates CMS Installer (https://alates.org)"

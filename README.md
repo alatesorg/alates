@@ -8,9 +8,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/triandi30/alates/releases/latest"><img src="https://img.shields.io/github/v/release/triandi30/alates?color=3858e9" alt="Latest Release"></a>
-  <a href="https://github.com/triandi30/alates/releases"><img src="https://img.shields.io/github/downloads/triandi30/alates/total?color=e86c1a" alt="Total Downloads"></a>
-  <a href="https://github.com/triandi30/alates/stargazers"><img src="https://img.shields.io/github/stars/triandi30/alates?color=0f2421" alt="GitHub Stars"></a>
+  <a href="https://github.com/alatesorg/alates/releases/latest"><img src="https://img.shields.io/github/v/release/alatesorg/alates?color=3858e9" alt="Latest Release"></a>
+  <a href="https://github.com/alatesorg/alates/releases"><img src="https://img.shields.io/github/downloads/alatesorg/alates/total?color=e86c1a" alt="Total Downloads"></a>
+  <a href="https://github.com/alatesorg/alates/stargazers"><img src="https://img.shields.io/github/stars/alatesorg/alates?color=0f2421" alt="GitHub Stars"></a>
   <a href="https://go.dev/"><img src="https://img.shields.io/badge/Go-1.22%2B-00ADD8?logo=go&logoColor=white" alt="Go Version"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License MIT"></a>
   <a href="https://alates.org/#stats"><img src="https://img.shields.io/endpoint?url=https://alates.org/api/telemetry/badge" alt="Active Installations"></a>
@@ -70,13 +70,13 @@ All plugins ship compiled into Alates under the MIT license—no paid upgrades o
 ### Option 1: One-Line Installer (Downloads Pre-Built Binary Automatically)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/triandi30/alates/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/alatesorg/alates/main/install.sh | bash
 cd alates && ./bin/alates
 ```
 
 ### Option 2: Direct Pre-Built Binary Downloads (`v1.0.0`)
 
-Download the standalone binary for your server directly from **[GitHub Releases](https://github.com/triandi30/alates/releases/latest)**:
+Download the standalone binary for your server directly from **[GitHub Releases](https://github.com/alatesorg/alates/releases/latest)**:
 
 | Platform | Binary Asset |
 |---|---|
@@ -89,7 +89,7 @@ Download the standalone binary for your server directly from **[GitHub Releases]
 ### Option 3: Build From Source (Go 1.22+)
 
 ```bash
-git clone https://github.com/triandi30/alates.git
+git clone https://github.com/alatesorg/alates.git
 cd alates
 CGO_ENABLED=0 go build -ldflags="-s -w" -o bin/alates ./cmd/alates
 ./bin/alates

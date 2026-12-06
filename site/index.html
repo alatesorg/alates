@@ -26,7 +26,7 @@
     "softwareVersion": "1.0.0",
     "license": "https://opensource.org/licenses/MIT",
     "url": "https://alates.org/",
-    "downloadUrl": "https://github.com/triandi30/alates/releases/latest",
+    "downloadUrl": "https://github.com/alatesorg/alates/releases/latest",
     "description": "Independent open-source Go CMS with embedded SQLite, Sayap + TinyMCE 6 visual builder, Claude Studio AI, Radar SEO, and 5 flagship themes.",
     "offers": {
       "@type": "Offer",
@@ -44,7 +44,7 @@
 <body>
   <div class="al-top-strip">
     <span>Alates CMS 1.0 Open Source (MIT) — Single Go binary with Sayap Visual Builder, TinyMCE 6 &amp; SEO Pro.</span>
-    <a href="https://github.com/triandi30/alates" target="_blank" rel="noopener">Explore on GitHub &rarr;</a>
+    <a href="https://github.com/alatesorg/alates" target="_blank" rel="noopener">Explore on GitHub &rarr;</a>
   </div>
 
   <header class="al-header">
@@ -60,7 +60,7 @@
         <a href="#stats">Statistics</a>
         <a href="#install">Install</a>
         <a href="#editions">Editions</a>
-        <a href="https://github.com/triandi30/alates" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/alatesorg/alates" target="_blank" rel="noopener">GitHub</a>
       </nav>
       <div class="al-header-cta">
         <a href="/register" class="al-btn al-btn-outline al-btn-sm">Free Subdomain</a>
@@ -380,8 +380,8 @@
             The complete Go source code, self-hosted TinyMCE assets, and all themes are published under the MIT License on GitHub. Run the one-line installer or build from source, then open <code>/install</code> in your browser.
           </p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <a href="https://github.com/triandi30/alates" target="_blank" rel="noopener" class="al-btn al-btn-dark">View on GitHub</a>
-            <a href="https://github.com/triandi30/alates/archive/refs/heads/main.zip" class="al-btn al-btn-outline">Download ZIP</a>
+            <a href="https://github.com/alatesorg/alates" target="_blank" rel="noopener" class="al-btn al-btn-dark">View on GitHub</a>
+            <a href="https://github.com/alatesorg/alates/archive/refs/heads/main.zip" class="al-btn al-btn-outline">Download ZIP</a>
           </div>
         </div>
 
@@ -395,7 +395,7 @@
             <button type="button" class="al-copy-btn" onclick="copyInstall()">Copy</button>
           </div>
           <pre id="installCmd" class="al-code-body"># Install &amp; build directly from GitHub (Linux / macOS)
-curl -fsSL https://raw.githubusercontent.com/triandi30/alates/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/alatesorg/alates/main/install.sh | bash
 cd alates &amp;&amp; ./bin/alates</pre>
         </div>
       </div>
@@ -448,7 +448,7 @@ cd alates &amp;&amp; ./bin/alates</pre>
               <li>SEO Pro, XML Sitemap &amp; JSON-LD Schema</li>
               <li>Ad Banner Slots &amp; Sidebar Menu Widgets</li>
             </ul>
-            <a href="https://github.com/triandi30/alates" target="_blank" rel="noopener" class="al-btn al-btn-outline">Clone Repository</a>
+            <a href="https://github.com/alatesorg/alates" target="_blank" rel="noopener" class="al-btn al-btn-outline">Clone Repository</a>
           </div>
 
           <div class="al-plan highlight">
@@ -474,7 +474,7 @@ cd alates &amp;&amp; ./bin/alates</pre>
               <li>Role-based accounts &amp; Media Library</li>
               <li>Modular plugin hooks &amp; Custom CSS</li>
             </ul>
-            <a href="https://github.com/triandi30/alates#readme" target="_blank" rel="noopener" class="al-btn al-btn-outline">Read Documentation</a>
+            <a href="https://github.com/alatesorg/alates#readme" target="_blank" rel="noopener" class="al-btn al-btn-outline">Read Documentation</a>
           </div>
         </div>
       </div>
@@ -511,9 +511,9 @@ cd alates &amp;&amp; ./bin/alates</pre>
       </div>
       <div>
         <h4>Repository</h4>
-        <a href="https://github.com/triandi30/alates" target="_blank" rel="noopener">GitHub Source</a>
-        <a href="https://github.com/triandi30/alates/blob/main/install.sh" target="_blank" rel="noopener">install.sh Script</a>
-        <a href="https://github.com/triandi30/alates/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+        <a href="https://github.com/alatesorg/alates" target="_blank" rel="noopener">GitHub Source</a>
+        <a href="https://github.com/alatesorg/alates/blob/main/install.sh" target="_blank" rel="noopener">install.sh Script</a>
+        <a href="https://github.com/alatesorg/alates/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
       </div>
     </div>
     <div class="al-container al-footer-bottom">
@@ -538,9 +538,9 @@ cd alates &amp;&amp; ./bin/alates</pre>
 
   <script>
     const INSTALL_SNIPPETS = {
-      oneline: "# Install & build directly from GitHub (Linux / macOS)\ncurl -fsSL https://raw.githubusercontent.com/triandi30/alates/main/install.sh | bash\ncd alates && ./bin/alates",
-      manual: "# Clone repository and compile a standalone static binary\ngit clone https://github.com/triandi30/alates.git\ncd alates\nCGO_ENABLED=0 go build -ldflags=\"-s -w\" -o bin/alates ./cmd/alates\n./bin/alates",
-      docker: "# Build & run with persistent SQLite and uploads volume\ngit clone https://github.com/triandi30/alates.git && cd alates\ndocker build -t alates-cms .\ndocker run -d -p 8080:8080 -v alates_data:/data alates-cms"
+      oneline: "# Install & build directly from GitHub (Linux / macOS)\ncurl -fsSL https://raw.githubusercontent.com/alatesorg/alates/main/install.sh | bash\ncd alates && ./bin/alates",
+      manual: "# Clone repository and compile a standalone static binary\ngit clone https://github.com/alatesorg/alates.git\ncd alates\nCGO_ENABLED=0 go build -ldflags=\"-s -w\" -o bin/alates ./cmd/alates\n./bin/alates",
+      docker: "# Build & run with persistent SQLite and uploads volume\ngit clone https://github.com/alatesorg/alates.git && cd alates\ndocker build -t alates-cms .\ndocker run -d -p 8080:8080 -v alates_data:/data alates-cms"
     };
 
     function setInstallTab(key, btn) {
@@ -613,7 +613,7 @@ cd alates &amp;&amp; ./bin/alates</pre>
         document.getElementById('stOS').textContent = 'Telemetry API endpoint: /api/telemetry/stats';
       }
       try {
-        const ghRes = await fetch('https://api.github.com/repos/triandi30/alates');
+        const ghRes = await fetch('https://api.github.com/repos/alatesorg/alates');
         if (ghRes.ok) {
           const gh = await ghRes.json();
           document.getElementById('stGhStars').textContent = gh.stargazers_count ?? 0;

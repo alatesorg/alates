@@ -69,7 +69,7 @@ func main() {
 	footerMenu := []models.MenuItem{
 		{Label: "Home", URL: "/"},
 		{Label: "Themes", URL: "/#themes"},
-		{Label: "GitHub", URL: "https://github.com/triandi30/alates", Target: "_blank"},
+		{Label: "GitHub", URL: "https://github.com/alatesorg/alates", Target: "_blank"},
 	}
 
 	sidebarWidgets := []models.Widget{
