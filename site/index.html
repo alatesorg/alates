@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles.css?v=20261207">
 </head>
 <body>
   <div class="al-top-strip">
@@ -280,14 +280,10 @@
         <div class="al-sec-head" style="margin-bottom:28px;">
           <span class="al-eyebrow">100% Free Core Plugins · Zero Upsells</span>
           <h2>12 Native Plugins <span class="wp-serif">built right into core</span></h2>
-          <p>Visual page building, technical SEO, AI drafting, syndication, lead capture, security hardening, and site operations—all compiled natively at zero cost.</p>
-          <div class="al-plugins-trust">
-            <span class="al-plugins-trust-dot" aria-hidden="true"></span>
-            <span>All 12 modules included free under MIT License &middot; Toggleable via Admin or MCP</span>
-          </div>
+          <p>All visual building, AI drafting, SEO, RSS, lead capture, and security capabilities ship compiled under the MIT License—zero paid extensions required.</p>
         </div>
 
-        <div class="al-filter-bar" id="pluginsFilter" style="margin-bottom:32px;">
+        <div class="al-filter-bar" id="pluginsFilter" style="margin-bottom:34px;">
           <button type="button" class="al-filter-pill active" onclick="filterPlugins('all', this)">All Modules (12)</button>
           <button type="button" class="al-filter-pill" onclick="filterPlugins('design', this)">Builder &amp; AI</button>
           <button type="button" class="al-filter-pill" onclick="filterPlugins('growth', this)">SEO &amp; Growth</button>
@@ -295,164 +291,138 @@
           <button type="button" class="al-filter-pill" onclick="filterPlugins('ops', this)">Security &amp; Ops</button>
         </div>
 
-        <div class="al-plugins-grid" id="pluginsGrid">
-          <article class="al-plugin-card is-featured" data-pcat="design">
-            <div class="al-plugin-head">
-              <div class="al-plugin-ico" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/></svg>
+        <div class="al-plugins-duo" id="pluginsDuo">
+          <article class="al-flag-card is-dark" data-pcat="design">
+            <div class="al-flag-top">
+              <div class="al-flag-title">
+                <div class="al-mod-ico" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/></svg>
+                </div>
+                <h3>Sayap Visual Builder</h3>
               </div>
-              <span class="al-plugin-slug">sayap</span>
+              <span class="al-mod-slug">sayap</span>
             </div>
-            <div class="al-plugin-cat">Visual Builder</div>
-            <h3>Sayap Visual Builder</h3>
-            <p>Drag-and-drop block studio featuring multi-column grids, heroes, cards, embeds, Navigator layer tree, and instant Undo/Redo.</p>
-            <div class="al-plugin-foot"><span>20+ responsive blocks</span><span>Core Flagship</span></div>
+            <p>Drag-and-drop block studio with responsive grids, heroes, cards, embeds, Navigator layer tree, and instant Undo/Redo.</p>
+            <div class="al-flag-meta"><span>20+ visual blocks &middot; Responsive preview</span><span>Core Flagship</span></div>
           </article>
 
-          <article class="al-plugin-card" data-pcat="design">
-            <div class="al-plugin-head">
-              <div class="al-plugin-ico amber" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.5L19.5 10l-5.6 1.5L12 17l-1.9-5.5L4.5 10l5.6-1.5L12 3z"/></svg>
+          <article class="al-flag-card" data-pcat="design">
+            <div class="al-flag-top">
+              <div class="al-flag-title">
+                <div class="al-mod-ico amber" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.5L19.5 10l-5.6 1.5L12 17l-1.9-5.5L4.5 10l5.6-1.5L12 3z"/></svg>
+                </div>
+                <h3>Claude Studio AI</h3>
               </div>
-              <span class="al-plugin-slug">claude-ai</span>
+              <span class="al-mod-slug">claude-ai</span>
             </div>
-            <div class="al-plugin-cat" style="color:#d97706;">AI Co-Pilot</div>
-            <h3>Claude Studio AI</h3>
-            <p>Draft full Sayap layouts in plain language using your Anthropic API key, Claude.ai Chat Bridge, or Remote MCP tools.</p>
-            <div class="al-plugin-foot">
-              <span>API + MCP ready</span>
-              <a href="/downloads/alates-studio-plugin.zip" class="al-plugin-dl">Plugin .zip &darr;</a>
+            <p>Draft full Sayap layouts in plain language via your Anthropic API key, free Claude.ai Chat Bridge, or Remote MCP tools.</p>
+            <div class="al-flag-meta">
+              <span>API + Remote MCP ready</span>
+              <a href="/downloads/alates-studio-plugin.zip" class="al-plugin-dl">Download Plugin .zip &darr;</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="al-plugins-list" id="pluginsList">
+          <article class="al-mod-item" data-pcat="growth">
+            <div class="al-mod-ico emerald" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg>
+            </div>
+            <div class="al-mod-body">
+              <div class="al-mod-head"><h3>Radar SEO &amp; Sitemaps</h3><span class="al-mod-slug">seo-sitemap</span></div>
+              <p>Real-time SERP preview, Open Graph tags, Schema.org JSON-LD, dynamic <code>/sitemap.xml</code>, and <code>/robots.txt</code>.</p>
             </div>
           </article>
 
-          <article class="al-plugin-card" data-pcat="growth">
-            <div class="al-plugin-head">
-              <div class="al-plugin-ico emerald" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg>
-              </div>
-              <span class="al-plugin-slug">seo-sitemap</span>
+          <article class="al-mod-item" data-pcat="growth">
+            <div class="al-mod-ico amber" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
             </div>
-            <div class="al-plugin-cat" style="color:#059669;">Search &amp; Schema</div>
-            <h3>Radar SEO &amp; Sitemaps</h3>
-            <p>Real-time Google SERP preview, automatic Open Graph &amp; Twitter Cards, Schema.org JSON-LD, <code>/sitemap.xml</code>, and <code>/robots.txt</code>.</p>
-            <div class="al-plugin-foot"><span>JSON-LD + SERP preview</span><span>Auto-indexed</span></div>
+            <div class="al-mod-body">
+              <div class="al-mod-head"><h3>Beacon RSS 2.0</h3><span class="al-mod-slug">rss-feed</span></div>
+              <p>Publishes standards-compliant XML syndication feeds at <code>/feed</code> and <code>/rss.xml</code> with automatic discovery.</p>
+            </div>
           </article>
 
-          <article class="al-plugin-card" data-pcat="growth">
-            <div class="al-plugin-head">
-              <div class="al-plugin-ico amber" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
-              </div>
-              <span class="al-plugin-slug">rss-feed</span>
+          <article class="al-mod-item" data-pcat="growth">
+            <div class="al-mod-ico" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
             </div>
-            <div class="al-plugin-cat" style="color:#d97706;">Syndication</div>
-            <h3>Beacon RSS 2.0</h3>
-            <p>Publishes standards-compliant XML syndication feeds at <code>/feed</code> and <code>/rss.xml</code> with automatic head link discovery.</p>
-            <div class="al-plugin-foot"><span>/feed &amp; /rss.xml</span><span>Auto-discovery</span></div>
+            <div class="al-mod-body">
+              <div class="al-mod-head"><h3>SpreadBar Social</h3><span class="al-mod-slug">social-share</span></div>
+              <p>Zero-tracker X, LinkedIn, WhatsApp, and one-click Copy Link buttons placed cleanly after published articles.</p>
+            </div>
           </article>
 
-          <article class="al-plugin-card" data-pcat="growth">
-            <div class="al-plugin-head">
-              <div class="al-plugin-ico" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
-              </div>
-              <span class="al-plugin-slug">social-share</span>
+          <article class="al-mod-item" data-pcat="editorial">
+            <div class="al-mod-ico violet" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
             </div>
-            <div class="al-plugin-cat">Audience Growth</div>
-            <h3>SpreadBar Social</h3>
-            <p>Zero-tracker X, LinkedIn, WhatsApp, and one-click Copy Link actions rendered cleanly at the bottom of published articles.</p>
-            <div class="al-plugin-foot"><span>Zero 3rd-party scripts</span><span>Lightweight</span></div>
+            <div class="al-mod-body">
+              <div class="al-mod-head"><h3>Compass Outline</h3><span class="al-mod-slug">table-of-contents</span></div>
+              <p>Extracts H2 and H3 headings into an anchored jump-link table of contents for long-form guides.</p>
+            </div>
           </article>
 
-          <article class="al-plugin-card" data-pcat="editorial">
-            <div class="al-plugin-head">
-              <div class="al-plugin-ico violet" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
-              </div>
-              <span class="al-plugin-slug">table-of-contents</span>
+          <article class="al-mod-item" data-pcat="editorial">
+            <div class="al-mod-ico slate" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
             </div>
-            <div class="al-plugin-cat" style="color:#7c3aed;">Editorial UX</div>
-            <h3>Compass Outline</h3>
-            <p>Automatically extracts H2 and H3 section headings into an anchored jump-link navigation box for long-form stories.</p>
-            <div class="al-plugin-foot"><span>Auto H2/H3 anchors</span><span>Clean UX</span></div>
+            <div class="al-mod-body">
+              <div class="al-mod-head"><h3>PrismSlate Code</h3><span class="al-mod-slug">code-highlight</span></div>
+              <p>Clean dark-mode styling and overflow scroll containment for <code>&lt;pre&gt;</code> and inline <code>&lt;code&gt;</code> blocks.</p>
+            </div>
           </article>
 
-          <article class="al-plugin-card" data-pcat="editorial">
-            <div class="al-plugin-head">
-              <div class="al-plugin-ico slate" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-              </div>
-              <span class="al-plugin-slug">code-highlight</span>
+          <article class="al-mod-item" data-pcat="editorial">
+            <div class="al-mod-ico emerald" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>
             </div>
-            <div class="al-plugin-cat" style="color:#334155;">Developer</div>
-            <h3>PrismSlate Code</h3>
-            <p>Crisp dark-mode syntax framing and horizontal scroll containment for technical <code>&lt;pre&gt;</code> and inline <code>&lt;code&gt;</code> snippets.</p>
-            <div class="al-plugin-foot"><span>Offline CSS theme</span><span>Monospace</span></div>
+            <div class="al-mod-body">
+              <div class="al-mod-head"><h3>Relay Forms &amp; Inbox</h3><span class="al-mod-slug">contact-form</span></div>
+              <p>Embed responsive contact forms anywhere and manage incoming leads natively inside the SQLite dashboard.</p>
+            </div>
           </article>
 
-          <article class="al-plugin-card" data-pcat="editorial">
-            <div class="al-plugin-head">
-              <div class="al-plugin-ico emerald" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>
-              </div>
-              <span class="al-plugin-slug">contact-form</span>
+          <article class="al-mod-item" data-pcat="editorial">
+            <div class="al-mod-ico violet" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
             </div>
-            <div class="al-plugin-cat" style="color:#059669;">Lead Capture</div>
-            <h3>Relay Forms &amp; Inbox</h3>
-            <p>Embed responsive inquiry forms on any page and manage incoming reader leads directly inside the Alates dashboard.</p>
-            <div class="al-plugin-foot"><span>Built-in SQLite inbox</span><span>Zero SMTP hassle</span></div>
+            <div class="al-mod-body">
+              <div class="al-mod-head"><h3>Tempo Read Meter</h3><span class="al-mod-slug">reading-time</span></div>
+              <p>Calculates and displays estimated reading duration badges automatically from published article word counts.</p>
+            </div>
           </article>
 
-          <article class="al-plugin-card" data-pcat="editorial">
-            <div class="al-plugin-head">
-              <div class="al-plugin-ico violet" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
-              </div>
-              <span class="al-plugin-slug">reading-time</span>
+          <article class="al-mod-item" data-pcat="design">
+            <div class="al-mod-ico" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
             </div>
-            <div class="al-plugin-cat" style="color:#7c3aed;">Reading Metric</div>
-            <h3>Tempo Read Meter</h3>
-            <p>Calculates and displays estimated reading duration badges automatically from published article word counts.</p>
-            <div class="al-plugin-foot"><span>SVG clock badge</span><span>Auto-calculated</span></div>
+            <div class="al-mod-body">
+              <div class="al-mod-head"><h3>Palette Custom CSS</h3><span class="al-mod-slug">custom-css</span></div>
+              <p>Apply safe live stylesheet overrides right from Site Settings without modifying compiled binary templates.</p>
+            </div>
           </article>
 
-          <article class="al-plugin-card" data-pcat="design">
-            <div class="al-plugin-head">
-              <div class="al-plugin-ico" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
-              </div>
-              <span class="al-plugin-slug">custom-css</span>
+          <article class="al-mod-item" data-pcat="ops">
+            <div class="al-mod-ico slate" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             </div>
-            <div class="al-plugin-cat">Styling</div>
-            <h3>Palette Custom CSS</h3>
-            <p>Inject safe theme-level stylesheet overrides right from Site Settings without modifying compiled binary templates.</p>
-            <div class="al-plugin-foot"><span>Live stylesheet hook</span><span>Non-destructive</span></div>
+            <div class="al-mod-body">
+              <div class="al-mod-head"><h3>ShieldGuard Headers</h3><span class="al-mod-slug">security-headers</span></div>
+              <p>Applies strict <code>X-Content-Type-Options</code>, <code>X-Frame-Options</code>, <code>Referrer-Policy</code>, and <code>Permissions-Policy</code> rules.</p>
+            </div>
           </article>
 
-          <article class="al-plugin-card" data-pcat="ops">
-            <div class="al-plugin-head">
-              <div class="al-plugin-ico slate" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              </div>
-              <span class="al-plugin-slug">security-headers</span>
+          <article class="al-mod-item" data-pcat="ops">
+            <div class="al-mod-ico slate" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             </div>
-            <div class="al-plugin-cat" style="color:#334155;">Protection</div>
-            <h3>ShieldGuard Headers</h3>
-            <p>Applies strict <code>X-Content-Type-Options</code>, <code>X-Frame-Options</code>, <code>Referrer-Policy</code>, and <code>Permissions-Policy</code> rules.</p>
-            <div class="al-plugin-foot"><span>HTTP middleware</span><span>Hardened</span></div>
-          </article>
-
-          <article class="al-plugin-card" data-pcat="ops">
-            <div class="al-plugin-head">
-              <div class="al-plugin-ico slate" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              </div>
-              <span class="al-plugin-slug">maintenance-mode</span>
+            <div class="al-mod-body">
+              <div class="al-mod-head"><h3>Shutter 503 Mode</h3><span class="al-mod-slug">maintenance-mode</span></div>
+              <p>Serves a styled HTTP 503 maintenance notice to public visitors while signed-in administrators edit live.</p>
             </div>
-            <div class="al-plugin-cat" style="color:#334155;">Operations</div>
-            <h3>Shutter 503 Mode</h3>
-            <p>Serves a clean HTTP 503 maintenance notice to public visitors while signed-in administrators continue editing live.</p>
-            <div class="al-plugin-foot"><span>Toggleable curtain</span><span>Admin bypass</span></div>
           </article>
         </div>
       </div>
@@ -655,9 +625,21 @@ cd alates &amp;&amp; ./bin/alates</pre>
     function filterPlugins(cat, btn) {
       document.querySelectorAll('#pluginsFilter .al-filter-pill').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
-      document.querySelectorAll('#pluginsGrid .al-plugin-card').forEach(card => {
-        card.hidden = cat !== 'all' && card.dataset.pcat !== cat;
+      const duo = document.getElementById('pluginsDuo');
+      const list = document.getElementById('pluginsList');
+      let duoVis = 0, listVis = 0;
+      duo.querySelectorAll('[data-pcat]').forEach(el => {
+        const show = cat === 'all' || el.dataset.pcat === cat;
+        el.hidden = !show;
+        if (show) duoVis++;
       });
+      list.querySelectorAll('[data-pcat]').forEach(el => {
+        const show = cat === 'all' || el.dataset.pcat === cat;
+        el.hidden = !show;
+        if (show) listVis++;
+      });
+      duo.hidden = duoVis === 0;
+      list.hidden = listVis === 0;
     }
 
     function openDemo(url, name) {
