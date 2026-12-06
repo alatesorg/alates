@@ -46,12 +46,13 @@ Official website & live showcase: **[alates.org](https://alates.org)**
 
 ---
 
-## 11 Free Built-In WordPress-Equivalent Plugins
+## 12 Free Built-In WordPress-Equivalent Plugins
 
 All plugins ship compiled into Alates under the MIT license—no paid Pro upgrades or third-party PHP dependencies required:
 
 | Slug | Plugin | WordPress Equivalent | Default |
 | :--- | :--- | :--- | :--- |
+| `claude-ai` | **Claude AI Designer** | Elementor AI / Divi AI | Active |
 | `sayap` | **Sayap Visual Builder** | Gutenberg / Elementor | Active |
 | `seo-sitemap` | **SEO Pro & Sitemaps** | Yoast SEO / Rank Math | Active |
 | `rss-feed` | **RSS 2.0 Feed** (`/feed`, `/rss.xml`) | WordPress Core Feeds | Active |

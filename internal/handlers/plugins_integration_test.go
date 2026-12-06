@@ -61,8 +61,8 @@ func TestFreePluginsListRSSSecurityAndMaintenance(t *testing.T) {
 	if err := json.Unmarshal(rec.Body.Bytes(), &list); err != nil {
 		t.Fatalf("decode plugins JSON: %v", err)
 	}
-	if len(list) != 11 {
-		t.Fatalf("expected 11 built-in plugins, got %d", len(list))
+	if len(list) != 12 {
+		t.Fatalf("expected 12 built-in plugins, got %d", len(list))
 	}
 	found := map[string]bool{}
 	for _, p := range list {
@@ -70,7 +70,7 @@ func TestFreePluginsListRSSSecurityAndMaintenance(t *testing.T) {
 	}
 	for _, slug := range []string{
 		"sayap", "seo-sitemap", "reading-time", "contact-form", "custom-css",
-		"social-share", "table-of-contents", "code-highlight", "rss-feed", "security-headers",
+		"social-share", "table-of-contents", "code-highlight", "rss-feed", "security-headers", "claude-ai",
 	} {
 		if !found[slug] {
 			t.Fatalf("expected default-active plugin %q", slug)

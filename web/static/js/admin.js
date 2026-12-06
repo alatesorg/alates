@@ -51,6 +51,7 @@ window.GP = (() => {
         case 'menus': return await renderMenus(ws);
         case 'plugins': return await renderPlugins(ws);
         case 'seo': return await renderSEO(ws);
+        case 'ai-designer': return await renderClaudeAI(ws);
         case 'inbox': return await renderInbox(ws);
         case 'users': return await renderUsers(ws);
         case 'settings': return await renderSettings(ws);
@@ -71,7 +72,8 @@ window.GP = (() => {
           <h1>Welcome to Alates CMS</h1>
           <div style="color:#64748b;font-size:13px;margin-top:2px;">Collaborative Content Ecosystem &bull; <strong>One Colony. Infinite Possibilities.</strong></div>
         </div>
-        <div style="display:flex;gap:8px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="#ai-designer" class="gp-btn gp-btn-secondary">✨ Design with Claude AI</a>
           <button class="gp-btn gp-btn-primary" onclick="GP.openNewEditor('page')">+ Build Page with Sayap</button>
           <button class="gp-btn gp-btn-secondary" onclick="GP.openNewEditor('post')">+ Write Post</button>
         </div>
@@ -864,6 +866,7 @@ window.GP = (() => {
                 ${p.active ? 'Deactivate' : 'Activate'}
               </button>
               ${p.slug === 'seo-sitemap' && p.active ? `<a href="#seo" class="gp-btn gp-btn-secondary gp-btn-sm">Configure SEO &rarr;</a>` : ''}
+              ${p.slug === 'claude-ai' && p.active ? `<a href="#ai-designer" class="gp-btn gp-btn-secondary gp-btn-sm">Open AI Designer &rarr;</a>` : ''}
             </div>
           </div>`).join('')}
       </div>
@@ -1108,6 +1111,177 @@ window.GP = (() => {
     return false;
   }
 
+  async function renderClaudeAI(ws) {
+    const cfg = await api('/api/ai/claude/config');
+    ws.innerHTML = `
+      <div class="gp-page-head">
+        <div>
+          <h1>Claude AI Website Designer</h1>
+          <div style="color:#64748b;font-size:13px;margin-top:2px;">Describe what website or page you need in plain language — Claude AI generates ready-to-edit Sayap blocks.</div>
+        </div>
+        <span class="gp-badge ${cfg.configured ? 'active' : ''}">${cfg.configured ? 'Claude API Connected' : 'Key Optional (Bridge Available)'}</span>
+      </div>
+
+      ${!cfg.plugin_active ? `<div class="gp-card" style="border-left:4px solid #dc2626;"><strong>Claude AI Designer plugin is currently inactive.</strong> <a href="#plugins">Activate it in Plugins</a> to generate pages.</div>` : ''}
+
+      <div class="gp-grid-2">
+        <div class="gp-card">
+          <h3>1. Generate Sayap Page or Post with Claude</h3>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+            <button type="button" class="gp-btn gp-btn-secondary gp-btn-sm" onclick="GP.fillClaudePrompt('Create a warm specialty coffee shop landing page in Indonesian with Hero banner, 3 signature menu cards, founder quote, and order contact form.')">☕ Coffee Shop</button>
+            <button type="button" class="gp-btn gp-btn-secondary gp-btn-sm" onclick="GP.fillClaudePrompt('Design a minimalist freelance UI/UX designer portfolio page with hero intro, 3 key services, editorial bio, and project inquiry form.')">💼 Portfolio</button>
+            <button type="button" class="gp-btn gp-btn-secondary gp-btn-sm" onclick="GP.fillClaudePrompt('Buatkan halaman profil perusahaan jasa konsultasi digital UMKM dengan hero profesional, 3 keunggulan utama, testimoni, dan formulir konsultasi gratis.')">🏢 Company Profile</button>
+          </div>
+          <form onsubmit="return GP.runClaudeDesign(event, this)">
+            <div class="gp-field">
+              <label>Describe Your Desired Page / Article</label>
+              <textarea id="claudePromptInput" class="gp-textarea" name="prompt" rows="4" placeholder="Example: Design a modern consulting landing page with dark navy hero, 3 service cards, client quote, and contact form." required></textarea>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div class="gp-field">
+                <label>Content Type</label>
+                <select class="gp-select" name="target_type">
+                  <option value="page">Static Page (Sayap Layout)</option>
+                  <option value="post">Blog Article</option>
+                </select>
+              </div>
+              <div class="gp-field">
+                <label>Initial Status</label>
+                <select class="gp-select" name="status">
+                  <option value="published">Publish Immediately</option>
+                  <option value="draft">Save as Draft First</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="submit" class="gp-btn gp-btn-primary" id="claudeGenBtn">✨ Generate &amp; Open in Sayap Builder</button>
+              <button type="button" class="gp-btn gp-btn-secondary" onclick="GP.copyClaudeWebPrompt()">📋 Copy Prompt for Free Claude.ai</button>
+            </div>
+          </form>
+          <div id="claudeDesignStatus" style="margin-top:12px;font-size:13px;color:#475569;"></div>
+        </div>
+
+        <div>
+          <div class="gp-card">
+            <h3>2. Connect Anthropic Claude API Key</h3>
+            <form onsubmit="return GP.saveClaudeConfig(event, this)">
+              <div class="gp-field">
+                <label>Anthropic API Key ${cfg.has_saved_key ? '(Saved securely)' : cfg.has_env_key ? '(Using server ANTHROPIC_API_KEY)' : '(sk-ant-...)'}</label>
+                <input class="gp-input" type="password" name="api_key" placeholder="${cfg.has_saved_key ? '•••••••••••••••• (leave blank to keep)' : 'sk-ant-api03-...'}" autocomplete="off">
+              </div>
+              <div class="gp-field">
+                <label>Claude Model</label>
+                <select class="gp-select" name="model">
+                  <option value="claude-sonnet-4-20250514" ${cfg.model === 'claude-sonnet-4-20250514' ? 'selected' : ''}>Claude Sonnet 4 (Recommended)</option>
+                  <option value="claude-3-7-sonnet-20250219" ${cfg.model === 'claude-3-7-sonnet-20250219' ? 'selected' : ''}>Claude 3.7 Sonnet</option>
+                  <option value="claude-3-5-haiku-20241022" ${cfg.model === 'claude-3-5-haiku-20241022' ? 'selected' : ''}>Claude 3.5 Haiku (Fastest)</option>
+                </select>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button type="submit" class="gp-btn gp-btn-primary gp-btn-sm">Save Claude Settings</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="gp-card">
+            <h3>3. Free Claude.ai Web Chat JSON Bridge</h3>
+            <p style="font-size:12.5px;color:#64748b;margin:0 0 10px;">No API key yet? Click <strong>Copy Prompt for Free Claude.ai</strong>, paste it in <a href="https://claude.ai/new" target="_blank">claude.ai</a>, then paste Claude&rsquo;s JSON response below:</p>
+            <form onsubmit="return GP.applyClaudeBridgeJSON(event, this)">
+              <div class="gp-field">
+                <textarea class="gp-textarea" name="raw_json" rows="4" placeholder='{"title":"...","blocks":[...]}' required></textarea>
+              </div>
+              <input type="hidden" name="target_type" value="page">
+              <input type="hidden" name="status" value="published">
+              <button type="submit" class="gp-btn gp-btn-secondary gp-btn-sm">🚀 Apply JSON &amp; Open in Sayap</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function fillClaudePrompt(txt) {
+    const el = document.getElementById('claudePromptInput');
+    if (el) { el.value = txt; el.focus(); }
+  }
+
+  async function saveClaudeConfig(e, form) {
+    e.preventDefault();
+    await api('/api/ai/claude/config', {
+      method: 'POST',
+      body: JSON.stringify({ api_key: form.api_key.value, model: form.model.value })
+    });
+    toast('Claude AI settings saved!');
+    await render();
+    return false;
+  }
+
+  async function runClaudeDesign(e, form) {
+    e.preventDefault();
+    const btn = document.getElementById('claudeGenBtn');
+    const st = document.getElementById('claudeDesignStatus');
+    btn.disabled = true;
+    btn.textContent = 'Designing with Claude AI...';
+    st.textContent = '';
+    try {
+      const res = await api('/api/ai/claude/design', {
+        method: 'POST',
+        body: JSON.stringify({
+          prompt: form.prompt.value,
+          target_type: form.target_type.value,
+          status: form.status.value,
+          save: true
+        })
+      });
+      if (res.needs_key && res.copy_prompt) {
+        if (navigator.clipboard) await navigator.clipboard.writeText(res.copy_prompt).catch(() => {});
+        st.innerHTML = 'No Claude API key saved yet — ready-to-paste prompt copied! Paste it into <a href="https://claude.ai/new" target="_blank">claude.ai</a> and drop the JSON reply in box #3, or save your API key in box #2.';
+        toast('Prompt copied for free Claude.ai');
+      } else if (res.item?.id) {
+        toast('Claude AI page generated! Opening Sayap Builder...');
+        await editContent(res.item.id);
+      }
+    } catch (err) {
+      st.style.color = '#dc2626';
+      st.textContent = err.message;
+    } finally {
+      if (document.getElementById('claudeGenBtn')) {
+        btn.disabled = false;
+        btn.textContent = '✨ Generate & Open in Sayap Builder';
+      }
+    }
+    return false;
+  }
+
+  async function copyClaudeWebPrompt() {
+    const promptVal = (document.getElementById('claudePromptInput')?.value || 'Design a clean modern homepage for my business.').trim();
+    const res = await api('/api/ai/claude/design', {
+      method: 'POST',
+      body: JSON.stringify({ prompt: promptVal, prompt_only: true })
+    });
+    const textToCopy = res.copy_prompt || promptVal;
+    if (navigator.clipboard) await navigator.clipboard.writeText(textToCopy).catch(() => {});
+    toast('Claude.ai design prompt copied!');
+    window.open('https://claude.ai/new', '_blank', 'noopener');
+  }
+
+  async function applyClaudeBridgeJSON(e, form) {
+    e.preventDefault();
+    const res = await api('/api/ai/claude/apply-json', {
+      method: 'POST',
+      body: JSON.stringify({
+        raw_json: form.raw_json.value,
+        target_type: form.target_type.value,
+        status: form.status.value
+      })
+    });
+    if (res.item?.id) {
+      toast('Claude JSON applied! Opening Sayap Builder...');
+      await editContent(res.item.id);
+    }
+    return false;
+  }
+
   window.addEventListener('hashchange', () => {
     navigate((location.hash || '#dashboard').replace('#', ''));
   });
@@ -1124,6 +1298,7 @@ window.GP = (() => {
     activateTheme, applyThemeDemo, showThemeDetails, closeThemeDetails, previewThemeDemo, setDemoViewport, closeThemeDemo, saveCustomizer, saveSEO,
     addWidget, setWField, setWProp, toggleWidget, moveWidget, delWidget, saveWidgets, refreshWidgetArea: renderWidgetArea,
     addMenuItem, updateMenuItem, moveMenu, delMenu, saveMenu,
-    togglePlugin, addUser, delUser, saveGeneralSettings
+    togglePlugin, addUser, delUser, saveGeneralSettings,
+    fillClaudePrompt, saveClaudeConfig, runClaudeDesign, copyClaudeWebPrompt, applyClaudeBridgeJSON
   };
 })();

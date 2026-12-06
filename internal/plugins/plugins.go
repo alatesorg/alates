@@ -282,6 +282,17 @@ func NewRegistry() *Registry {
 		},
 	})
 
+	// 12. Claude AI Designer
+	r.Register(&Plugin{
+		Info: models.PluginInfo{
+			Slug:        "claude-ai",
+			Name:        "Claude AI Designer",
+			Description: "Connect Anthropic Claude AI (API Key or free Claude.ai JSON Bridge) to generate full Sayap page layouts, copy, and articles from plain-language prompts.",
+			Author:      "Alates Core",
+			Version:     "1.0.0",
+		},
+	})
+
 	return r
 }
 

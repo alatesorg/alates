@@ -1001,6 +1001,7 @@ func (s *Store) GetActivePlugins() (map[string]bool, error) {
 		"rss-feed":          true,
 		"security-headers":  true,
 		"maintenance-mode":  false,
+		"claude-ai":         true,
 	}
 	raw, ok, err := s.GetOption("active_plugins")
 	if err != nil || !ok || raw == "" {
@@ -1056,6 +1057,7 @@ func (s *Store) InstallSite(siteTitle, tagline, username, email, password string
 		"rss-feed":          true,
 		"security-headers":  true,
 		"maintenance-mode":  false,
+		"claude-ai":         true,
 	})
 
 	if installDemo {
