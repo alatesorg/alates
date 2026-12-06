@@ -342,7 +342,7 @@ if ($activeSub === '' && ($action === 'register' || preg_match('#^/register/?$#'
   <header class="al-header">
     <div class="al-container al-header-inner">
       <a href="/" class="al-brand"><img src="/assets/alates-logo.png" alt="Alates"><span>Alates</span></a>
-      <nav class="al-nav"><a href="/#features">Features</a><a href="/#themes">Themes</a><a href="https://triandi.alates.org" target="_blank">Example: triandi.alates.org</a></nav>
+      <nav class="al-nav"><a href="/#features">Features</a><a href="/#themes">Themes</a><a href="/#plugins">12 Free Plugins</a></nav>
       <div class="al-header-cta"><a href="/" class="al-btn al-btn-outline al-btn-sm">&larr; Back to Home</a></div>
     </div>
   </header>
@@ -357,7 +357,7 @@ if ($activeSub === '' && ($action === 'register' || preg_match('#^/register/?$#'
           <div class="reg-field">
             <label for="subInput">Choose Your Free Subdomain</label>
             <div class="sub-group"><input class="reg-input" id="subInput" name="subdomain" value="<?= e($old['subdomain']) ?>" placeholder="yourname" pattern="[a-z0-9-]{3,30}" required><span class="sub-suffix">.alates.org</span></div>
-            <div class="sub-hint" id="subHint" style="color:var(--wp-muted);">Example: <strong>triandi.alates.org</strong></div>
+            <div class="sub-hint" id="subHint" style="color:var(--wp-muted);">Example: <strong>yourname.alates.org</strong></div>
           </div>
           <div class="reg-field"><label for="siteTitle">Site Title</label><input class="reg-input" id="siteTitle" name="site_title" value="<?= e($old['site_title']) ?>" placeholder="e.g. Budi Digital Studio" required></div>
           <div class="reg-field"><label for="siteTagline">Tagline / Short Description</label><input class="reg-input" id="siteTagline" name="tagline" value="<?= e($old['tagline']) ?>" placeholder="Portfolio, consulting, or journal"></div>
@@ -375,7 +375,7 @@ if ($activeSub === '' && ($action === 'register' || preg_match('#^/register/?$#'
         <div class="reg-card" style="margin-bottom:20px;">
           <h3 style="margin-bottom:10px;">Same Full CMS as the Open-Source Download</h3>
           <p style="font-size:14px;color:var(--wp-muted);margin:0 0 16px;">Every free site gets the exact same Alates Dashboard, Sayap Visual Builder (20+ blocks + TinyMCE 6), Media Library, Menus, Widgets, 12 Native Plugins, and Claude Studio AI.</p>
-          <a href="https://triandi.alates.org/" target="_blank" class="al-btn al-btn-dark al-btn-sm">Visit triandi.alates.org &nearr;</a>
+          <a href="/#themes" class="al-btn al-btn-dark al-btn-sm">Browse Live Theme Demos &nearr;</a>
         </div>
         <div class="reg-card">
           <h3 style="margin-bottom:10px;">Included For Free</h3>
