@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Alates CMS — Collaborative Content Ecosystem | One Colony. Infinite Possibilities.</title>
-  <meta name="description" content="Alates CMS adalah platform pembuat situs web open-source berbahasa Go dengan Page Builder visual Sayap + TinyMCE, 5 tema industri siap pakai, SEO Pro, dan slot iklan bawaan.">
+  <meta name="description" content="Alates is an open-source Go CMS inspired by WordPress, featuring the Sayap visual builder + TinyMCE 6, 5 industry themes, SEO Pro, ad slots, and single-binary speed.">
   <link rel="icon" href="/assets/alates-logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,8 +13,8 @@
 </head>
 <body>
   <div class="al-top-strip">
-    <span>Alates CMS Open Source (MIT) — Satu binary Go mandiri dengan Sayap Builder &amp; TinyMCE 6.</span>
-    <a href="https://github.com/triandi30/alates" target="_blank" rel="noopener">Lihat Repositori GitHub &rarr;</a>
+    <span>Alates CMS 1.0 Open Source (MIT) — Single Go binary with Sayap Visual Builder, TinyMCE 6 &amp; SEO Pro.</span>
+    <a href="https://github.com/triandi30/alates" target="_blank" rel="noopener">Explore on GitHub &rarr;</a>
   </div>
 
   <header class="al-header">
@@ -24,16 +24,16 @@
         <span>Alates</span>
       </a>
       <nav class="al-nav">
-        <a href="#fitur">Fitur</a>
-        <a href="#tema">Tema</a>
-        <a href="#statistik">Statistik</a>
-        <a href="#instalasi">Instalasi</a>
-        <a href="#paket">Edisi</a>
+        <a href="#features">Features</a>
+        <a href="#themes">Themes</a>
+        <a href="#stats">Statistics</a>
+        <a href="#install">Install</a>
+        <a href="#editions">Editions</a>
         <a href="https://github.com/triandi30/alates" target="_blank" rel="noopener">GitHub</a>
       </nav>
       <div class="al-header-cta">
-        <a href="#tema" class="al-btn al-btn-outline al-btn-sm">Live Demo</a>
-        <a href="#instalasi" class="al-btn al-btn-primary al-btn-sm">Pasang Alates</a>
+        <a href="#themes" class="al-btn al-btn-outline al-btn-sm">Live Demos</a>
+        <a href="#install" class="al-btn al-btn-primary al-btn-sm">Get Alates</a>
       </div>
     </div>
   </header>
@@ -44,162 +44,198 @@
       <div class="al-container al-hero-grid">
         <div>
           <span class="al-eyebrow">Collaborative Content Ecosystem &bull; One Colony. Infinite Possibilities.</span>
-          <h1>Bangun situs web, portal berita, dan agensi Anda <span class="al-serif">tanpa kerumitan stack lama.</span></h1>
+          <h1>Build publications, newsrooms, and client sites <span class="wp-serif">without legacy overhead.</span></h1>
           <p class="al-hero-sub">
-            Alates CMS memadukan kesederhanaan ala WordPress dengan performa satu binary Go,
-            Visual Builder <strong>Sayap + TinyMCE</strong>, <strong>SEO Pro</strong>, slot iklan bawaan, dan 5 tema industri lengkap.
+            Alates combines the intuitive publishing workflow people love from WordPress with compiled Go performance, the <strong>Sayap + TinyMCE 6</strong> visual builder, native ad slots, SEO Pro, and 5 complete industry themes.
           </p>
           <div class="al-hero-actions">
-            <a href="#instalasi" class="al-btn al-btn-primary">Pasang dari GitHub</a>
-            <a href="#tema" class="al-btn al-btn-outline">Jelajahi Demo Tema</a>
+            <a href="#install" class="al-btn al-btn-primary">Install From GitHub</a>
+            <a href="#themes" class="al-btn al-btn-outline">Explore Theme Demos</a>
           </div>
           <div class="al-hero-proof">
-            <div class="al-proof-item"><strong>1 Binary Go</strong><span>SQLite &amp; aset tertanam</span></div>
-            <div class="al-proof-item"><strong>Sayap + TinyMCE</strong><span>Toolbar penuh &amp; drag-drop</span></div>
-            <div class="al-proof-item"><strong>5 Tema Pro</strong><span>Demo penuh siap pakai</span></div>
+            <div class="al-proof-item"><strong>1 Go Binary</strong><span>Embedded SQLite &amp; assets</span></div>
+            <div class="al-proof-item"><strong>Sayap + TinyMCE</strong><span>Full toolbar &amp; drag-drop</span></div>
+            <div class="al-proof-item"><strong>5 Pro Themes</strong><span>Ready-to-import demos</span></div>
           </div>
         </div>
 
         <div class="al-hero-frame">
           <div class="al-browser-top">
             <div class="al-dots"><span></span><span></span><span></span></div>
-            <span>alates.org / showcase</span>
+            <div class="al-hero-switch">
+              <button type="button" class="active" onclick="switchHeroPreview('bisnis_agency', 'Conseil BizPro — Business &amp; Advisory', '/assets/demos/hero-conseil.jpg', this)">Business</button>
+              <button type="button" onclick="switchHeroPreview('berita_news', 'WartaPress Magazine — Broadsheet News', '/assets/demos/hero-news.jpg', this)">News</button>
+              <button type="button" onclick="switchHeroPreview('conference_pro', 'Eventix Summit Pro — Conferences', '/assets/demos/hero-conference.jpg', this)">Summit</button>
+            </div>
           </div>
-          <img src="/assets/demos/hero-conseil.jpg" alt="Alates Conseil BizPro Preview">
+          <img id="heroPreviewImg" src="/assets/demos/hero-conseil.jpg" alt="Alates Theme Showcase Preview">
           <div class="al-frame-caption">
-            <span><strong>Conseil BizPro</strong> — Tema Konsultan &amp; Agensi B2B</span>
-            <button type="button" class="al-btn al-btn-dark al-btn-sm" onclick="openDemo('/demos/bisnis_agency/', 'Conseil BizPro')">Buka Demo</button>
+            <span id="heroPreviewLabel"><strong>Conseil BizPro</strong> — Business &amp; Advisory</span>
+            <button type="button" id="heroPreviewBtn" class="al-btn al-btn-dark al-btn-sm" onclick="openDemo('/demos/bisnis_agency/', 'Conseil BizPro')">Open Demo</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Core Pillars -->
-    <section id="fitur" class="al-section">
+    <!-- Core Platform Pillars -->
+    <section id="features" class="al-section">
       <div class="al-container">
         <div class="al-sec-head">
-          <h2>Semua alat penerbitan modern dalam satu ekosistem</h2>
-          <p>Dirancang agar tim redaksi, agensi, pengembang, dan pemilik bisnis dapat meluncurkan situs cepat tanpa plugin berantakan.</p>
+          <h2>Everything needed to publish, customize, and scale</h2>
+          <p>Built for editorial teams, digital agencies, and developers who want clean architecture without plugin bloat.</p>
         </div>
         <div class="al-pillars">
           <article class="al-pillar">
-            <div class="al-pillar-num">01 / VISUAL PAGE BUILDER</div>
-            <h3>Alates Sayap + TinyMCE 6 Terintegrasi</h3>
-            <p>Susun section kolom 1–4, Hero split, Counter, Pricing, Tim, Agenda Acara, dan Formulir Kontak dengan kontrol tab Content, Style, dan Advanced serta Navigator layer.</p>
+            <div class="al-pillar-top">
+              <div class="al-pillar-ico">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              </div>
+              <div class="al-pillar-num">01 / Visual Page Builder</div>
+            </div>
+            <h3>Alates Sayap + TinyMCE 6 Built-In</h3>
+            <p>Compose multi-column layouts, split heroes, counters, pricing tables, leadership portraits, event schedules, and forms with Content, Style, and Advanced controls plus an always-visible TinyMCE 6 toolbar.</p>
           </article>
+
           <article class="al-pillar">
-            <div class="al-pillar-num">02 / MONETISASI &amp; WIDGET</div>
-            <h3>Slot Iklan &amp; Sidebar Menu Fleksibel</h3>
-            <p>Atur slot banner Header Leaderboard 728x90, sidebar 300x250, bawah artikel, kode AdSense, menu sidebar dinamis, hingga daftar kategori dan pos terbaru dari satu halaman Widgets.</p>
+            <div class="al-pillar-top">
+              <div class="al-pillar-ico">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+              </div>
+              <div class="al-pillar-num">02 / Widgets &amp; Monetization</div>
+            </div>
+            <h3>Ad Slots &amp; Dynamic Sidebar Menus</h3>
+            <p>Configure 728&times;90 header leaderboards, 300&times;250 sidebar promos, post-bottom banners, custom AdSense snippets, sidebar navigation menus, categories, and recent article feeds from Appearance &rarr; Widgets.</p>
           </article>
+
           <article class="al-pillar">
-            <div class="al-pillar-num">03 / OPTIMASI PENCARIAN</div>
-            <h3>Alates SEO Pro Bawaan Inti Sistem</h3>
-            <p>Pratinjau Google SERP real-time, skor keyword fokus, Schema.org JSON-LD otomatis, tag Open Graph, serta generator <code>/sitemap.xml</code> dan <code>/robots.txt</code>.</p>
+            <div class="al-pillar-top">
+              <div class="al-pillar-ico">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </div>
+              <div class="al-pillar-num">03 / Search Visibility</div>
+            </div>
+            <h3>Native Alates SEO Pro</h3>
+            <p>Preview Google SERP results in real time, score focus keywords, generate Schema.org JSON-LD structured data, customize Open Graph tags, and publish automatic XML sitemaps out of the box.</p>
           </article>
+
           <article class="al-pillar">
-            <div class="al-pillar-num">04 / KECEPATAN &amp; HEADLESS</div>
-            <h3>Single Go Binary + Headless JSON API</h3>
-            <p>Kompilasi ke satu file executable tanpa PHP atau setup database eksternal. Lengkap dengan endpoint JSON publik di <code>/api/v1/site</code>, <code>/api/v1/posts</code>, dan <code>/api/v1/pages</code>.</p>
+            <div class="al-pillar-top">
+              <div class="al-pillar-ico">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </div>
+              <div class="al-pillar-num">04 / Single-Binary Architecture</div>
+            </div>
+            <h3>Zero Dependencies + Headless API</h3>
+            <p>Ship a single statically compiled Go executable backed by embedded SQLite and assets — no PHP runtime or external DB required. Expose clean JSON via <code>/api/v1/site</code>, <code>/posts</code>, and <code>/pages</code>.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Live Theme Showcase -->
-    <section id="tema" class="al-section al-section-alt">
+    <!-- Theme Directory Showcase (WordPress.org/themes style) -->
+    <section id="themes" class="al-section al-section-alt">
       <div class="al-container">
         <div class="al-sec-head">
-          <h2>5 Tema Industri Unggulan + Demo Lengkap</h2>
-          <p>Setiap tema sudah terisi struktur halaman lengkap, fotografi editorial asli, dan dapat dipratinjau langsung sebelum diaktifkan.</p>
+          <h2>5 Flagship Industry Themes + Starter Suite</h2>
+          <p>Pre-populated with complete multi-section layouts and editorial photography. Inspect any live demo before activating.</p>
         </div>
-        <div class="al-themes-grid">
-          <div class="al-theme-card">
+
+        <div class="al-filter-bar">
+          <button type="button" class="al-filter-pill active" onclick="filterThemes('all', this)">All Themes (6)</button>
+          <button type="button" class="al-filter-pill" onclick="filterThemes('business', this)">Business</button>
+          <button type="button" class="al-filter-pill" onclick="filterThemes('conference', this)">Conference</button>
+          <button type="button" class="al-filter-pill" onclick="filterThemes('news', this)">News &amp; Editorial</button>
+          <button type="button" class="al-filter-pill" onclick="filterThemes('corporate', this)">Corporate</button>
+          <button type="button" class="al-filter-pill" onclick="filterThemes('education', this)">Education</button>
+        </div>
+
+        <div class="al-themes-grid" id="themesGrid">
+          <div class="al-theme-card" data-cat="business">
             <div class="al-theme-thumb">
               <span class="al-theme-cat">Business &amp; Advisory</span>
               <img src="/assets/demos/hero-conseil.jpg" alt="Conseil BizPro">
             </div>
             <div class="al-theme-body">
               <h3>Conseil BizPro</h3>
-              <p>Terinspirasi Conseil — split hero eksekutif, layanan bernomor, kartu tim kepemimpinan, paket retainer 3 tingkat, studi kasus, dan peta lokasi.</p>
+              <p>Split executive hero, monochrome partner strip, numbered services, leadership portraits, 3-tier retainers, case briefs, and HQ map.</p>
               <div class="al-theme-actions">
                 <button type="button" class="al-btn al-btn-primary al-btn-sm" onclick="openDemo('/demos/bisnis_agency/', 'Conseil BizPro')">Live Demo</button>
-                <a class="al-btn al-btn-outline al-btn-sm" href="/demos/bisnis_agency/" target="_blank">Tab Baru</a>
+                <a class="al-btn al-btn-outline al-btn-sm" href="/demos/bisnis_agency/" target="_blank">New Tab</a>
               </div>
             </div>
           </div>
 
-          <div class="al-theme-card">
+          <div class="al-theme-card" data-cat="conference">
             <div class="al-theme-thumb">
               <span class="al-theme-cat">Conference &amp; Summit</span>
               <img src="/assets/demos/hero-conference.jpg" alt="Eventix Summit Pro">
             </div>
             <div class="al-theme-body">
               <h3>Eventix Summit Pro</h3>
-              <p>Hero panggung auditorium, penghitung peserta &amp; pembicara, jadwal konferensi 2 hari terstruktur, profil keynote, dan tingkat tiket.</p>
+              <p>Full-bleed stage hero, delegate &amp; speaker counters, structured 2-day timetable, keynote speaker grid, ticket tiers, and venue map.</p>
               <div class="al-theme-actions">
                 <button type="button" class="al-btn al-btn-primary al-btn-sm" onclick="openDemo('/demos/conference_pro/', 'Eventix Summit Pro')">Live Demo</button>
-                <a class="al-btn al-btn-outline al-btn-sm" href="/demos/conference_pro/" target="_blank">Tab Baru</a>
+                <a class="al-btn al-btn-outline al-btn-sm" href="/demos/conference_pro/" target="_blank">New Tab</a>
               </div>
             </div>
           </div>
 
-          <div class="al-theme-card">
+          <div class="al-theme-card" data-cat="news">
             <div class="al-theme-thumb">
               <span class="al-theme-cat">News &amp; Magazine</span>
               <img src="/assets/demos/hero-news.jpg" alt="WartaPress Magazine">
             </div>
             <div class="al-theme-body">
               <h3>WartaPress Magazine</h3>
-              <p>Portal berita bergaya broadsheet dengan tipografi Newsreader, grid headline + wire dispatches, slot iklan 728x90, dan sidebar sticky.</p>
+              <p>Broadsheet news portal with Newsreader serif headlines, lead story + wire rail grid, 728&times;90 leaderboard slot, and sticky sidebar.</p>
               <div class="al-theme-actions">
                 <button type="button" class="al-btn al-btn-primary al-btn-sm" onclick="openDemo('/demos/berita_news/', 'WartaPress Magazine')">Live Demo</button>
-                <a class="al-btn al-btn-outline al-btn-sm" href="/demos/berita_news/" target="_blank">Tab Baru</a>
+                <a class="al-btn al-btn-outline al-btn-sm" href="/demos/berita_news/" target="_blank">New Tab</a>
               </div>
             </div>
           </div>
 
-          <div class="al-theme-card">
+          <div class="al-theme-card" data-cat="corporate">
             <div class="al-theme-thumb">
               <span class="al-theme-cat">Corporate Profile</span>
               <img src="/assets/demos/hero-corporate.jpg" alt="Korpora Enterprise">
             </div>
             <div class="al-theme-body">
               <h3>Korpora Enterprise</h3>
-              <p>Profil korporasi berstandar Swiss dengan hero arsitektural, strip mitra institusional, metrik kepatuhan ISO, dewan direksi, dan form RFP.</p>
+              <p>Swiss architectural corporate theme with steel-grid typography, institutional partners, ISO compliance bars, board grid, and RFP form.</p>
               <div class="al-theme-actions">
                 <button type="button" class="al-btn al-btn-primary al-btn-sm" onclick="openDemo('/demos/perusahaan_corp/', 'Korpora Enterprise')">Live Demo</button>
-                <a class="al-btn al-btn-outline al-btn-sm" href="/demos/perusahaan_corp/" target="_blank">Tab Baru</a>
+                <a class="al-btn al-btn-outline al-btn-sm" href="/demos/perusahaan_corp/" target="_blank">New Tab</a>
               </div>
             </div>
           </div>
 
-          <div class="al-theme-card">
+          <div class="al-theme-card" data-cat="education">
             <div class="al-theme-thumb">
               <span class="al-theme-cat">Education &amp; Campus</span>
               <img src="/assets/demos/hero-campus.jpg" alt="Akademika Edu Pro">
             </div>
             <div class="al-theme-body">
               <h3>Akademika Edu Pro</h3>
-              <p>Desain kampus pine &amp; gold klasik dengan tajuk Playfair Display, katalog program studi, berita riset, FAQ admisi, dan formulir prospektus.</p>
+              <p>Collegiate pine-and-gold design featuring Playfair Display headings, degree tracks, research dispatches, admissions FAQ, and campus map.</p>
               <div class="al-theme-actions">
                 <button type="button" class="al-btn al-btn-primary al-btn-sm" onclick="openDemo('/demos/pendidikan_edu/', 'Akademika Edu Pro')">Live Demo</button>
-                <a class="al-btn al-btn-outline al-btn-sm" href="/demos/pendidikan_edu/" target="_blank">Tab Baru</a>
+                <a class="al-btn al-btn-outline al-btn-sm" href="/demos/pendidikan_edu/" target="_blank">New Tab</a>
               </div>
             </div>
           </div>
 
-          <div class="al-theme-card">
+          <div class="al-theme-card" data-cat="business">
             <div class="al-theme-thumb">
               <span class="al-theme-cat">Starter Core</span>
               <img src="/assets/demos/article-tech.jpg" alt="Modern SaaS">
             </div>
             <div class="al-theme-body">
               <h3>Modern SaaS + Starter Suite</h3>
-              <p>Termasuk 3 tema ringan tambahan: Modern SaaS, Minimalist Studio, dan Editorial Press — siap disesuaikan lewat Site Customizer.</p>
+              <p>Includes 3 lightweight core themes — Modern SaaS, Minimalist Studio, and Editorial Press — fully customizable via Site Customizer.</p>
               <div class="al-theme-actions">
                 <button type="button" class="al-btn al-btn-primary al-btn-sm" onclick="openDemo('/demos/modern_saas/', 'Modern SaaS')">Live Demo</button>
-                <a class="al-btn al-btn-outline al-btn-sm" href="/demos/modern_saas/" target="_blank">Tab Baru</a>
+                <a class="al-btn al-btn-outline al-btn-sm" href="/demos/modern_saas/" target="_blank">New Tab</a>
               </div>
             </div>
           </div>
@@ -208,98 +244,97 @@
     </section>
 
     <!-- GitHub Installation Section -->
-    <section id="instalasi" class="al-section">
+    <section id="install" class="al-section">
       <div class="al-container al-install-grid">
         <div>
           <span class="al-eyebrow">OPEN SOURCE REPOSITORY</span>
-          <h2 style="font-size:clamp(28px,3.4vw,38px);margin-bottom:14px;">Pasang Alates CMS di server Anda dalam hitungan detik</h2>
-          <p style="color:var(--al-muted);margin-bottom:20px;">
-            Seluruh kode sumber tersedia di GitHub di bawah lisensi MIT. Cukup klon repositori atau jalankan skrip instalasi satu baris, lalu buka wizard <code>/install</code> di browser.
+          <h2 style="font-size:clamp(28px,3.4vw,38px);margin-bottom:14px;">Deploy Alates CMS to your server in seconds</h2>
+          <p style="color:var(--wp-muted);margin-bottom:22px;">
+            The complete Go source code, self-hosted TinyMCE assets, and all themes are published under the MIT License on GitHub. Run the one-line installer or build from source, then open <code>/install</code> in your browser.
           </p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <a href="https://github.com/triandi30/alates" target="_blank" rel="noopener" class="al-btn al-btn-dark">Buka GitHub triandi30/alates</a>
-            <a href="https://github.com/triandi30/alates/archive/refs/heads/main.zip" class="al-btn al-btn-outline">Unduh ZIP</a>
+            <a href="https://github.com/triandi30/alates" target="_blank" rel="noopener" class="al-btn al-btn-dark">View on GitHub</a>
+            <a href="https://github.com/triandi30/alates/archive/refs/heads/main.zip" class="al-btn al-btn-outline">Download ZIP</a>
           </div>
         </div>
 
         <div class="al-code-box">
           <div class="al-code-head">
-            <span>Quick Install via Terminal</span>
-            <button type="button" class="al-copy-btn" onclick="copyInstall()">Salin Perintah</button>
+            <div class="al-code-tabs">
+              <button type="button" class="al-code-tab active" onclick="setInstallTab('oneline', this)">One-Line Install</button>
+              <button type="button" class="al-code-tab" onclick="setInstallTab('manual', this)">Clone &amp; Build</button>
+              <button type="button" class="al-code-tab" onclick="setInstallTab('docker', this)">Docker</button>
+            </div>
+            <button type="button" class="al-copy-btn" onclick="copyInstall()">Copy</button>
           </div>
-          <pre id="installCmd" style="margin:0;white-space:pre-wrap;"># 1. Instalasi cepat satu baris (Linux / macOS)
+          <pre id="installCmd" class="al-code-body"># Install &amp; build directly from GitHub (Linux / macOS)
 curl -fsSL https://raw.githubusercontent.com/triandi30/alates/main/install.sh | bash
-
-# 2. Atau clone &amp; build manual dengan Go
-git clone https://github.com/triandi30/alates.git
-cd alates
-CGO_ENABLED=0 go build -ldflags="-s -w" -o bin/alates ./cmd/alates
-./bin/alates</pre>
+cd alates &amp;&amp; ./bin/alates</pre>
         </div>
       </div>
     </section>
 
     <!-- Live Community Usage Statistics -->
-    <section id="statistik" class="al-section al-section-alt">
+    <section id="stats" class="al-section al-section-alt">
       <div class="al-container">
         <div class="al-sec-head">
-          <h2>Statistik Penggunaan Ekosistem Alates</h2>
-          <p>Pantau adopsi instalasi aktif Alates CMS, distribusi tema, sistem operasi server, dan aktivitas repositori GitHub secara real-time.</p>
+          <h2>Ecosystem Usage Statistics</h2>
+          <p>Real-time anonymous adoption metrics reported by active Alates installations (no personal domains, IP payloads, or user data — opt out anytime).</p>
         </div>
         <div class="al-stats-grid">
-          <div class="al-stat-card"><div class="al-stat-val" id="stTotal">&mdash;</div><div class="al-stat-lbl">Total Instalasi Unik</div></div>
-          <div class="al-stat-card"><div class="al-stat-val" id="st30d">&mdash;</div><div class="al-stat-lbl">Aktif (30 Hari Terakhir)</div></div>
-          <div class="al-stat-card"><div class="al-stat-val" id="stContent">&mdash;</div><div class="al-stat-lbl">Halaman &amp; Artikel Diterbitkan</div></div>
+          <div class="al-stat-card"><div class="al-stat-val" id="stTotal">&mdash;</div><div class="al-stat-lbl">Unique Installations</div></div>
+          <div class="al-stat-card"><div class="al-stat-val" id="st30d">&mdash;</div><div class="al-stat-lbl">Active Sites (30 Days)</div></div>
+          <div class="al-stat-card"><div class="al-stat-val" id="stContent">&mdash;</div><div class="al-stat-lbl">Published Pages &amp; Posts</div></div>
           <div class="al-stat-card"><div class="al-stat-val" id="stGhStars">&mdash;</div><div class="al-stat-lbl">GitHub Stars (<span id="stGhForks">0</span> forks)</div></div>
         </div>
         <div class="al-stats-break">
           <div class="al-break-card">
-            <h3>Distribusi Tema Aktif</h3>
-            <div id="stThemes" style="color:var(--al-muted);font-size:13.5px;">Memuat statistik tema...</div>
+            <h3>Active Theme Distribution</h3>
+            <div id="stThemes" style="color:var(--wp-muted);font-size:13.5px;">Loading theme metrics...</div>
           </div>
           <div class="al-break-card">
-            <h3>Sistem Operasi Server &amp; Telemetri</h3>
-            <div id="stOS" style="color:var(--al-muted);font-size:13.5px;">Memuat statistik platform...</div>
-            <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--al-border);font-size:12.5px;color:var(--al-muted);">
-              Endpoint publik: <code>GET /api/telemetry/stats</code> &bull; Opt-out via <code>-no-telemetry</code> atau Admin Settings.
+            <h3>Server Platforms &amp; Telemetry</h3>
+            <div id="stOS" style="color:var(--wp-muted);font-size:13.5px;">Loading platform breakdown...</div>
+            <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--wp-border);font-size:12.5px;color:var(--wp-muted);">
+              Public JSON API: <code>GET /api/telemetry/stats</code> &bull; Disable with <code>-no-telemetry</code> or in Admin Settings.
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Editions Comparison -->
-    <section id="paket" class="al-section">
+    <!-- Editions -->
+    <section id="editions" class="al-section">
       <div class="al-container">
         <div class="al-sec-head">
-          <h2>Fleksibel untuk kreator, media, dan perusahaan</h2>
-          <p>Bebas kunci vendor — jalankan di VPS pribadi, container Docker, maupun server internal Anda.</p>
+          <h2>Freedom to publish on your own terms</h2>
+          <p>Zero vendor lock-in. Deploy Alates on any VPS, container cluster, or bare-metal server.</p>
         </div>
         <div class="al-plans-grid">
           <div class="al-plan">
             <div class="al-plan-tag">Open Source Core</div>
             <h3>Community MIT</h3>
-            <div class="al-plan-price">Gratis</div>
+            <div class="al-plan-price">Free</div>
             <ul>
-              <li>Binary Go tunggal + SQLite tertanam</li>
-              <li>Alates Sayap Visual Builder + TinyMCE</li>
-              <li>SEO Pro, Sitemap XML &amp; JSON-LD</li>
-              <li>Slot Iklan &amp; Sidebar Menu Widgets</li>
+              <li>Single Go binary + embedded SQLite</li>
+              <li>Alates Sayap Visual Builder + TinyMCE 6</li>
+              <li>SEO Pro, XML Sitemap &amp; JSON-LD Schema</li>
+              <li>Ad Banner Slots &amp; Sidebar Menu Widgets</li>
             </ul>
-            <a href="https://github.com/triandi30/alates" target="_blank" rel="noopener" class="al-btn al-btn-outline">Clone di GitHub</a>
+            <a href="https://github.com/triandi30/alates" target="_blank" rel="noopener" class="al-btn al-btn-outline">Clone Repository</a>
           </div>
 
           <div class="al-plan highlight">
             <div class="al-plan-tag">Bundled Showcase</div>
-            <h3>5 Tema Industri</h3>
-            <div class="al-plan-price">Termasuk</div>
+            <h3>5 Industry Themes</h3>
+            <div class="al-plan-price">Included</div>
             <ul>
               <li>Conseil BizPro, Eventix, WartaPress</li>
-              <li>Korpora Enterprise &amp; Akademika Edu</li>
-              <li>Live Demo Preview sebelum aktivasi</li>
-              <li>Import konten &amp; foto editorial 1 klik</li>
+              <li>Korpora Enterprise &amp; Akademika Edu Pro</li>
+              <li>Interactive Live Demo before activation</li>
+              <li>One-click starter content &amp; photography</li>
             </ul>
-            <a href="#tema" class="al-btn al-btn-primary">Lihat 5 Tema</a>
+            <a href="#themes" class="al-btn al-btn-primary">Browse Themes</a>
           </div>
 
           <div class="al-plan">
@@ -307,12 +342,12 @@ CGO_ENABLED=0 go build -ldflags="-s -w" -o bin/alates ./cmd/alates
             <h3>Headless &amp; Docker</h3>
             <div class="al-plan-price">API v1</div>
             <ul>
-              <li>Endpoint JSON /api/v1/site, posts, pages</li>
-              <li>Dockerfile multi-stage siap produksi</li>
-              <li>Upload media &amp; manajemen peran pengguna</li>
-              <li>Custom CSS &amp; sistem hook plugin modular</li>
+              <li>Public JSON /api/v1/site, posts, pages</li>
+              <li>Production multi-stage Dockerfile</li>
+              <li>Role-based accounts &amp; Media Library</li>
+              <li>Modular plugin hooks &amp; Custom CSS</li>
             </ul>
-            <a href="https://github.com/triandi30/alates#readme" target="_blank" rel="noopener" class="al-btn al-btn-outline">Baca Dokumentasi</a>
+            <a href="https://github.com/triandi30/alates#readme" target="_blank" rel="noopener" class="al-btn al-btn-outline">Read Documentation</a>
           </div>
         </div>
       </div>
@@ -326,19 +361,19 @@ CGO_ENABLED=0 go build -ldflags="-s -w" -o bin/alates ./cmd/alates
           <img src="/assets/alates-logo.jpg" alt="Alates">
           <span>Alates CMS</span>
         </a>
-        <p style="font-size:13.5px;opacity:0.8;max-width:34ch;">
-          Collaborative Content Ecosystem — One Colony. Infinite Possibilities. Dibangun di atas Go dengan filosofi penerbitan terbuka.
+        <p style="font-size:13.5px;opacity:0.82;max-width:34ch;">
+          Collaborative Content Ecosystem — One Colony. Infinite Possibilities. Built in Go for fast, open publishing.
         </p>
       </div>
       <div>
-        <h4>Produk</h4>
-        <a href="#fitur">Sayap Page Builder</a>
-        <a href="#tema">Galeri Tema</a>
-        <a href="#fitur">SEO Pro &amp; Ad Slots</a>
-        <a href="#instalasi">Instalasi Cepat</a>
+        <h4>Platform</h4>
+        <a href="#features">Sayap Page Builder</a>
+        <a href="#themes">Theme Directory</a>
+        <a href="#stats">Ecosystem Stats</a>
+        <a href="#install">Quick Install</a>
       </div>
       <div>
-        <h4>Demo Langsung</h4>
+        <h4>Live Demos</h4>
         <a href="/demos/bisnis_agency/" target="_blank">Conseil BizPro</a>
         <a href="/demos/conference_pro/" target="_blank">Eventix Summit Pro</a>
         <a href="/demos/berita_news/" target="_blank">WartaPress Magazine</a>
@@ -346,10 +381,10 @@ CGO_ENABLED=0 go build -ldflags="-s -w" -o bin/alates ./cmd/alates
         <a href="/demos/pendidikan_edu/" target="_blank">Akademika Edu Pro</a>
       </div>
       <div>
-        <h4>Repositori</h4>
-        <a href="https://github.com/triandi30/alates" target="_blank" rel="noopener">GitHub Source Code</a>
+        <h4>Repository</h4>
+        <a href="https://github.com/triandi30/alates" target="_blank" rel="noopener">GitHub Source</a>
         <a href="https://github.com/triandi30/alates/blob/main/install.sh" target="_blank" rel="noopener">install.sh Script</a>
-        <a href="https://github.com/triandi30/alates/blob/main/LICENSE" target="_blank" rel="noopener">Lisensi MIT</a>
+        <a href="https://github.com/triandi30/alates/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
       </div>
     </div>
     <div class="al-container al-footer-bottom">
@@ -364,8 +399,8 @@ CGO_ENABLED=0 go build -ldflags="-s -w" -o bin/alates ./cmd/alates
       <div class="al-modal-head">
         <strong id="demoModalTitle">Live Theme Demo</strong>
         <div style="display:flex;gap:8px;align-items:center;">
-          <a id="demoTabLink" href="#" target="_blank" class="al-btn al-btn-outline al-btn-sm" style="background:transparent;color:#fff;border-color:rgba(255,255,255,0.25);">Buka Tab Baru</a>
-          <button type="button" class="al-btn al-btn-primary al-btn-sm" onclick="closeDemo()">Tutup</button>
+          <a id="demoTabLink" href="#" target="_blank" class="al-btn al-btn-outline al-btn-sm" style="background:transparent;color:#fff;border-color:rgba(255,255,255,0.25);">Open in New Tab</a>
+          <button type="button" class="al-btn al-btn-primary al-btn-sm" onclick="closeDemo()">Close</button>
         </div>
       </div>
       <iframe id="demoFrame" src="about:blank" title="Alates Theme Demo"></iframe>
@@ -373,22 +408,52 @@ CGO_ENABLED=0 go build -ldflags="-s -w" -o bin/alates ./cmd/alates
   </div>
 
   <script>
+    const INSTALL_SNIPPETS = {
+      oneline: "# Install & build directly from GitHub (Linux / macOS)\ncurl -fsSL https://raw.githubusercontent.com/triandi30/alates/main/install.sh | bash\ncd alates && ./bin/alates",
+      manual: "# Clone repository and compile a standalone static binary\ngit clone https://github.com/triandi30/alates.git\ncd alates\nCGO_ENABLED=0 go build -ldflags=\"-s -w\" -o bin/alates ./cmd/alates\n./bin/alates",
+      docker: "# Build & run with persistent SQLite and uploads volume\ngit clone https://github.com/triandi30/alates.git && cd alates\ndocker build -t alates-cms .\ndocker run -d -p 8080:8080 -v alates_data:/data alates-cms"
+    };
+
+    function setInstallTab(key, btn) {
+      document.getElementById('installCmd').textContent = INSTALL_SNIPPETS[key] || INSTALL_SNIPPETS.oneline;
+      document.querySelectorAll('.al-code-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function switchHeroPreview(slug, label, img, btn) {
+      document.getElementById('heroPreviewImg').src = img;
+      document.getElementById('heroPreviewLabel').innerHTML = '<strong>' + label.split(' — ')[0] + '</strong> — ' + (label.split(' — ')[1] || '');
+      document.getElementById('heroPreviewBtn').onclick = () => openDemo('/demos/' + slug + '/', label.split(' — ')[0]);
+      document.querySelectorAll('.al-hero-switch button').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function filterThemes(cat, btn) {
+      document.querySelectorAll('.al-filter-pill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('#themesGrid .al-theme-card').forEach(card => {
+        card.hidden = cat !== 'all' && card.dataset.cat !== cat;
+      });
+    }
+
     function openDemo(url, name) {
       document.getElementById('demoModalTitle').textContent = 'Live Demo: ' + name;
       document.getElementById('demoTabLink').href = url;
       document.getElementById('demoFrame').src = url;
       document.getElementById('demoModal').hidden = false;
     }
+
     function closeDemo() {
       document.getElementById('demoModal').hidden = true;
       document.getElementById('demoFrame').src = 'about:blank';
     }
+
     function copyInstall() {
       const txt = document.getElementById('installCmd').textContent;
       navigator.clipboard?.writeText(txt).then(() => {
         const btn = document.querySelector('.al-copy-btn');
-        btn.textContent = 'Tersalin!';
-        setTimeout(() => { btn.textContent = 'Salin Perintah'; }, 1800);
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
       });
     }
 
@@ -409,14 +474,14 @@ CGO_ENABLED=0 go build -ldflags="-s -w" -o bin/alates ./cmd/alates
         document.getElementById('stTotal').textContent = st.total_installations ?? 0;
         document.getElementById('st30d').textContent = st.active_30d ?? 0;
         document.getElementById('stContent').textContent = (st.total_posts || 0) + (st.total_pages || 0);
-        renderBars('stThemes', st.by_theme, 'Belum ada laporan instalasi aktif — instalasi pertama dari GitHub akan otomatis tercatat di sini.');
-        renderBars('stOS', st.by_os, 'Menunggu ping telemetri anonim pertama.');
+        renderBars('stThemes', st.by_theme, 'No active installations reported yet — the first production server ping will populate live theme stats.');
+        renderBars('stOS', st.by_os, 'Awaiting first anonymous installation heartbeat.');
       } catch (_) {
         document.getElementById('stTotal').textContent = '0';
         document.getElementById('st30d').textContent = '0';
         document.getElementById('stContent').textContent = '0';
-        document.getElementById('stThemes').textContent = 'Statistik live aktif otomatis setelah server Alates mengirimkan ping anonim pertama.';
-        document.getElementById('stOS').textContent = 'Endpoint API: /api/telemetry/stats';
+        document.getElementById('stThemes').textContent = 'Live theme distribution updates automatically once active Alates servers report telemetry.';
+        document.getElementById('stOS').textContent = 'Telemetry API endpoint: /api/telemetry/stats';
       }
       try {
         const ghRes = await fetch('https://api.github.com/repos/triandi30/alates');

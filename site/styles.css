@@ -1,13 +1,13 @@
 :root {
-  --al-bg: #ffffff;
-  --al-surface: #f7f6f2;
-  --al-ink: #111827;
-  --al-muted: #4b5563;
-  --al-border: #e5e7eb;
-  --al-accent: #e86c1a;
-  --al-accent-dark: #c4540c;
-  --al-forest: #0f2421;
-  --al-radius: 6px;
+  --wp-ink: #101517;
+  --wp-text: #1e293b;
+  --wp-muted: #50575e;
+  --wp-surface: #f6f7f7;
+  --wp-border: #dcdcde;
+  --wp-blue: #3858e9;
+  --wp-blue-hover: #2140d0;
+  --wp-amber: #e86c1a;
+  --wp-radius: 6px;
 }
 
 * { box-sizing: border-box; }
@@ -15,211 +15,233 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  color: var(--al-ink);
-  background: var(--al-bg);
-  line-height: 1.6;
+  color: var(--wp-ink);
+  background: #ffffff;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3, h4 { letter-spacing: -0.025em; margin-top: 0; }
-.al-serif { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-style: italic; }
+h1, h2, h3, h4 { letter-spacing: -0.025em; margin-top: 0; color: var(--wp-ink); }
+.wp-serif { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-style: italic; }
 
-.al-container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.al-container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 28px; }
 
-/* Top announcement bar (wordpress.com/id style) */
+/* WordPress-style Announcement Bar */
 .al-top-strip {
-  background: var(--al-ink);
-  color: #f9fafb;
+  background: #101517;
+  color: #f0f0f1;
   font-size: 12.5px;
-  padding: 9px 0;
+  padding: 9px 16px;
   text-align: center;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
 }
-.al-top-strip a { color: #fb923c; font-weight: 600; text-decoration: none; margin-left: 6px; }
+.al-top-strip a { color: #fb923c; font-weight: 600; text-decoration: none; margin-left: 8px; }
 .al-top-strip a:hover { text-decoration: underline; }
 
-/* Header */
+/* Navigation Header */
 .al-header {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(255,255,255,0.94);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--al-border);
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--wp-border);
 }
-.al-header-inner {
-  height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 24px;
-}
-.al-brand {
-  display: flex; align-items: center; gap: 10px;
-  text-decoration: none; color: var(--al-ink); font-weight: 800; font-size: 19px;
-}
+.al-header-inner { height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.al-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--wp-ink); font-weight: 800; font-size: 19px; }
 .al-brand img { height: 34px; width: auto; border-radius: 6px; }
-.al-nav { display: flex; align-items: center; gap: 26px; }
-.al-nav a { color: var(--al-muted); text-decoration: none; font-weight: 600; font-size: 14px; }
-.al-nav a:hover { color: var(--al-ink); }
+.al-nav { display: flex; align-items: center; gap: 28px; }
+.al-nav a { color: var(--wp-muted); text-decoration: none; font-weight: 600; font-size: 14px; transition: color .15s; }
+.al-nav a:hover { color: var(--wp-blue); }
 .al-header-cta { display: flex; align-items: center; gap: 10px; }
 
 /* Buttons */
 .al-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  padding: 11px 22px; border-radius: var(--al-radius);
+  padding: 12px 22px; border-radius: var(--wp-radius);
   font-weight: 600; font-size: 14.5px; text-decoration: none; cursor: pointer;
   border: 1px solid transparent; transition: all .15s ease;
 }
-.al-btn-primary { background: var(--al-accent); color: #fff; }
-.al-btn-primary:hover { background: var(--al-accent-dark); }
-.al-btn-dark { background: var(--al-ink); color: #fff; }
-.al-btn-dark:hover { background: #1f2937; }
-.al-btn-outline { border-color: var(--al-border); color: var(--al-ink); background: #fff; }
-.al-btn-outline:hover { border-color: var(--al-ink); }
-.al-btn-sm { padding: 8px 14px; font-size: 13px; }
+.al-btn-primary { background: var(--wp-blue); color: #fff; }
+.al-btn-primary:hover { background: var(--wp-blue-hover); }
+.al-btn-accent { background: var(--wp-amber); color: #fff; }
+.al-btn-accent:hover { filter: brightness(0.92); }
+.al-btn-dark { background: var(--wp-ink); color: #fff; }
+.al-btn-dark:hover { background: #2c3338; }
+.al-btn-outline { border-color: var(--wp-border); color: var(--wp-ink); background: #fff; }
+.al-btn-outline:hover { border-color: var(--wp-ink); background: var(--wp-surface); }
+.al-btn-sm { padding: 8px 15px; font-size: 13px; }
 
-/* Hero (WordPress.com/id inspired clean editorial product hero) */
+/* Hero Section (WordPress.com clean split showcase) */
 .al-hero {
-  background: linear-gradient(180deg, #faf9f5 0%, #ffffff 100%);
-  padding: 76px 0 64px;
-  border-bottom: 1px solid var(--al-border);
+  background: linear-gradient(180deg, #f6f7f7 0%, #ffffff 100%);
+  padding: 78px 0 68px;
+  border-bottom: 1px solid var(--wp-border);
 }
-.al-hero-grid {
-  display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center;
-}
+.al-hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 52px; align-items: center; }
 .al-eyebrow {
   display: inline-block; font-size: 11.5px; font-weight: 700; text-transform: uppercase;
-  letter-spacing: 0.12em; color: var(--al-accent-dark);
-  padding-bottom: 5px; border-bottom: 2px solid var(--al-accent); margin-bottom: 18px;
+  letter-spacing: 0.12em; color: var(--wp-blue); margin-bottom: 16px;
 }
-.al-hero h1 {
-  font-size: clamp(36px, 4.5vw, 54px); line-height: 1.08; margin-bottom: 20px; font-weight: 800;
-}
-.al-hero-sub {
-  font-size: 17.5px; color: var(--al-muted); margin: 0 0 28px; max-width: 54ch;
-}
-.al-hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+.al-hero h1 { font-size: clamp(38px, 4.6vw, 56px); line-height: 1.06; margin-bottom: 20px; font-weight: 800; }
+.al-hero-sub { font-size: 17.5px; color: var(--wp-muted); margin: 0 0 28px; max-width: 54ch; }
+.al-hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 30px; }
 .al-hero-proof {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
-  padding-top: 22px; border-top: 1px solid var(--al-border);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
+  padding-top: 22px; border-top: 1px solid var(--wp-border);
 }
-.al-proof-item strong { display: block; font-size: 20px; color: var(--al-ink); }
-.al-proof-item span { font-size: 12.5px; color: var(--al-muted); }
+.al-proof-item strong { display: block; font-size: 19px; color: var(--wp-ink); }
+.al-proof-item span { font-size: 12.5px; color: var(--wp-muted); }
 
+/* Hero Interactive Browser Card */
 .al-hero-frame {
-  border: 1px solid var(--al-border); border-radius: 10px; overflow: hidden;
-  background: #fff; box-shadow: 0 24px 60px rgba(15,23,42,0.1);
+  border: 1px solid var(--wp-border); border-radius: 10px; overflow: hidden;
+  background: #fff; box-shadow: 0 24px 60px rgba(16,21,23,0.12);
 }
 .al-browser-top {
-  height: 32px; background: #111827; color: #9ca3af; font-size: 11px;
-  padding: 0 12px; display: flex; align-items: center; justify-content: space-between;
+  height: 36px; background: #101517; color: #94a3b8; font-size: 11.5px;
+  padding: 0 14px; display: flex; align-items: center; justify-content: space-between;
 }
 .al-dots { display: flex; gap: 5px; }
-.al-dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.25); }
+.al-dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.28); }
+.al-hero-switch { display: flex; gap: 4px; }
+.al-hero-switch button {
+  background: rgba(255,255,255,0.08); border: none; color: #cbd5e1;
+  padding: 3px 9px; border-radius: 4px; font-size: 11px; cursor: pointer; font-weight: 600;
+}
+.al-hero-switch button.active { background: var(--wp-blue); color: #fff; }
 .al-hero-frame img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
 .al-frame-caption {
   padding: 14px 18px; display: flex; align-items: center; justify-content: space-between;
-  font-size: 13px; border-top: 1px solid var(--al-border);
+  font-size: 13.5px; border-top: 1px solid var(--wp-border); background: #fff;
 }
 
 /* Sections */
-.al-section { padding: 72px 0; }
-.al-section-alt { background: var(--al-surface); border-top: 1px solid var(--al-border); border-bottom: 1px solid var(--al-border); }
-.al-sec-head { max-width: 680px; margin: 0 auto 44px; text-align: center; }
-.al-sec-head h2 { font-size: clamp(28px, 3.4vw, 38px); margin-bottom: 12px; }
-.al-sec-head p { margin: 0; color: var(--al-muted); font-size: 16px; }
+.al-section { padding: 76px 0; }
+.al-section-alt { background: var(--wp-surface); border-top: 1px solid var(--wp-border); border-bottom: 1px solid var(--wp-border); }
+.al-sec-head { max-width: 680px; margin: 0 auto 42px; text-align: center; }
+.al-sec-head h2 { font-size: clamp(28px, 3.4vw, 40px); margin-bottom: 12px; }
+.al-sec-head p { margin: 0; color: var(--wp-muted); font-size: 16px; }
 
-/* Pillar Cards */
+/* Capability Pillars */
 .al-pillars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .al-pillar {
-  background: #fff; border: 1px solid var(--al-border); border-radius: 8px; padding: 30px;
+  background: #fff; border: 1px solid var(--wp-border); border-radius: 8px; padding: 30px;
+  transition: border-color .15s, box-shadow .15s;
 }
-.al-pillar-num {
-  font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: var(--al-accent-dark); margin-bottom: 10px;
+.al-pillar:hover { border-color: var(--wp-blue); box-shadow: 0 10px 26px rgba(16,21,23,0.05); }
+.al-pillar-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.al-pillar-ico {
+  width: 40px; height: 40px; border-radius: 8px; background: #eff6ff; color: var(--wp-blue);
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
-.al-pillar h3 { font-size: 21px; margin-bottom: 10px; }
-.al-pillar p { margin: 0; color: var(--al-muted); font-size: 14.5px; line-height: 1.65; }
+.al-pillar-num { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--wp-blue); text-transform: uppercase; }
+.al-pillar h3 { font-size: 20px; margin-bottom: 8px; }
+.al-pillar p { margin: 0; color: var(--wp-muted); font-size: 14.5px; line-height: 1.65; }
 
-/* Themes Showcase */
-.al-themes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 24px; }
+/* Filter Pills & Theme Gallery (WordPress.org/themes style) */
+.al-filter-bar { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 30px; }
+.al-filter-pill {
+  padding: 7px 16px; border-radius: 999px; border: 1px solid var(--wp-border);
+  background: #fff; color: var(--wp-muted); font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.al-filter-pill.active, .al-filter-pill:hover { background: var(--wp-ink); color: #fff; border-color: var(--wp-ink); }
+
+.al-themes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
 .al-theme-card {
-  background: #fff; border: 1px solid var(--al-border); border-radius: 8px; overflow: hidden;
+  background: #fff; border: 1px solid var(--wp-border); border-radius: 8px; overflow: hidden;
   display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s;
 }
-.al-theme-card:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(15,23,42,0.08); }
-.al-theme-thumb { position: relative; height: 196px; overflow: hidden; background: #0f172a; }
-.al-theme-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.al-theme-card[hidden] { display: none; }
+.al-theme-card:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(16,21,23,0.08); }
+.al-theme-thumb { position: relative; height: 200px; overflow: hidden; background: #101517; }
+.al-theme-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
+.al-theme-card:hover .al-theme-thumb img { transform: scale(1.03); }
 .al-theme-cat {
-  position: absolute; top: 12px; left: 12px; background: rgba(17,24,39,0.85); color: #fff;
+  position: absolute; top: 12px; left: 12px; background: rgba(16,21,23,0.86); color: #fff;
   padding: 4px 10px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
 }
-.al-theme-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+.al-theme-body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
 .al-theme-body h3 { font-size: 19px; margin-bottom: 6px; }
-.al-theme-body p { font-size: 13.5px; color: var(--al-muted); margin: 0 0 18px; flex: 1; }
+.al-theme-body p { font-size: 13.5px; color: var(--wp-muted); margin: 0 0 18px; flex: 1; }
 .al-theme-actions { display: flex; gap: 8px; align-items: center; }
 
-/* GitHub Install Box */
-.al-install-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 36px; align-items: center; }
+/* GitHub Installation Tabs */
+.al-install-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px; align-items: center; }
 .al-code-box {
-  background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 22px;
+  background: #101517; color: #e2e8f0; border-radius: 8px; overflow: hidden;
   font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; line-height: 1.75;
-  overflow-x: auto; border: 1px solid #1e293b;
+  border: 1px solid #2c3338; box-shadow: 0 16px 36px rgba(16,21,23,0.12);
 }
 .al-code-head {
-  display: flex; justify-content: space-between; align-items: center;
-  margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1);
-  color: #94a3b8; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em;
+  display: flex; justify-content: space-between; align-items: center; padding: 10px 16px;
+  background: #1d2327; border-bottom: 1px solid rgba(255,255,255,0.08);
 }
+.al-code-tabs { display: flex; gap: 6px; }
+.al-code-tab {
+  background: transparent; border: none; color: #9ca3af; font-family: inherit;
+  font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 4px; cursor: pointer;
+}
+.al-code-tab.active { background: rgba(255,255,255,0.12); color: #fff; }
 .al-copy-btn {
-  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.16); color: #fff;
-  padding: 4px 10px; border-radius: 4px; font-size: 11.5px; cursor: pointer;
+  background: var(--wp-blue); border: none; color: #fff;
+  padding: 5px 11px; border-radius: 4px; font-size: 11.5px; font-weight: 600; cursor: pointer;
 }
-.al-copy-btn:hover { background: rgba(255,255,255,0.2); }
+.al-copy-btn:hover { background: var(--wp-blue-hover); }
+.al-code-body { padding: 20px; overflow-x: auto; margin: 0; white-space: pre-wrap; }
 
-/* Comparison / Plans */
-.al-plans-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.al-plan {
-  background: #fff; border: 1px solid var(--al-border); border-radius: 8px; padding: 28px;
-  display: flex; flex-direction: column;
-}
-.al-plan.highlight { border: 2px solid var(--al-accent); }
-.al-plan-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--al-accent-dark); margin-bottom: 6px; }
-.al-plan h3 { font-size: 20px; margin-bottom: 8px; }
-.al-plan-price { font-size: 32px; font-weight: 800; margin-bottom: 16px; }
-.al-plan ul { list-style: none; padding: 0; margin: 0 0 22px; flex: 1; display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; color: var(--al-muted); }
-.al-plan li::before { content: "✓ "; color: var(--al-accent-dark); font-weight: 800; }
-
-/* Live Telemetry Statistics */
+/* Ecosystem Usage Statistics */
 .al-stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-bottom: 24px; }
 .al-stat-card {
-  background: var(--al-surface); border: 1px solid var(--al-border); border-radius: 8px; padding: 22px;
+  background: #ffffff; border: 1px solid var(--wp-border); border-top: 3px solid var(--wp-blue);
+  border-radius: 8px; padding: 22px; box-shadow: 0 2px 8px rgba(16,21,23,0.04);
 }
-.al-stat-val { font-size: 32px; font-weight: 800; color: var(--al-ink); line-height: 1.1; font-variant-numeric: tabular-nums; }
-.al-stat-lbl { font-size: 13px; color: var(--al-muted); margin-top: 6px; font-weight: 500; }
+.al-stat-val { font-size: 34px; font-weight: 800; color: var(--wp-ink); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.al-stat-lbl { font-size: 13px; color: var(--wp-muted); margin-top: 6px; font-weight: 500; }
 .al-stats-break { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.al-break-card { background: #fff; border: 1px solid var(--al-border); border-radius: 8px; padding: 22px; }
-.al-break-card h3 { font-size: 16px; margin-bottom: 14px; }
+.al-break-card {
+  background: #ffffff; border: 1px solid var(--wp-border); border-radius: 8px; padding: 24px;
+  box-shadow: 0 2px 8px rgba(16,21,23,0.04);
+}
+.al-break-card h3 { font-size: 16.5px; margin-bottom: 14px; }
 .al-bar-row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
 .al-bar-track { height: 6px; border-radius: 999px; background: #e5e7eb; overflow: hidden; margin-bottom: 12px; }
-.al-bar-fill { height: 100%; background: var(--al-accent); border-radius: 999px; }
+.al-bar-fill { height: 100%; background: var(--wp-blue); border-radius: 999px; }
+
+/* Editions / Plans */
+.al-plans-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.al-plan {
+  background: #fff; border: 1px solid var(--wp-border); border-radius: 8px; padding: 30px;
+  display: flex; flex-direction: column;
+}
+.al-plan.highlight { border: 2px solid var(--wp-blue); box-shadow: 0 14px 32px rgba(56,88,233,0.08); }
+.al-plan-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--wp-blue); margin-bottom: 6px; }
+.al-plan h3 { font-size: 20px; margin-bottom: 8px; }
+.al-plan-price { font-size: 32px; font-weight: 800; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--wp-border); }
+.al-plan ul { list-style: none; padding: 0; margin: 0 0 24px; flex: 1; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; color: var(--wp-muted); }
+.al-plan li::before { content: "✓ "; color: var(--wp-blue); font-weight: 800; }
 
 /* Modal */
 .al-modal-backdrop {
-  position: fixed; inset: 0; background: rgba(15,23,42,0.75); z-index: 200;
+  position: fixed; inset: 0; background: rgba(16,21,23,0.78); z-index: 200;
   display: flex; align-items: center; justify-content: center; padding: 18px;
 }
 .al-modal-backdrop[hidden] { display: none; }
 .al-modal {
-  background: #fff; width: 100%; max-width: 1220px; height: 88vh; border-radius: 10px;
+  background: #fff; width: 100%; max-width: 1240px; height: 88vh; border-radius: 10px;
   overflow: hidden; display: flex; flex-direction: column;
 }
 .al-modal-head {
-  background: #111827; color: #fff; padding: 12px 18px;
+  background: #101517; color: #fff; padding: 12px 18px;
   display: flex; justify-content: space-between; align-items: center; gap: 12px;
 }
 .al-modal iframe { flex: 1; width: 100%; border: 0; background: #fff; }
 
-/* Footer */
-.al-footer { background: var(--al-forest); color: #d1d5db; padding: 56px 0 0; }
+/* Footer (WordPress.org dark footer) */
+.al-footer { background: #101517; color: #dcdcde; padding: 56px 0 0; }
 .al-footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 36px; padding-bottom: 42px; }
 .al-footer h4 { color: #fff; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 14px; }
-.al-footer a { display: block; color: #cbd5e1; text-decoration: none; font-size: 13.5px; margin-bottom: 8px; opacity: 0.82; }
-.al-footer a:hover { opacity: 1; color: #fff; }
+.al-footer a { display: block; color: #c3c4c7; text-decoration: none; font-size: 13.5px; margin-bottom: 8px; }
+.al-footer a:hover { color: #fff; }
 .al-footer-bottom {
-  border-top: 1px solid rgba(255,255,255,0.1); padding: 18px 0; font-size: 12.5px; color: #9ca3af;
+  border-top: 1px solid rgba(255,255,255,0.1); padding: 18px 0; font-size: 12.5px; color: #8c8f94;
   display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
 }
 
