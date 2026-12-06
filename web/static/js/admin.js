@@ -208,7 +208,7 @@ window.GP = (() => {
           <form onsubmit="return GP.addCategory(event, this)">
             <div class="gp-field"><label>Name</label><input class="gp-input" name="name" required></div>
             <div class="gp-field"><label>Slug (optional)</label><input class="gp-input" name="slug"></div>
-            <div class="gp-field"><label>Description</label><textarea class="gp-textarea" name="description" rows="2"></textarea></div>
+            <div class="gp-field"><label>Description (TinyMCE)</label><textarea id="tmceCatDesc" class="gp-textarea" name="description" rows="2"></textarea></div>
             <button class="gp-btn gp-btn-primary" type="submit">Add Category</button>
           </form>
         </div>
@@ -228,13 +228,17 @@ window.GP = (() => {
         </div>
       </div>
     `;
+    window._catDescHtml = '';
+    if (window.GPBuilder?.mountTinyMCE) {
+      GPBuilder.mountTinyMCE('#tmceCatDesc', '', v => { window._catDescHtml = v; }, 160);
+    }
   }
 
   async function addCategory(e, form) {
     e.preventDefault();
     await api('/api/categories', {
       method: 'POST',
-      body: JSON.stringify({ name: form.name.value, slug: form.slug.value, description: form.description.value })
+      body: JSON.stringify({ name: form.name.value, slug: form.slug.value, description: window._catDescHtml || form.description.value })
     });
     toast('Category created!');
     render();

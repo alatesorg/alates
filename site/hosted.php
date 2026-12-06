@@ -279,7 +279,7 @@ function cleanSafeHTML(string $html): string {
     $html = preg_replace('#<style\b[^>]*>.*?</style>#is', '', $html) ?? '';
     $html = preg_replace('#\son[a-z]+\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+)#i', '', $html) ?? '';
     $html = preg_replace('#javascript\s*:#i', 'blocked:', $html) ?? '';
-    return strip_tags($html, '<section><div><span><p><br><strong><em><b><i><u><ul><ol><li><a><h2><h3><h4><blockquote><code><article>');
+    return strip_tags($html, '<section><div><span><p><br><strong><em><b><i><u><s><hr><ul><ol><li><a><h2><h3><h4><blockquote><code><pre><article><table><thead><tbody><tr><th><td>');
 }
 
 function cleanHexColor(string $hex): string {
@@ -1082,7 +1082,7 @@ if (preg_match('#^/admin/?$#', $reqUri)) {
             cleanHexColor((string)($_POST['accent_color'] ?? '')),
             trim((string)$_POST['hero_badge']),
             trim((string)$_POST['hero_title']) ?: $site['hero_title'],
-            trim((string)$_POST['hero_subtitle']),
+            cleanSafeHTML((string)$_POST['hero_subtitle']),
             trim((string)$_POST['cta_text']) ?: 'Get Started',
             cleanSafeHTML((string)$_POST['about_html']),
             cleanSafeHTML((string)($_POST['sections_html'] ?? '')),
@@ -1102,17 +1102,37 @@ if (preg_match('#^/admin/?$#', $reqUri)) {
     }
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_post'])) {
         $pt = trim((string)($_POST['post_title'] ?? ''));
+        $editId = (int)($_POST['edit_post_id'] ?? 0);
         if ($pt !== '') {
-            $pIns = $pdo->prepare("INSERT INTO site_posts (subdomain, title, category, excerpt, content_html) VALUES (?, ?, ?, ?, ?)");
-            $pIns->execute([
-                $activeSub,
-                $pt,
-                trim((string)($_POST['post_category'] ?? 'Updates')) ?: 'Updates',
-                trim((string)($_POST['post_excerpt'] ?? '')),
-                cleanSafeHTML((string)($_POST['post_content'] ?? '')),
-            ]);
-            $notice = 'New article published!';
+            if ($editId > 0) {
+                $pUpd = $pdo->prepare("UPDATE site_posts SET title = ?, category = ?, excerpt = ?, content_html = ? WHERE id = ? AND subdomain = ?");
+                $pUpd->execute([
+                    $pt,
+                    trim((string)($_POST['post_category'] ?? 'Updates')) ?: 'Updates',
+                    cleanSafeHTML((string)($_POST['post_excerpt'] ?? '')),
+                    cleanSafeHTML((string)($_POST['post_content'] ?? '')),
+                    $editId,
+                    $activeSub,
+                ]);
+                $notice = 'Article updated!';
+            } else {
+                $pIns = $pdo->prepare("INSERT INTO site_posts (subdomain, title, category, excerpt, content_html) VALUES (?, ?, ?, ?, ?)");
+                $pIns->execute([
+                    $activeSub,
+                    $pt,
+                    trim((string)($_POST['post_category'] ?? 'Updates')) ?: 'Updates',
+                    cleanSafeHTML((string)($_POST['post_excerpt'] ?? '')),
+                    cleanSafeHTML((string)($_POST['post_content'] ?? '')),
+                ]);
+                $notice = 'New article published!';
+            }
         }
+    }
+    $editingPost = null;
+    if (isset($_GET['edit_post'])) {
+        $ep = $pdo->prepare("SELECT * FROM site_posts WHERE id = ? AND subdomain = ?");
+        $ep->execute([(int)$_GET['edit_post'], $activeSub]);
+        $editingPost = $ep->fetch(PDO::FETCH_ASSOC) ?: null;
     }
     if (isset($_GET['del_post'])) {
         $d = $pdo->prepare("DELETE FROM site_posts WHERE id = ? AND subdomain = ?");
@@ -1141,6 +1161,7 @@ if (preg_match('#^/admin/?$#', $reqUri)) {
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Manage <?= e($site['site_title']) ?> — Alates</title>
   <link rel="icon" href="/assets/alates-logo.png"><link rel="stylesheet" href="/styles.css">
+  <script src="/assets/vendor/tinymce/tinymce.min.js"></script>
   <style>
     .adm-bar { background: #101517; color: #fff; padding: 12px 0; }
     .adm-bar-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
@@ -1262,10 +1283,10 @@ if (preg_match('#^/admin/?$#', $reqUri)) {
           </div>
           <div class="adm-f"><label>Hero Eyebrow</label><input class="adm-in" name="hero_badge" value="<?= e($site['hero_badge']) ?>"></div>
           <div class="adm-f"><label>Hero Headline</label><input class="adm-in" name="hero_title" value="<?= e($site['hero_title']) ?>" required></div>
-          <div class="adm-f"><label>Hero Subtitle</label><textarea class="adm-in" name="hero_subtitle" rows="2"><?= e($site['hero_subtitle']) ?></textarea></div>
+          <div class="adm-f"><label>Hero Subtitle (TinyMCE)</label><textarea class="adm-in" id="tmceHeroSub" name="hero_subtitle" rows="3"><?= e($site['hero_subtitle']) ?></textarea></div>
           <div class="adm-f"><label>Primary CTA Button Label</label><input class="adm-in" name="cta_text" value="<?= e($site['cta_text']) ?>"></div>
-          <div class="adm-f"><label>AI-Designed Sections HTML</label><textarea class="adm-in" name="sections_html" rows="4" placeholder="Auto-generated by Claude Studio AI or custom cards HTML"><?= e((string)($site['sections_html'] ?? '')) ?></textarea></div>
-          <div class="adm-f"><label>About Section (HTML allowed)</label><textarea class="adm-in" name="about_html" rows="5"><?= e($site['about_html']) ?></textarea></div>
+          <div class="adm-f"><label>Highlights / Services Sections (TinyMCE)</label><textarea class="adm-in" id="tmceSections" name="sections_html" rows="5" placeholder="Auto-generated by Claude Studio AI or edit visually"><?= e((string)($site['sections_html'] ?? '')) ?></textarea></div>
+          <div class="adm-f"><label>About Section (TinyMCE Rich Editor)</label><textarea class="adm-in" id="tmceAbout" name="about_html" rows="6"><?= e($site['about_html']) ?></textarea></div>
           <div class="adm-f"><label>Radar SEO Meta Description</label><input class="adm-in" name="seo_description" value="<?= e((string)($site['seo_description'] ?? '')) ?>" placeholder="Short summary for search engines"></div>
           <div class="adm-f"><label>Palette Custom CSS</label><textarea class="adm-in" name="custom_css" rows="3" placeholder=".gp-hero h1 { letter-spacing: -0.03em; }"><?= e((string)($site['custom_css'] ?? '')) ?></textarea></div>
           <div class="adm-f"><label>Public Contact Email</label><input class="adm-in" type="email" name="contact_email" value="<?= e($site['contact_email']) ?>"></div>
@@ -1311,14 +1332,18 @@ if (preg_match('#^/admin/?$#', $reqUri)) {
         </div>
 
         <div class="adm-card">
-          <h2 style="font-size:18px;margin-bottom:12px;">Publish New Post</h2>
+          <h2 style="font-size:18px;margin-bottom:12px;"><?= $editingPost ? 'Edit Article (TinyMCE)' : 'Publish New Post (TinyMCE)' ?></h2>
           <form method="POST" action="/admin">
             <input type="hidden" name="add_post" value="1">
-            <div class="adm-f"><label>Title</label><input class="adm-in" name="post_title" required></div>
-            <div class="adm-f"><label>Category</label><input class="adm-in" name="post_category" value="Journal"></div>
-            <div class="adm-f"><label>Excerpt</label><textarea class="adm-in" name="post_excerpt" rows="2"></textarea></div>
-            <div class="adm-f"><label>Body</label><textarea class="adm-in" name="post_content" rows="3"></textarea></div>
-            <button type="submit" class="al-btn al-btn-dark al-btn-sm">Publish Article</button>
+            <?php if ($editingPost): ?><input type="hidden" name="edit_post_id" value="<?= (int)$editingPost['id'] ?>"><?php endif; ?>
+            <div class="adm-f"><label>Title</label><input class="adm-in" name="post_title" value="<?= e((string)($editingPost['title'] ?? '')) ?>" required></div>
+            <div class="adm-f"><label>Category</label><input class="adm-in" name="post_category" value="<?= e((string)($editingPost['category'] ?? 'Journal')) ?>"></div>
+            <div class="adm-f"><label>Excerpt (TinyMCE)</label><textarea class="adm-in" id="tmcePostExcerpt" name="post_excerpt" rows="3"><?= e((string)($editingPost['excerpt'] ?? '')) ?></textarea></div>
+            <div class="adm-f"><label>Body (TinyMCE Rich Editor)</label><textarea class="adm-in" id="tmcePostBody" name="post_content" rows="6"><?= e((string)($editingPost['content_html'] ?? '')) ?></textarea></div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button type="submit" class="al-btn al-btn-dark al-btn-sm"><?= $editingPost ? 'Update Article' : 'Publish Article' ?></button>
+              <?php if ($editingPost): ?><a href="/admin" class="al-btn al-btn-outline al-btn-sm">Cancel Edit</a><?php endif; ?>
+            </div>
           </form>
         </div>
 
@@ -1327,9 +1352,12 @@ if (preg_match('#^/admin/?$#', $reqUri)) {
           <?php if (!$posts): ?>
             <p style="font-size:13.5px;color:#50575e;">No posts published yet.</p>
           <?php else: foreach ($posts as $p): ?>
-            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #e5e7eb;font-size:13.5px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #e5e7eb;font-size:13.5px;gap:8px;">
               <div><strong><?= e($p['title']) ?></strong><div style="font-size:11.5px;color:#64748b;"><?= e($p['category']) ?></div></div>
-              <a href="/admin?del_post=<?= (int)$p['id'] ?>" onclick="return confirm('Delete post?')" style="color:#dc2626;text-decoration:none;font-size:12px;font-weight:600;">Delete</a>
+              <div style="display:flex;gap:10px;flex-shrink:0;">
+                <a href="/admin?edit_post=<?= (int)$p['id'] ?>#tmcePostBody" style="color:#2563eb;text-decoration:none;font-size:12px;font-weight:600;">Edit</a>
+                <a href="/admin?del_post=<?= (int)$p['id'] ?>" onclick="return confirm('Delete post?')" style="color:#dc2626;text-decoration:none;font-size:12px;font-weight:600;">Delete</a>
+              </div>
             </div>
           <?php endforeach; endif; ?>
         </div>
@@ -1348,6 +1376,40 @@ if (preg_match('#^/admin/?$#', $reqUri)) {
       document.getElementById('bridgeCopyMsg').textContent = 'Prompt copied! Paste in Claude.ai tab.';
       window.open('https://claude.ai/new', '_blank', 'noopener');
     }
+    (function initHostedTinyMCE() {
+      if (!window.tinymce) return;
+      var common = {
+        base_url: '/assets/vendor/tinymce',
+        suffix: '.min',
+        license_key: 'gpl',
+        menubar: false,
+        branding: false,
+        promotion: false,
+        statusbar: false,
+        plugins: 'link lists table code autolink charmap',
+        toolbar_mode: 'wrap',
+        valid_elements: '*[*]',
+        extended_valid_elements: '*[*]',
+        setup: function (ed) {
+          ed.on('change input keyup SetContent', function () { ed.save(); });
+        }
+      };
+      window.tinymce.init(Object.assign({}, common, {
+        selector: '#tmceHeroSub,#tmcePostExcerpt',
+        height: 150,
+        toolbar: 'bold italic underline | forecolor | link removeformat code'
+      }));
+      window.tinymce.init(Object.assign({}, common, {
+        selector: '#tmceSections,#tmceAbout,#tmcePostBody',
+        height: 250,
+        toolbar: 'blocks bold italic underline strikethrough | forecolor backcolor | alignleft aligncenter alignright | bullist numlist blockquote | link table charmap removeformat code'
+      }));
+      document.querySelectorAll('form').forEach(function (f) {
+        f.addEventListener('submit', function () {
+          if (window.tinymce) { window.tinymce.triggerSave(); }
+        });
+      });
+    })();
   </script>
 </body>
 </html>
@@ -1465,7 +1527,7 @@ $siteFullUrl = 'https://' . $activeSub . '.alates.org/';
           <div class="gp-hero-inner">
             <?php if ($site['hero_badge']): ?><span class="gp-hero-badge"><?= e($site['hero_badge']) ?></span><?php endif; ?>
             <h1><?= e($site['hero_title']) ?></h1>
-            <?php if ($site['hero_subtitle']): ?><div class="gp-hero-sub"><?= e($site['hero_subtitle']) ?></div><?php endif; ?>
+            <?php if ($site['hero_subtitle']): ?><div class="gp-hero-sub"><?= cleanSafeHTML((string)$site['hero_subtitle']) ?></div><?php endif; ?>
             <div class="gp-hero-actions">
               <a class="gp-btn gp-btn-primary" href="#about"><?= e($site['cta_text']) ?></a>
               <a class="gp-btn gp-btn-ghost" href="/admin">Customize Site</a>
@@ -1546,7 +1608,7 @@ $siteFullUrl = 'https://' . $activeSub . '.alates.org/';
                   <div class="gp-post-body">
                     <span class="gp-post-cat"><?= e($p['category']) ?></span>
                     <h3><a href="#articles"><?= e($p['title']) ?></a></h3>
-                    <?php if ($p['excerpt']): ?><p><?= e($p['excerpt']) ?></p><?php endif; ?>
+                    <?php if ($p['excerpt']): ?><div><?= cleanSafeHTML((string)$p['excerpt']) ?></div><?php endif; ?>
                     <div class="gp-post-meta"><?= e($site['site_title']) ?> &bull; <?= e(substr((string)$p['created_at'], 0, 10)) ?><?php if (!empty($pluginsState['reading-time'])): $wc = str_word_count(strip_tags((string)$p['content_html'] . ' ' . (string)$p['excerpt'])); $mins = max(1, (int)ceil($wc / 200)); ?> &bull; <?= $mins ?> min read<?php endif; ?></div>
                   </div>
                 </article>
