@@ -84,6 +84,9 @@ func (s *Server) Routes() http.Handler {
 	mux.HandleFunc("GET /api/v1/posts", s.handlePublicAPIPosts)
 	mux.HandleFunc("GET /api/v1/pages", s.handlePublicAPIPages)
 	mux.HandleFunc("POST /api/contact", s.handleContactSubmit)
+	mux.HandleFunc("POST /api/telemetry/ping", s.handleTelemetryPing)
+	mux.HandleFunc("GET /api/telemetry/stats", s.handleTelemetryStats)
+	mux.HandleFunc("GET /api/telemetry/badge", s.handleTelemetryBadge)
 
 	// Authenticated Admin REST API
 	mux.HandleFunc("GET /api/me", s.requireAdminAPI(s.handleAPIMe))

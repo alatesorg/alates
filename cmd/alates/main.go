@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"log"
 	"net/http"
 
@@ -9,6 +10,7 @@ import (
 	"alates/internal/db"
 	"alates/internal/handlers"
 	"alates/internal/plugins"
+	"alates/internal/telemetry"
 )
 
 func main() {
@@ -34,6 +36,10 @@ func main() {
 	srv, err := handlers.NewServer(cfg, store, authMgr, pluginReg)
 	if err != nil {
 		log.Fatalf("failed to initialize server: %v", err)
+	}
+
+	if !cfg.NoTelemetry {
+		telemetry.Start(context.Background(), store, cfg.TelemetryURL)
 	}
 
 	log.Printf("Alates CMS listening on http://localhost%s", cfg.Addr)

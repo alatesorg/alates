@@ -362,4 +362,28 @@ func TestInstallLoginAndPageBuilderFlow(t *testing.T) {
 	if rec.Code != http.StatusOK || rec.Body.Len() < 10000 {
 		t.Fatalf("expected embedded tinymce.min.js (200 OK), got %d (len=%d)", rec.Code, rec.Body.Len())
 	}
+
+	// 11. Anonymous Usage Telemetry ping, stats & Shields badge
+	pingBody := `{"instance_id":"alates-test-123456","version":"1.0.0","os":"linux","arch":"amd64","active_theme":"bisnis_agency","posts_count":5,"pages_count":3}`
+	req = httptest.NewRequest(http.MethodPost, "/api/telemetry/ping", strings.NewReader(pingBody))
+	req.Header.Set("Content-Type", "application/json")
+	rec = httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("expected 200 on telemetry ping, got %d: %s", rec.Code, rec.Body.String())
+	}
+
+	req = httptest.NewRequest(http.MethodGet, "/api/telemetry/stats", nil)
+	rec = httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), `"total_installations":1`) || !strings.Contains(rec.Body.String(), `"bisnis_agency"`) {
+		t.Fatalf("expected aggregated telemetry stats, got %d: %s", rec.Code, rec.Body.String())
+	}
+
+	req = httptest.NewRequest(http.MethodGet, "/api/telemetry/badge", nil)
+	rec = httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), `"message":"1"`) {
+		t.Fatalf("expected shields badge json, got %d: %s", rec.Code, rec.Body.String())
+	}
 }

@@ -129,10 +129,39 @@ type SiteSettings struct {
 	LogoURL         string `json:"logo_url"`
 	HomepageMode    string `json:"homepage_mode"`    // "page" or "posts"
 	PostsPerPage    int    `json:"posts_per_page"`
-	FooterText      string `json:"footer_text"`
-	CustomCSS       string `json:"custom_css"`
-	ShowReadingTime bool   `json:"show_reading_time"`
-	ShowSidebar     bool   `json:"show_sidebar"`
+	FooterText        string `json:"footer_text"`
+	CustomCSS         string `json:"custom_css"`
+	ShowReadingTime   bool   `json:"show_reading_time"`
+	ShowSidebar       bool   `json:"show_sidebar"`
+	TelemetryDisabled bool   `json:"telemetry_disabled"`
+}
+
+// TelemetryPing captures non-identifying runtime usage metrics for community statistics.
+type TelemetryPing struct {
+	InstanceID  string `json:"instance_id"`
+	Version     string `json:"version"`
+	OS          string `json:"os"`
+	Arch        string `json:"arch"`
+	ActiveTheme string `json:"active_theme"`
+	PostsCount  int    `json:"posts_count"`
+	PagesCount  int    `json:"pages_count"`
+}
+
+// TelemetryBucket holds an aggregated label + count pair.
+type TelemetryBucket struct {
+	Label string `json:"label"`
+	Count int    `json:"count"`
+}
+
+// TelemetryStats summarizes ecosystem adoption reported by active Alates installations.
+type TelemetryStats struct {
+	TotalInstallations int               `json:"total_installations"`
+	Active30Days       int               `json:"active_30d"`
+	Active24Hours      int               `json:"active_24h"`
+	TotalPosts         int               `json:"total_posts"`
+	TotalPages         int               `json:"total_pages"`
+	ByTheme            []TelemetryBucket `json:"by_theme"`
+	ByOS               []TelemetryBucket `json:"by_os"`
 }
 
 // Widget represents a configurable sidebar or ad-slot widget (WordPress Appearance -> Widgets).

@@ -1,7 +1,9 @@
 package db
 
 import (
+	"crypto/rand"
 	"database/sql"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -128,6 +130,19 @@ func (s *Store) migrate() error {
 		props_json TEXT NOT NULL DEFAULT '{}',
 		sort_order INTEGER NOT NULL DEFAULT 0,
 		active INTEGER NOT NULL DEFAULT 1
+	);
+
+	CREATE TABLE IF NOT EXISTS telemetry_instances (
+		instance_id TEXT PRIMARY KEY,
+		version TEXT NOT NULL DEFAULT '',
+		os TEXT NOT NULL DEFAULT '',
+		arch TEXT NOT NULL DEFAULT '',
+		active_theme TEXT NOT NULL DEFAULT '',
+		posts_count INTEGER NOT NULL DEFAULT 0,
+		pages_count INTEGER NOT NULL DEFAULT 0,
+		pings_count INTEGER NOT NULL DEFAULT 1,
+		first_seen DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+		last_seen DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 	);
 	`
 	if _, err := s.DB.Exec(schema); err != nil {
@@ -1827,6 +1842,82 @@ func (s *Store) GetStats() (DashboardStats, error) {
 	_ = s.DB.QueryRow(`SELECT COUNT(*) FROM users`).Scan(&st.UsersCount)
 	_ = s.DB.QueryRow(`SELECT COUNT(*) FROM contact_submissions`).Scan(&st.SubmissionsCount)
 	return st, nil
+}
+
+// EnsureInstanceID returns a stable random anonymous ID for usage telemetry.
+func (s *Store) EnsureInstanceID() (string, error) {
+	val, ok, err := s.GetOption("instance_id")
+	if err != nil {
+		return "", err
+	}
+	if ok && val != "" {
+		return val, nil
+	}
+	b := make([]byte, 16)
+	if _, err := rand.Read(b); err != nil {
+		return "", err
+	}
+	id := "alates-" + hex.EncodeToString(b)
+	if err := s.SetOption("instance_id", id); err != nil {
+		return "", err
+	}
+	return id, nil
+}
+
+// RecordTelemetryPing stores or updates an anonymous installation heartbeat.
+func (s *Store) RecordTelemetryPing(p models.TelemetryPing) error {
+	if p.InstanceID == "" {
+		return errors.New("instance_id required")
+	}
+	_, err := s.DB.Exec(`
+		INSERT INTO telemetry_instances (instance_id, version, os, arch, active_theme, posts_count, pages_count, pings_count, first_seen, last_seen)
+		VALUES (?, ?, ?, ?, ?, ?, ?, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+		ON CONFLICT(instance_id) DO UPDATE SET
+			version = excluded.version,
+			os = excluded.os,
+			arch = excluded.arch,
+			active_theme = excluded.active_theme,
+			posts_count = excluded.posts_count,
+			pages_count = excluded.pages_count,
+			pings_count = telemetry_instances.pings_count + 1,
+			last_seen = CURRENT_TIMESTAMP
+	`, p.InstanceID, p.Version, p.OS, p.Arch, p.ActiveTheme, p.PostsCount, p.PagesCount)
+	return err
+}
+
+// GetTelemetryStats aggregates anonymous installation and theme adoption metrics.
+func (s *Store) GetTelemetryStats() (models.TelemetryStats, error) {
+	var out models.TelemetryStats
+	out.ByTheme = []models.TelemetryBucket{}
+	out.ByOS = []models.TelemetryBucket{}
+
+	_ = s.DB.QueryRow(`SELECT COUNT(*), COALESCE(SUM(posts_count), 0), COALESCE(SUM(pages_count), 0) FROM telemetry_instances`).
+		Scan(&out.TotalInstallations, &out.TotalPosts, &out.TotalPages)
+	_ = s.DB.QueryRow(`SELECT COUNT(*) FROM telemetry_instances WHERE last_seen >= datetime('now', '-30 days')`).Scan(&out.Active30Days)
+	_ = s.DB.QueryRow(`SELECT COUNT(*) FROM telemetry_instances WHERE last_seen >= datetime('now', '-1 day')`).Scan(&out.Active24Hours)
+
+	themeRows, err := s.DB.Query(`SELECT active_theme, COUNT(*) as c FROM telemetry_instances WHERE active_theme != '' GROUP BY active_theme ORDER BY c DESC LIMIT 10`)
+	if err == nil {
+		defer themeRows.Close()
+		for themeRows.Next() {
+			var b models.TelemetryBucket
+			if themeRows.Scan(&b.Label, &b.Count) == nil {
+				out.ByTheme = append(out.ByTheme, b)
+			}
+		}
+	}
+
+	osRows, err := s.DB.Query(`SELECT os, COUNT(*) as c FROM telemetry_instances WHERE os != '' GROUP BY os ORDER BY c DESC LIMIT 10`)
+	if err == nil {
+		defer osRows.Close()
+		for osRows.Next() {
+			var b models.TelemetryBucket
+			if osRows.Scan(&b.Label, &b.Count) == nil {
+				out.ByOS = append(out.ByOS, b)
+			}
+		}
+	}
+	return out, nil
 }
 
 func boolToInt(b bool) int {

@@ -594,3 +594,42 @@ func (s *Server) handlePublicAPIPages(w http.ResponseWriter, r *http.Request) {
 	}
 	writeJSON(w, http.StatusOK, pages)
 }
+
+func (s *Server) handleTelemetryPing(w http.ResponseWriter, r *http.Request) {
+	var p models.TelemetryPing
+	if err := decodeJSON(r, &p); err != nil {
+		writeJSONError(w, http.StatusBadRequest, "Invalid JSON payload")
+		return
+	}
+	p.InstanceID = strings.TrimSpace(p.InstanceID)
+	if len(p.InstanceID) < 8 || len(p.InstanceID) > 64 {
+		writeJSONError(w, http.StatusBadRequest, "Invalid instance_id")
+		return
+	}
+	if err := s.Store.RecordTelemetryPing(p); err != nil {
+		writeJSONError(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]string{"status": "ok"})
+}
+
+func (s *Server) handleTelemetryStats(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Access-Control-Allow-Origin", "*")
+	stats, err := s.Store.GetTelemetryStats()
+	if err != nil {
+		writeJSONError(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	writeJSON(w, http.StatusOK, stats)
+}
+
+func (s *Server) handleTelemetryBadge(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Access-Control-Allow-Origin", "*")
+	stats, _ := s.Store.GetTelemetryStats()
+	writeJSON(w, http.StatusOK, map[string]any{
+		"schemaVersion": 1,
+		"label":         "active sites",
+		"message":       fmt.Sprintf("%d", stats.TotalInstallations),
+		"color":         "ea580c",
+	})
+}

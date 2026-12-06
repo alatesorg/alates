@@ -26,6 +26,7 @@
       <nav class="al-nav">
         <a href="#fitur">Fitur</a>
         <a href="#tema">Tema</a>
+        <a href="#statistik">Statistik</a>
         <a href="#instalasi">Instalasi</a>
         <a href="#paket">Edisi</a>
         <a href="https://github.com/triandi30/alates" target="_blank" rel="noopener">GitHub</a>
@@ -238,8 +239,34 @@ CGO_ENABLED=0 go build -ldflags="-s -w" -o bin/alates ./cmd/alates
       </div>
     </section>
 
+    <!-- Live Community Usage Statistics -->
+    <section id="statistik" class="al-section al-section-alt">
+      <div class="al-container">
+        <div class="al-sec-head">
+          <h2>Statistik Penggunaan Ekosistem Alates</h2>
+          <p>Data telemetri anonim langsung dari instalasi aktif Alates CMS (tanpa domain pribadi, IP, atau data sensitif — dapat dinonaktifkan kapan saja).</p>
+        </div>
+        <div class="al-stats-grid">
+          <div class="al-stat-card"><div class="al-stat-val" id="stTotal">&mdash;</div><div class="al-stat-lbl">Total Instalasi Unik</div></div>
+          <div class="al-stat-card"><div class="al-stat-val" id="st30d">&mdash;</div><div class="al-stat-lbl">Aktif (30 Hari Terakhir)</div></div>
+          <div class="al-stat-card"><div class="al-stat-val" id="st24h">&mdash;</div><div class="al-stat-lbl">Aktif (24 Jam Terakhir)</div></div>
+          <div class="al-stat-card"><div class="al-stat-val" id="stContent">&mdash;</div><div class="al-stat-lbl">Halaman &amp; Artikel Diterbitkan</div></div>
+        </div>
+        <div class="al-stats-break">
+          <div class="al-break-card">
+            <h3>Distribusi Tema Aktif</h3>
+            <div id="stThemes" style="color:var(--al-muted);font-size:13.5px;">Memuat statistik tema...</div>
+          </div>
+          <div class="al-break-card">
+            <h3>Sistem Operasi Server</h3>
+            <div id="stOS" style="color:var(--al-muted);font-size:13.5px;">Memuat statistik platform...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Editions Comparison -->
-    <section id="paket" class="al-section al-section-alt">
+    <section id="paket" class="al-section">
       <div class="al-container">
         <div class="al-sec-head">
           <h2>Fleksibel untuk kreator, media, dan perusahaan</h2>
@@ -361,6 +388,36 @@ CGO_ENABLED=0 go build -ldflags="-s -w" -o bin/alates ./cmd/alates
         setTimeout(() => { btn.textContent = 'Salin Perintah'; }, 1800);
       });
     }
+
+    (async function loadTelemetry() {
+      const renderBars = (elId, items, emptyMsg) => {
+        const box = document.getElementById(elId);
+        if (!items || !items.length) { box.textContent = emptyMsg; return; }
+        const max = Math.max(...items.map(i => i.count), 1);
+        box.innerHTML = items.map(i => `
+          <div class="al-bar-row"><span>${String(i.label).replace(/[<>&]/g, '')}</span><strong>${i.count}</strong></div>
+          <div class="al-bar-track"><div class="al-bar-fill" style="width:${Math.round((i.count / max) * 100)}%"></div></div>
+        `).join('');
+      };
+      try {
+        const res = await fetch('/api/telemetry/stats');
+        if (!res.ok) throw new Error('unavailable');
+        const st = await res.json();
+        document.getElementById('stTotal').textContent = st.total_installations ?? 0;
+        document.getElementById('st30d').textContent = st.active_30d ?? 0;
+        document.getElementById('st24h').textContent = st.active_24h ?? 0;
+        document.getElementById('stContent').textContent = (st.total_posts || 0) + (st.total_pages || 0);
+        renderBars('stThemes', st.by_theme, 'Belum ada laporan instalasi aktif — jadilah pengguna pertama dari GitHub.');
+        renderBars('stOS', st.by_os, 'Menunggu ping telemetri anonim pertama.');
+      } catch (_) {
+        document.getElementById('stTotal').textContent = '0';
+        document.getElementById('st30d').textContent = '0';
+        document.getElementById('st24h').textContent = '0';
+        document.getElementById('stContent').textContent = '0';
+        document.getElementById('stThemes').textContent = 'Statistik live aktif otomatis setelah server Alates mengirimkan ping anonim pertama.';
+        document.getElementById('stOS').textContent = 'Endpoint API: /api/telemetry/stats';
+      }
+    })();
   </script>
 </body>
 </html>

@@ -1079,6 +1079,12 @@ window.GP = (() => {
               Show Sidebar Widgets (Sidebar Menu &amp; Ads) on Public Pages
             </label>
           </div>
+          <div class="gp-field">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+              <input type="checkbox" name="telemetry_enabled" ${!s.telemetry_disabled ? 'checked' : ''}>
+              Share Anonymous Usage Statistics (version, OS, active theme — no personal or site domain data)
+            </label>
+          </div>
           <button class="gp-btn gp-btn-primary" type="submit">Save Changes</button>
         </form>
       </div>
@@ -1094,6 +1100,7 @@ window.GP = (() => {
     cur.posts_per_page = parseInt(form.posts_per_page.value || '9', 10);
     cur.show_reading_time = form.show_reading_time.checked;
     cur.show_sidebar = form.show_sidebar.checked;
+    cur.telemetry_disabled = !form.telemetry_enabled.checked;
     await api('/api/settings', { method: 'PUT', body: JSON.stringify(cur) });
     document.getElementById('topSiteTitle').textContent = cur.site_title;
     toast('Settings saved!');
