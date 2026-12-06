@@ -1,0 +1,32 @@
+package config
+
+import (
+	"flag"
+	"os"
+)
+
+// Config holds runtime configuration for the Alates server.
+type Config struct {
+	Addr      string
+	DBPath    string
+	UploadDir string
+	SecretKey string
+}
+
+// Load parses command-line flags and environment variables into Config.
+func Load() *Config {
+	cfg := &Config{}
+	flag.StringVar(&cfg.Addr, "addr", envOrDefault("ALATES_ADDR", ":8080"), "HTTP listen address")
+	flag.StringVar(&cfg.DBPath, "db", envOrDefault("ALATES_DB", "./data/alates.db"), "SQLite database path")
+	flag.StringVar(&cfg.UploadDir, "uploads", envOrDefault("ALATES_UPLOADS", "./data/uploads"), "Uploaded media directory")
+	flag.StringVar(&cfg.SecretKey, "secret", envOrDefault("ALATES_SECRET", ""), "Session signing secret (auto-generated in DB if empty)")
+	flag.Parse()
+	return cfg
+}
+
+func envOrDefault(key, fallback string) string {
+	if v := os.Getenv(key); v != "" {
+		return v
+	}
+	return fallback
+}

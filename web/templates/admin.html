@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alates Admin &lsaquo; {{.Settings.SiteTitle}}</title>
+  <link rel="icon" href="/static/img/alates-logo.jpg">
+  <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body>
+  <div class="gp-shell" id="gpShell">
+    <!-- Top Admin Bar -->
+    <header class="gp-topbar">
+      <div class="gp-topbar-left">
+        <a href="#dashboard" class="gp-topbar-logo">
+          <img src="/static/img/alates-logo.jpg" alt="Alates" style="height:28px;width:auto;border-radius:4px;background:#fff;padding:1px;">
+          <span id="topSiteTitle">{{.Settings.SiteTitle}}</span>
+        </a>
+        <a href="/" target="_blank" class="gp-topbar-visit">Visit Site &#8599;</a>
+      </div>
+      <div class="gp-topbar-right">
+        <button class="gp-btn gp-btn-sm gp-btn-primary" onclick="GP.openNewEditor('page')">+ New Page</button>
+        <button class="gp-btn gp-btn-sm gp-btn-ghost" onclick="GP.openNewEditor('post')">+ New Post</button>
+        <span class="gp-user-pill">Hi, {{.User.DisplayName}}</span>
+        <form method="POST" action="/al-logout" style="display:inline;">
+          <button type="submit" class="gp-btn gp-btn-sm gp-btn-ghost">Log Out</button>
+        </form>
+      </div>
+    </header>
+
+    <div class="gp-body">
+      <!-- WordPress-inspired Sidebar -->
+      <aside class="gp-sidebar" id="gpSidebar">
+        <nav class="gp-menu">
+          <a href="#dashboard" data-route="dashboard" class="gp-menu-item active">
+            <span class="gp-ico">🏠</span> Dashboard
+          </a>
+          <div class="gp-menu-sep">Content</div>
+          <a href="#posts" data-route="posts" class="gp-menu-item">
+            <span class="gp-ico">📝</span> Posts
+          </a>
+          <a href="#categories" data-route="categories" class="gp-menu-item">
+            <span class="gp-ico">🏷️</span> Categories
+          </a>
+          <a href="#pages" data-route="pages" class="gp-menu-item">
+            <span class="gp-ico">📄</span> Pages
+          </a>
+          <a href="#media" data-route="media" class="gp-menu-item">
+            <span class="gp-ico">🖼️</span> Media Library
+          </a>
+          <div class="gp-menu-sep">Design &amp; Extend</div>
+          <a href="#themes" data-route="themes" class="gp-menu-item">
+            <span class="gp-ico">🎨</span> Themes &amp; Customizer
+          </a>
+          <a href="#widgets" data-route="widgets" class="gp-menu-item">
+            <span class="gp-ico">🧩</span> Widgets &amp; Ads
+          </a>
+          <a href="#menus" data-route="menus" class="gp-menu-item">
+            <span class="gp-ico">🧭</span> Menus
+          </a>
+          <a href="#plugins" data-route="plugins" class="gp-menu-item">
+            <span class="gp-ico">🔌</span> Plugins
+          </a>
+          <a href="#seo" data-route="seo" class="gp-menu-item">
+            <span class="gp-ico">🔍</span> SEO Pro
+          </a>
+          <div class="gp-menu-sep">System</div>
+          <a href="#inbox" data-route="inbox" class="gp-menu-item">
+            <span class="gp-ico">✉️</span> Form Inbox
+          </a>
+          <a href="#users" data-route="users" class="gp-menu-item">
+            <span class="gp-ico">👥</span> Users
+          </a>
+          <a href="#settings" data-route="settings" class="gp-menu-item">
+            <span class="gp-ico">⚙️</span> Settings
+          </a>
+        </nav>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="gp-workspace" id="gpWorkspace">
+        <div class="gp-loading">Loading Alates...</div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Alates Sayap Visual Builder Overlay -->
+  <div class="gp-builder-overlay" id="gpBuilderOverlay" hidden>
+    <div class="el-workspace">
+      <!-- Left Sayap Panel (320px) -->
+      <aside class="el-panel">
+        <div class="el-panel-header">
+          <button class="el-icon-btn" onclick="GPBuilder.close()" title="Exit to Dashboard">☰</button>
+          <div class="el-panel-title">
+            <span class="el-logo-badge">S</span>
+            <span>Alates Sayap</span>
+          </div>
+          <button class="el-icon-btn" onclick="GPBuilder.showWidgets()" title="All Widgets">⊞</button>
+        </div>
+
+        <div class="el-doc-bar">
+          <input id="bTitleInput" class="el-title-input" type="text" placeholder="Page or Post Title..." oninput="GPBuilder.updateSEOCheck()">
+          <span id="bTypeBadge" class="gp-badge">PAGE</span>
+        </div>
+
+        <!-- Panel Mode: Widgets Drawer / 3-Tab Element Inspector / Document Settings -->
+        <div class="el-panel-body" id="elPanelBody"></div>
+
+        <!-- Classic Sayap Bottom Dock -->
+        <div class="el-panel-footer">
+          <div class="el-footer-tools">
+            <button type="button" id="elBtnSettings" onclick="GPBuilder.showDocSettings()" title="Page &amp; SEO Settings">⚙️</button>
+            <button type="button" id="elBtnNav" onclick="GPBuilder.toggleNavigator()" title="Navigator Layer Tree">🧭</button>
+            <button type="button" id="elBtnUndo" onclick="GPBuilder.undo()" title="Undo">↶</button>
+            <button type="button" id="elBtnRedo" onclick="GPBuilder.redo()" title="Redo">↷</button>
+            <button type="button" data-vp="desktop" class="vp-btn active" onclick="GPBuilder.setViewport('desktop', this)" title="Desktop">🖥️</button>
+            <button type="button" data-vp="tablet" class="vp-btn" onclick="GPBuilder.setViewport('tablet', this)" title="Tablet">📱</button>
+            <button type="button" data-vp="mobile" class="vp-btn" onclick="GPBuilder.setViewport('mobile', this)" title="Mobile">📲</button>
+            <a id="bPreviewLink" href="#" target="_blank" title="Preview Live" hidden>👁️</a>
+          </div>
+          <div class="el-footer-save">
+            <select id="bStatusSelect" class="el-status-select">
+              <option value="draft">Draft</option>
+              <option value="published">Published</option>
+            </select>
+            <button class="el-publish-btn" id="bSaveBtn" onclick="GPBuilder.save()">PUBLISH</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Live Canvas -->
+      <section class="gp-builder-canvas-wrap">
+        <div class="gp-builder-canvas vp-desktop" id="bCanvas"></div>
+      </section>
+
+      <!-- Floating Sayap Navigator (Layer Tree) -->
+      <aside class="el-navigator" id="elNavigator" hidden>
+        <div class="el-nav-head">
+          <span>🧭 Navigator</span>
+          <button type="button" onclick="GPBuilder.toggleNavigator()">✕</button>
+        </div>
+        <div class="el-nav-body" id="elNavigatorBody"></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Sayap Templates Library Modal -->
+  <div class="gp-modal-backdrop" id="elTemplatesModal" hidden>
+    <div class="gp-modal">
+      <div class="gp-modal-head">
+        <h3>📁 Sayap Templates Library</h3>
+        <button class="gp-btn gp-btn-sm gp-btn-secondary" onclick="GPBuilder.closeTemplates()">✕</button>
+      </div>
+      <div class="gp-modal-body" id="elTemplatesBody"></div>
+    </div>
+  </div>
+
+  <!-- Theme Details Modal -->
+  <div class="gp-modal-backdrop" id="gpThemeDetailsModal" hidden>
+    <div class="gp-modal">
+      <div class="gp-modal-head">
+        <h3 id="themeDetailsTitle">Theme Details</h3>
+        <button class="gp-btn gp-btn-sm gp-btn-secondary" onclick="GP.closeThemeDetails()">✕</button>
+      </div>
+      <div class="gp-modal-body" id="themeDetailsBody"></div>
+    </div>
+  </div>
+
+  <!-- Theme Live Demo Preview Modal -->
+  <div class="gp-modal-backdrop" id="gpThemeDemoModal" hidden>
+    <div class="gp-modal gp-demo-modal">
+      <div class="gp-modal-head" style="background:#1d2327;color:#fff;">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <h3 id="demoModalTitle" style="margin:0;font-size:15px;">Theme Live Demo</h3>
+          <div class="gp-viewport-switch">
+            <button type="button" class="demo-vp active" onclick="GP.setDemoViewport('100%', this)" title="Desktop">🖥️</button>
+            <button type="button" class="demo-vp" onclick="GP.setDemoViewport('768px', this)" title="Tablet">📱</button>
+            <button type="button" class="demo-vp" onclick="GP.setDemoViewport('390px', this)" title="Mobile">📲</button>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <a id="demoOpenTab" href="#" target="_blank" class="gp-btn gp-btn-sm gp-btn-ghost">Open in New Tab &#8599;</a>
+          <button id="demoActivateBtn" type="button" class="gp-btn gp-btn-sm gp-btn-primary">Activate Theme</button>
+          <button id="demoImportBtn" type="button" class="gp-btn gp-btn-sm" style="background:#39b54a;color:#fff;">Activate + Demo Layout</button>
+          <button type="button" class="gp-btn gp-btn-sm gp-btn-ghost" onclick="GP.closeThemeDemo()">✕ Close</button>
+        </div>
+      </div>
+      <div class="gp-demo-frame-wrap">
+        <iframe id="demoIframe" class="gp-demo-iframe" src="about:blank" title="Theme Live Demo"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Media Library Picker Modal -->
+  <div class="gp-modal-backdrop" id="gpMediaModal" hidden>
+    <div class="gp-modal">
+      <div class="gp-modal-head">
+        <h3>Select or Upload Media</h3>
+        <button class="gp-btn gp-btn-sm gp-btn-ghost" onclick="GP.closeMediaModal()">✕</button>
+      </div>
+      <div class="gp-modal-body" id="gpMediaModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="gp-toast" id="gpToast"></div>
+
+  <script src="/static/vendor/tinymce/tinymce.min.js"></script>
+  <script src="/static/js/builder.js"></script>
+  <script src="/static/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{.Title}}</title>
+  <link rel="icon" href="/static/img/alates-logo.jpg">
+  {{.HeadHooks}}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/themes.css">
+  <style>
+    :root {
+      --gp-primary: {{.Settings.PrimaryColor}};
+      --gp-accent: {{.Settings.AccentColor}};
+      {{if eq .Settings.FontFamily "serif"}}--gp-font: "Newsreader", Georgia, "Times New Roman", serif;
+      {{else if eq .Settings.FontFamily "mono"}}--gp-font: ui-monospace, SFMono-Regular, Menlo, monospace;
+      {{else}}--gp-font: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;{{end}}
+    }
+  </style>
+</head>
+<body class="theme-{{.Settings.ActiveTheme}}">
+  {{if .IsDemoPreview}}
+  <div class="gp-demo-ribbon">
+    <div class="gp-container gp-demo-ribbon-inner">
+      <div class="gp-demo-ribbon-meta">
+        <span class="gp-demo-dot"></span>
+        <span>Theme Preview: <strong>{{.DemoThemeName}}</strong></span>
+      </div>
+      <span class="gp-demo-ribbon-note">Interactive Live Preview</span>
+    </div>
+  </div>
+  {{else if .IsLoggedIn}}
+  <div class="gp-admin-bar">
+    <div class="gp-admin-bar-inner">
+      <a href="/al-admin" class="gp-ab-brand"><img src="/static/img/alates-logo.jpg" alt="Alates" style="height:20px;vertical-align:middle;border-radius:3px;margin-right:6px;background:#fff;">Alates Dashboard</a>
+      <div class="gp-ab-links">
+        <a href="/al-admin#pages">Edit with Sayap</a>
+        <a href="/al-admin#posts">+ New Post</a>
+        <a href="/al-admin#widgets">Widgets &amp; Ads</a>
+        <a href="/al-admin#themes">Themes</a>
+      </div>
+    </div>
+  </div>
+  {{end}}
+
+  {{if eq .Settings.ActiveTheme "berita_news"}}
+  <div class="gp-news-utility">
+    <div class="gp-container gp-news-utility-inner">
+      <span>INTERNATIONAL EDITION &bull; GLOBAL DESK</span>
+      <span>MARKETS &bull; TECHNOLOGY &bull; POLICY &bull; WORLD AFFAIRS</span>
+    </div>
+  </div>
+  {{end}}
+
+  <header class="gp-site-header">
+    <div class="gp-container gp-header-inner">
+      <a href="/" class="gp-brand">
+        {{if .Settings.LogoURL}}<img src="{{.Settings.LogoURL}}" alt="{{.Settings.SiteTitle}}" class="gp-brand-logo">{{end}}
+        <span>{{.Settings.SiteTitle}}</span>
+      </a>
+      <button class="gp-mobile-toggle" onclick="document.querySelector('.gp-nav').classList.toggle('open')" aria-label="Toggle Menu">&#9776;</button>
+      <nav class="gp-nav">
+        {{range .HeaderMenu}}
+          <a href="{{.URL}}" target="{{.Target}}">{{.Label}}</a>
+        {{end}}
+      </nav>
+    </div>
+  </header>
+
+  <main class="gp-main">
+    {{if .HeaderAdHTML}}
+      <div class="gp-container gp-header-ad-wrap">
+        {{.HeaderAdHTML}}
+      </div>
+    {{end}}
+
+    {{if .IsBlogArchive}}
+      <div class="gp-container {{if .HasSidebar}}gp-layout-with-sidebar{{end}}">
+        <div class="gp-blog-wrap">
+          <div class="gp-blog-header">
+            <h1>{{if .ActiveCat}}Category: {{.ActiveCat}}{{else}}Blog{{end}}</h1>
+            <p class="gp-muted">{{.Settings.SiteTagline}}</p>
+            <div class="gp-cat-pills">
+              <a href="/blog" class="gp-pill {{if eq .ActiveCat ""}}active{{end}}">All</a>
+              {{range .Categories}}
+                <a href="/category/{{.Slug}}" class="gp-pill {{if eq $.ActiveCat .Slug}}active{{end}}">{{.Name}} ({{.PostCount}})</a>
+              {{end}}
+            </div>
+          </div>
+          {{if .Posts}}
+          <div class="gp-posts-grid">
+            {{range .Posts}}
+            <article class="gp-post-card">
+              {{if .FeaturedImage}}
+                <a href="/post/{{.Slug}}" class="gp-post-thumb"><img src="{{.FeaturedImage}}" alt="{{.Title}}" loading="lazy"></a>
+              {{end}}
+              <div class="gp-post-body">
+                <span class="gp-post-cat">{{.CategoryName}}</span>
+                <h3><a href="/post/{{.Slug}}">{{.Title}}</a></h3>
+                {{if .Excerpt}}<p>{{.Excerpt}}</p>{{end}}
+                <div class="gp-post-meta">{{.AuthorName}} &bull; {{.CreatedAt.Format "Jan 02, 2006"}}</div>
+              </div>
+            </article>
+            {{end}}
+          </div>
+          {{else}}
+            <p class="gp-muted">No posts found in this category yet.</p>
+          {{end}}
+        </div>
+        {{if .HasSidebar}}
+          <aside class="gp-sidebar-area">{{.SidebarHTML}}</aside>
+        {{end}}
+      </div>
+    {{else if .SinglePost}}
+      <div class="gp-container {{if .HasSidebar}}gp-layout-with-sidebar{{end}}">
+        <article class="gp-single-post">
+          <header class="gp-article-header">
+            <a href="/category/{{.SinglePost.CategorySlug}}" class="gp-post-cat">{{.SinglePost.CategoryName}}</a>
+            <h1>{{.SinglePost.Title}}</h1>
+            <div class="gp-post-meta">By {{.SinglePost.AuthorName}} &bull; {{.SinglePost.CreatedAt.Format "Jan 02, 2006"}}</div>
+            {{if .SinglePost.FeaturedImage}}
+              <img class="gp-featured-img" src="{{.SinglePost.FeaturedImage}}" alt="{{.SinglePost.Title}}">
+            {{end}}
+          </header>
+          <div class="gp-article-content">
+            {{.BodyHTML}}
+          </div>
+          {{if .PostBottomAdHTML}}
+            <div class="gp-post-bottom-ad-wrap">{{.PostBottomAdHTML}}</div>
+          {{end}}
+        </article>
+        {{if .HasSidebar}}
+          <aside class="gp-sidebar-area">{{.SidebarHTML}}</aside>
+        {{end}}
+      </div>
+    {{else}}
+      {{if .HasSidebar}}
+      <div class="gp-container gp-layout-with-sidebar">
+        <div class="gp-page-content">
+          {{.BodyHTML}}
+        </div>
+        <aside class="gp-sidebar-area">{{.SidebarHTML}}</aside>
+      </div>
+      {{else}}
+      <div class="gp-page-full">
+        {{.BodyHTML}}
+      </div>
+      {{end}}
+    {{end}}
+  </main>
+
+  <footer class="gp-site-footer">
+    <div class="gp-container gp-footer-grid">
+      <div class="gp-footer-brand-col">
+        <a href="/" class="gp-brand gp-footer-brand">
+          {{if .Settings.LogoURL}}<img src="{{.Settings.LogoURL}}" alt="{{.Settings.SiteTitle}}" class="gp-brand-logo">{{end}}
+          <span>{{.Settings.SiteTitle}}</span>
+        </a>
+        <p class="gp-footer-desc">{{.Settings.SiteTagline}}</p>
+      </div>
+      <div class="gp-footer-links-col">
+        <h4>Navigation</h4>
+        <nav class="gp-footer-nav">
+          {{range .FooterMenu}}
+            <a href="{{.URL}}" target="{{.Target}}">{{.Label}}</a>
+          {{end}}
+        </nav>
+      </div>
+      <div class="gp-footer-links-col">
+        <h4>Publications</h4>
+        <nav class="gp-footer-nav">
+          <a href="/blog">Journal &amp; Articles</a>
+          <a href="/about">About Organization</a>
+          <a href="/sitemap.xml">XML Sitemap</a>
+        </nav>
+      </div>
+      <div class="gp-footer-meta-col">
+        <h4>Headquarters</h4>
+        <p class="gp-footer-desc">Advisory, editorial, and platform operations delivered globally with single-binary Go performance.</p>
+      </div>
+    </div>
+    <div class="gp-footer-bottom">
+      <div class="gp-container gp-footer-bottom-inner">
+        <div class="gp-footer-copy">{{.Settings.FooterText}}</div>
+        <div class="gp-footer-badge">Published with Alates</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    async function gpSubmitContact(e, form) {
+      e.preventDefault();
+      const status = form.querySelector('.gp-contact-status');
+      const data = {
+        name: form.name.value,
+        email: form.email.value,
+        message: form.message.value,
+        page_slug: form.dataset.page || ''
+      };
+      status.textContent = 'Sending...';
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify(data)
+        });
+        const out = await res.json();
+        if (!res.ok) throw new Error(out.error || 'Failed to send');
+        status.textContent = out.message || 'Sent!';
+        status.className = 'gp-contact-status ok';
+        form.reset();
+      } catch (err) {
+        status.textContent = err.message;
+        status.className = 'gp-contact-status err';
+      }
+      return false;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log In &lsaquo; {{.SiteTitle}} — Alates</title>
+  <link rel="icon" href="/static/img/alates-logo.jpg">
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --primary: #ea580c; --primary-hover: #c2410c; --text: #111827; --muted: #64748b; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+    .login-box { width: 100%; max-width: 380px; }
+    .logo { text-align: center; margin-bottom: 18px; }
+    .logo img { max-width: 210px; height: auto; border-radius: 8px; display: inline-block; }
+    .logo-sub { font-size: 12px; font-weight: 600; color: #ea580c; margin-top: 4px; }
+    .card { background: var(--card); border: 1px solid var(--border); padding: 26px 24px; box-shadow: 0 4px 16px rgba(17,24,39,0.05); border-radius: 8px; }
+    .err { background: #fef2f2; border-left: 4px solid #dc2626; color: #991b1b; padding: 10px 12px; font-size: 13px; margin-bottom: 16px; }
+    label { display: block; font-size: 14px; margin-bottom: 6px; font-weight: 600; }
+    input { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 15px; margin-bottom: 16px; }
+    input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+    .btn { width: 100%; background: var(--primary); color: #fff; border: none; padding: 10px 14px; border-radius: 6px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .btn:hover { background: var(--primary-hover); }
+    .back { display: block; text-align: center; margin-top: 16px; color: var(--muted); text-decoration: none; font-size: 13px; }
+    .back:hover { color: var(--primary); }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <div class="logo">
+      <img src="/static/img/alates-logo.jpg" alt="Alates CMS">
+      <div class="logo-sub">Collaborative Content Ecosystem &bull; One Colony. Infinite Possibilities.</div>
+    </div>
+    <div class="card">
+      {{if .Error}}<div class="err">{{.Error}}</div>{{end}}
+      <form method="POST" action="/al-login">
+        <label for="username">Username or Email Address</label>
+        <input id="username" name="username" type="text" required autofocus>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required>
+        <button class="btn" type="submit">Log In</button>
+      </form>
+    </div>
+    <a class="back" href="/">&larr; Go to {{.SiteTitle}}</a>
+  </div>
+</body>
+</html>
