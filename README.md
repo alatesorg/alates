@@ -16,7 +16,7 @@
   <a href="https://alates.org/#stats"><img src="https://img.shields.io/endpoint?url=https://alates.org/api/telemetry/badge" alt="Active Installations"></a>
 </p>
 
-**Alates** is an open-source, WordPress-inspired content management system written in **Go** and compiled into a **single self-contained executable binary**. It includes an embedded SQLite database, the **Alates Sayap** drag-and-drop visual page builder with **self-hosted TinyMCE 6**, **SEO Pro**, configurable **Ad Slots & Sidebar Widgets**, and **5 flagship industry themes** with live demos before activation.
+**Alates** is an open-source, self-contained content management system written in **Go** and compiled into a **single executable binary**. It includes an embedded SQLite database, the **Alates Sayap** drag-and-drop visual page builder with **self-hosted TinyMCE 6**, **Radar SEO**, configurable **Ad Slots & Sidebar Widgets**, **12 free native plugins**, and **8 flagship themes** with live demos before activation.
 
 <p align="center">
   <img src="./site/assets/demos/hero-conseil.jpg" alt="Alates Conseil BizPro Showcase" width="760" />
@@ -112,7 +112,7 @@ Once running, open in your browser:
 
 ## Usage Statistics & Anonymous Telemetry
 
-To help track ecosystem adoption when Alates is installed and run in production, Alates includes a lightweight, non-identifying usage heartbeat (similar to WordPress.org core version/theme statistics).
+To help track ecosystem adoption when Alates is installed and run in production, Alates includes a lightweight, non-identifying usage heartbeat for core version and theme statistics.
 
 ### What Is Collected
 - Randomly generated anonymous `instance_id` (no site domain, hostname, IP payload, usernames, or content text)

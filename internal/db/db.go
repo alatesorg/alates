@@ -1082,7 +1082,7 @@ func (s *Store) seedStarterContent(authorID int64, siteTitle string) error {
 			Props: map[string]any{
 				"badge":       "Open Source Go CMS",
 				"title":       "Build Beautiful Websites with Drag & Drop Speed",
-				"subtitle":    siteTitle + " is powered by Alates — a WordPress-inspired CMS compiled into a single ultra-fast Go binary.",
+				"subtitle":    siteTitle + " is powered by Alates — an open-source visual publishing CMS compiled into a single ultra-fast Go binary.",
 				"buttonText":  "Explore Blog",
 				"buttonUrl":   "/blog",
 				"secText":     "Open Admin",
@@ -1129,7 +1129,7 @@ func (s *Store) seedStarterContent(authorID int64, siteTitle string) error {
 						ID:   "blk_col_h",
 						Type: "heading",
 						Props: map[string]any{
-							"text":  "WordPress Familiarity, Modern Go Speed",
+							"text":  "Intuitive Editing, Modern Go Speed",
 							"level": "h2",
 							"align": "left",
 						},
@@ -1259,7 +1259,7 @@ func (s *Store) seedStarterContent(authorID int64, siteTitle string) error {
 		Status:     "published",
 		Title:      "Hello World! Welcome to Alates",
 		Slug:       "hello-world",
-		Excerpt:    "Discover how Alates combines WordPress ease-of-use with Go single-binary speed and visual drag & drop editing.",
+		Excerpt:    "Discover how Alates combines intuitive visual publishing with Go single-binary speed and drag & drop editing.",
 		Blocks:     postBlocks,
 		CategoryID: 2,
 		AuthorID:   authorID,
