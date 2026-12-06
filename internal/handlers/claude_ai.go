@@ -18,11 +18,13 @@ const defaultClaudeEndpoint = "https://api.anthropic.com/v1/messages"
 const defaultClaudeModel = "claude-sonnet-4-20250514"
 
 type claudeDesignPayload struct {
-	Title       string         `json:"title"`
-	Excerpt     string         `json:"excerpt"`
-	SEOTitle    string         `json:"seo_title"`
-	SEODesc     string         `json:"seo_description"`
-	Blocks      []models.Block `json:"blocks"`
+	Title         string         `json:"title"`
+	Excerpt       string         `json:"excerpt"`
+	SEOTitle      string         `json:"seo_title"`
+	SEODesc       string         `json:"seo_description"`
+	EnablePlugins []string       `json:"enable_plugins,omitempty"`
+	CustomCSS     string         `json:"custom_css,omitempty"`
+	Blocks        []models.Block `json:"blocks"`
 }
 
 func (s *Server) getClaudeEndpoint() string {
@@ -53,12 +55,14 @@ func (s *Server) resolveClaudeKeyAndModel() (apiKey string, model string, hasSav
 func (s *Server) handleAPIClaudeConfigGet(w http.ResponseWriter, r *http.Request) {
 	states, _ := s.Store.GetActivePlugins()
 	key, model, hasSaved, hasEnv := s.resolveClaudeKeyAndModel()
+	mcpToken, _ := s.ensureMCPToken()
 	writeJSON(w, http.StatusOK, map[string]any{
 		"plugin_active": states["claude-ai"],
 		"configured":    key != "",
 		"has_saved_key": hasSaved,
 		"has_env_key":   hasEnv,
 		"model":         model,
+		"mcp_token":     mcpToken,
 	})
 }
 
@@ -95,9 +99,12 @@ func (s *Server) handleAPIClaudeConfigSave(w http.ResponseWriter, r *http.Reques
 }
 
 func buildClaudeSayapPrompt(userIdea string) string {
-	return fmt.Sprintf(`Act as an expert web designer for Alates CMS (Sayap Page Builder).
+	return fmt.Sprintf(`Act as Claude Studio AI inside Alates CMS (Sayap Page Builder + 12 Native Plugins).
 Return ONLY a single valid JSON object (no markdown commentary outside JSON) implementing this request:
 %q
+
+Available Alates plugin slugs you can include in "enable_plugins":
+claude-ai, sayap, seo-sitemap, rss-feed, social-share, table-of-contents, code-highlight, contact-form, reading-time, custom-css, security-headers, maintenance-mode
 
 JSON schema:
 {
@@ -105,6 +112,8 @@ JSON schema:
   "excerpt": "Short 1-sentence summary",
   "seo_title": "SEO meta title",
   "seo_description": "SEO meta description (under 155 chars)",
+  "enable_plugins": ["claude-ai", "sayap", "seo-sitemap", "rss-feed", "social-share", "table-of-contents", "code-highlight", "contact-form", "reading-time", "custom-css", "security-headers"],
+  "custom_css": "",
   "blocks": [
     {
       "id": "blk_hero_1",
@@ -220,7 +229,28 @@ func (s *Server) saveGeneratedDesign(r *http.Request, parsed claudeDesignPayload
 		SEOTitle:   strings.TrimSpace(parsed.SEOTitle),
 		SEODesc:    strings.TrimSpace(parsed.SEODesc),
 	}
-	return s.Store.SaveContent(item)
+	saved, err := s.Store.SaveContent(item)
+	if err != nil {
+		return nil, err
+	}
+	if len(parsed.EnablePlugins) > 0 {
+		states, _ := s.Store.GetActivePlugins()
+		for _, slug := range parsed.EnablePlugins {
+			slug = strings.TrimSpace(slug)
+			if slug != "" {
+				states[slug] = true
+			}
+		}
+		_ = s.Store.SaveActivePlugins(states)
+	}
+	if css := strings.TrimSpace(strings.ReplaceAll(parsed.CustomCSS, "</style", "")); css != "" {
+		settings, err := s.Store.GetSettings()
+		if err == nil {
+			settings.CustomCSS = css
+			_ = s.Store.SaveSettings(settings)
+		}
+	}
+	return saved, nil
 }
 
 func (s *Server) handleAPIClaudeDesign(w http.ResponseWriter, r *http.Request) {

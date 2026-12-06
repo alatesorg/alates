@@ -1195,6 +1195,15 @@ window.GP = (() => {
               <button type="submit" class="gp-btn gp-btn-secondary gp-btn-sm">🚀 Apply JSON &amp; Open in Sayap</button>
             </form>
           </div>
+
+          <div class="gp-card">
+            <h3>4. Direct Claude MCP Tool Server (All 12 Plugins in Claude)</h3>
+            <p style="font-size:12.5px;color:#64748b;margin:0 0 8px;">Connect Claude Desktop, Claude Code, or Custom MCP Connectors directly to manage all 12 plugins and publish Sayap pages from inside Claude:</p>
+            <div style="font-size:12px;background:#0f172a;color:#e2e8f0;padding:10px 12px;border-radius:6px;font-family:monospace;overflow-x:auto;">
+              POST ${esc(location.origin)}/mcp<br>
+              Authorization: Bearer ${esc(cfg.mcp_token || '')}
+            </div>
+          </div>
         </div>
       </div>
     `;

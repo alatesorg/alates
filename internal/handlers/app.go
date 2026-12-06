@@ -129,11 +129,12 @@ func (s *Server) Routes() http.Handler {
 
 	mux.HandleFunc("GET /api/contact", s.requireAdminAPI(s.handleAPIListContacts))
 
-	// Claude AI Designer REST API
+	// Claude AI Designer REST API & MCP Tool Server
 	mux.HandleFunc("GET /api/ai/claude/config", s.requireAdminAPI(s.handleAPIClaudeConfigGet))
 	mux.HandleFunc("POST /api/ai/claude/config", s.requireAdminAPI(s.handleAPIClaudeConfigSave))
 	mux.HandleFunc("POST /api/ai/claude/design", s.requireAdminAPI(s.handleAPIClaudeDesign))
 	mux.HandleFunc("POST /api/ai/claude/apply-json", s.requireAdminAPI(s.handleAPIClaudeApplyJSON))
+	mux.HandleFunc("POST /mcp", s.handleMCP)
 
 	// SEO / Crawlers / Feeds
 	mux.HandleFunc("GET /sitemap.xml", s.handleSitemap)

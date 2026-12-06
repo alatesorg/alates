@@ -37,6 +37,9 @@ $pdo->exec("
         cta_url TEXT NOT NULL DEFAULT '#contact',
         about_html TEXT NOT NULL DEFAULT '',
         sections_html TEXT NOT NULL DEFAULT '',
+        active_plugins TEXT NOT NULL DEFAULT '',
+        custom_css TEXT NOT NULL DEFAULT '',
+        seo_description TEXT NOT NULL DEFAULT '',
         claude_api_key TEXT NOT NULL DEFAULT '',
         claude_model TEXT NOT NULL DEFAULT 'claude-sonnet-4-20250514',
         ai_last_prompt TEXT NOT NULL DEFAULT '',
@@ -55,6 +58,14 @@ $pdo->exec("
         content_html TEXT NOT NULL DEFAULT '',
         created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
     );
+    CREATE TABLE IF NOT EXISTS site_messages (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        subdomain TEXT NOT NULL,
+        sender_name TEXT NOT NULL,
+        sender_email TEXT NOT NULL,
+        message TEXT NOT NULL,
+        created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );
 ");
 
 // Safe schema upgrades for existing hosted SQLite databases
@@ -66,6 +77,9 @@ $migrations = [
     'primary_color' => "ALTER TABLE sites ADD COLUMN primary_color TEXT NOT NULL DEFAULT ''",
     'accent_color' => "ALTER TABLE sites ADD COLUMN accent_color TEXT NOT NULL DEFAULT ''",
     'sections_html' => "ALTER TABLE sites ADD COLUMN sections_html TEXT NOT NULL DEFAULT ''",
+    'active_plugins' => "ALTER TABLE sites ADD COLUMN active_plugins TEXT NOT NULL DEFAULT ''",
+    'custom_css' => "ALTER TABLE sites ADD COLUMN custom_css TEXT NOT NULL DEFAULT ''",
+    'seo_description' => "ALTER TABLE sites ADD COLUMN seo_description TEXT NOT NULL DEFAULT ''",
     'claude_api_key' => "ALTER TABLE sites ADD COLUMN claude_api_key TEXT NOT NULL DEFAULT ''",
     'claude_model' => "ALTER TABLE sites ADD COLUMN claude_model TEXT NOT NULL DEFAULT 'claude-sonnet-4-20250514'",
     'ai_last_prompt' => "ALTER TABLE sites ADD COLUMN ai_last_prompt TEXT NOT NULL DEFAULT ''",
@@ -181,6 +195,79 @@ const THEMES = [
     ],
 ];
 
+const NATIVE_PLUGINS = [
+    'claude-ai' => ['name' => 'Claude Studio AI', 'cat' => 'AI Studio', 'desc' => 'Design layout, copy, plugins, and posts via Claude API or Claude.ai chat.', 'default' => true],
+    'sayap' => ['name' => 'Sayap Visual Builder', 'cat' => 'Visual Builder', 'desc' => 'Structured section cards, hero layout, and visual content blocks.', 'default' => true],
+    'seo-sitemap' => ['name' => 'Radar SEO & Sitemaps', 'cat' => 'Search & Schema', 'desc' => 'Meta descriptions, Open Graph, Schema.org JSON-LD, /sitemap.xml & /robots.txt.', 'default' => true],
+    'rss-feed' => ['name' => 'Beacon RSS 2.0', 'cat' => 'Syndication', 'desc' => 'Standards-compliant RSS 2.0 XML feed at /feed and /rss.xml.', 'default' => true],
+    'social-share' => ['name' => 'SpreadBar Social', 'cat' => 'Audience Growth', 'desc' => 'Zero-tracker X, LinkedIn, WhatsApp, and Copy Link share actions.', 'default' => true],
+    'table-of-contents' => ['name' => 'Compass Outline', 'cat' => 'Editorial UX', 'desc' => 'Auto-extracts H2 and H3 headings into a jump-link Table of Contents.', 'default' => true],
+    'code-highlight' => ['name' => 'PrismSlate Code', 'cat' => 'Developer', 'desc' => 'Dark-mode formatting for <pre> and <code> snippets without external CDNs.', 'default' => true],
+    'contact-form' => ['name' => 'Relay Forms & Inbox', 'cat' => 'Lead Capture', 'desc' => 'Interactive visitor contact form with built-in SQLite lead inbox.', 'default' => true],
+    'reading-time' => ['name' => 'Tempo Read Meter', 'cat' => 'Reading Metric', 'desc' => 'Displays estimated reading duration badges on articles.', 'default' => true],
+    'custom-css' => ['name' => 'Palette Custom CSS', 'cat' => 'Styling', 'desc' => 'Injects custom theme stylesheet overrides safely into your site.', 'default' => true],
+    'security-headers' => ['name' => 'ShieldGuard Headers', 'cat' => 'Protection', 'desc' => 'Sends nosniff, X-Frame-Options, Referrer-Policy & Permissions-Policy headers.', 'default' => true],
+    'maintenance-mode' => ['name' => 'Shutter 503 Mode', 'cat' => 'Operations', 'desc' => 'Displays HTTP 503 maintenance notice to guests while admins keep editing.', 'default' => false],
+];
+
+function resolveSitePlugins(array $site): array {
+    $states = [];
+    foreach (NATIVE_PLUGINS as $slug => $meta) {
+        $states[$slug] = (bool)$meta['default'];
+    }
+    $raw = trim((string)($site['active_plugins'] ?? ''));
+    if ($raw !== '') {
+        $decoded = json_decode($raw, true);
+        if (is_array($decoded)) {
+            foreach ($decoded as $k => $v) {
+                if (isset(NATIVE_PLUGINS[$k])) {
+                    $states[$k] = (bool)$v;
+                }
+            }
+        }
+    }
+    return $states;
+}
+
+function injectTOCForHTML(string $html): string {
+    if (trim($html) === '' || stripos($html, 'gp-toc') !== false) {
+        return $html;
+    }
+    $items = [];
+    $idx = 0;
+    $updated = preg_replace_callback('#<(h[23])([^>]*)>(.*?)</\1>#is', function ($m) use (&$items, &$idx) {
+        $idx++;
+        $tag = strtolower($m[1]);
+        $attrs = $m[2];
+        $inner = $m[3];
+        $title = trim(preg_replace('/\s+/', ' ', strip_tags($inner)) ?? '');
+        if ($title === '') {
+            return $m[0];
+        }
+        $id = '';
+        if (preg_match('/id\s*=\s*["\']([^"\']+)["\']/i', $attrs, $im)) {
+            $id = $im[1];
+        } else {
+            $slug = trim(preg_replace('/[^a-z0-9]+/', '-', strtolower($title)) ?? '', '-');
+            $id = 'toc-' . ($slug ?: 'sec') . '-' . $idx;
+            $attrs .= ' id="' . e($id) . '"';
+        }
+        $items[] = ['tag' => $tag, 'id' => $id, 'title' => $title];
+        return '<' . $tag . $attrs . '>' . $inner . '</' . $tag . '>';
+    }, $html);
+
+    if (!is_string($updated) || count($items) < 2) {
+        return $html;
+    }
+    $nav = '<nav class="gp-toc" aria-label="Table of Contents"><div class="gp-toc-title">Table of Contents</div><ul>';
+    foreach ($items as $it) {
+        $cls = $it['tag'] === 'h3' ? 'gp-toc-h3' : 'gp-toc-h2';
+        $nav .= '<li class="' . $cls . '"><a href="#' . e($it['id']) . '">' . e($it['title']) . '</a></li>';
+    }
+    $nav .= '</ul></nav>';
+    return $nav . $updated;
+}
+
 function e(string $s): string {
     return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
@@ -236,7 +323,8 @@ function callClaudeDesignAPI(string $apiKey, string $model, string $userPrompt, 
     if (!isset($allowedModels[$model])) {
         $model = 'claude-sonnet-4-20250514';
     }
-    $sys = "You are Alates AI Website Designer powered by Claude. Return ONLY valid JSON (no markdown commentary outside JSON) representing a complete website design for {$sub}.alates.org (current name: {$currentTitle}). Match the user's requested language (Indonesian or English) for all visible copy.\n"
+    $sys = "You are Claude Studio AI inside Alates CMS. Return ONLY valid JSON (no commentary outside JSON) for {$sub}.alates.org (current site: {$currentTitle}). Match the user's requested language (Indonesian or English).\n"
+        . "Available Alates native plugin slugs (enable any relevant ones in enable_plugins): sayap, seo-sitemap, rss-feed, social-share, table-of-contents, code-highlight, contact-form, reading-time, custom-css, security-headers.\n"
         . "JSON schema:\n"
         . "{\n"
         . "  \"theme\": \"one of: bisnis_agency, conference_pro, berita_news, perusahaan_corp, pendidikan_edu, modern_saas\",\n"
@@ -244,12 +332,15 @@ function callClaudeDesignAPI(string $apiKey, string $model, string $userPrompt, 
         . "  \"accent_color\": \"#RRGGBB hex dark accent color\",\n"
         . "  \"site_title\": \"Short brand name\",\n"
         . "  \"tagline\": \"Concise tagline\",\n"
+        . "  \"seo_description\": \"Concise 140-char SEO meta description\",\n"
         . "  \"hero_badge\": \"Uppercase short eyebrow badge\",\n"
         . "  \"hero_title\": \"Compelling main headline\",\n"
         . "  \"hero_subtitle\": \"1-2 sentence value proposition\",\n"
         . "  \"cta_text\": \"Button label (2-3 words)\",\n"
-        . "  \"about_html\": \"2 rich <p> paragraphs about the brand using <strong> and cleanly written copy\",\n"
-        . "  \"sections_html\": \"HTML using <div class='al-ai-grid'><article class='al-ai-card'><h3>Title</h3><p>Description</p></article>...</div> with 3 feature/service cards + 1 callout <blockquote class='al-ai-quote'>...</blockquote>\",\n"
+        . "  \"about_html\": \"Rich <h2>Subheading</h2> + <p> paragraphs (include at least two <h2> headings so Compass Outline ToC activates nicely)\",\n"
+        . "  \"sections_html\": \"HTML using <div class='al-ai-grid'><article class='al-ai-card'><h3>Title</h3><p>Description</p></article>...</div> with 3 feature/service cards + 1 <blockquote class='al-ai-quote'>...</blockquote>\",\n"
+        . "  \"enable_plugins\": [\"sayap\",\"seo-sitemap\",\"rss-feed\",\"social-share\",\"table-of-contents\",\"code-highlight\",\"contact-form\",\"reading-time\",\"custom-css\",\"security-headers\"],\n"
+        . "  \"custom_css\": \"Optional subtle CSS tweaks\",\n"
         . "  \"posts\": [{\"title\":\"...\",\"category\":\"...\",\"excerpt\":\"...\",\"content_html\":\"<p>...</p>\"}]\n"
         . "}";
 
@@ -307,11 +398,30 @@ function applyAIDesignToSite(PDO $pdo, string $sub, array $currentSite, array $d
     $newTheme = isset(THEMES[(string)($design['theme'] ?? '')]) ? (string)$design['theme'] : $currentSite['theme'];
     $pCol = cleanHexColor((string)($design['primary_color'] ?? ''));
     $aCol = cleanHexColor((string)($design['accent_color'] ?? ''));
+
+    $plugStates = resolveSitePlugins($currentSite);
+    if (!empty($design['enable_plugins']) && is_array($design['enable_plugins'])) {
+        foreach ($design['enable_plugins'] as $slug) {
+            $slug = trim((string)$slug);
+            if (isset(NATIVE_PLUGINS[$slug])) {
+                $plugStates[$slug] = true;
+            }
+        }
+    }
+    $plugStates['claude-ai'] = true;
+
+    $customCSS = str_ireplace('</style', '', trim((string)($design['custom_css'] ?? '')));
+    if ($customCSS === '') {
+        $customCSS = (string)($currentSite['custom_css'] ?? '');
+    }
+    $seoDesc = trim((string)($design['seo_description'] ?? '')) ?: (string)($currentSite['seo_description'] ?? '');
+
     $upd = $pdo->prepare("
         UPDATE sites SET
             site_title = ?, tagline = ?, theme = ?, primary_color = ?, accent_color = ?,
             hero_badge = ?, hero_title = ?, hero_subtitle = ?, cta_text = ?,
-            about_html = ?, sections_html = ?, ai_last_prompt = ?, updated_at = CURRENT_TIMESTAMP
+            about_html = ?, sections_html = ?, active_plugins = ?, custom_css = ?, seo_description = ?,
+            ai_last_prompt = ?, updated_at = CURRENT_TIMESTAMP
         WHERE subdomain = ?
     ");
     $upd->execute([
@@ -326,6 +436,9 @@ function applyAIDesignToSite(PDO $pdo, string $sub, array $currentSite, array $d
         trim((string)($design['cta_text'] ?? '')) ?: $currentSite['cta_text'],
         cleanSafeHTML((string)($design['about_html'] ?? '')) ?: $currentSite['about_html'],
         cleanSafeHTML((string)($design['sections_html'] ?? '')),
+        json_encode($plugStates),
+        $customCSS,
+        $seoDesc,
         $promptUsed,
         $sub,
     ]);
@@ -625,6 +738,64 @@ if (!$site) {
     exit;
 }
 
+$pluginsState = resolveSitePlugins($site);
+if ($pluginsState['security-headers']) {
+    header('X-Content-Type-Options: nosniff');
+    header('X-Frame-Options: SAMEORIGIN');
+    header('Referrer-Policy: strict-origin-when-cross-origin');
+    header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
+}
+
+// Subdomain RSS 2.0 Feed (/feed, /rss.xml) via Beacon RSS 2.0
+if (preg_match('#^/(?:feed|rss\.xml)/?$#', $reqUri)) {
+    if (!$pluginsState['rss-feed']) {
+        http_response_code(404);
+        exit('Feed disabled');
+    }
+    $postsStmt = $pdo->prepare("SELECT * FROM site_posts WHERE subdomain = ? ORDER BY id DESC LIMIT 30");
+    $postsStmt->execute([$activeSub]);
+    $feedPosts = $postsStmt->fetchAll(PDO::FETCH_ASSOC);
+    $baseUrl = 'https://' . $activeSub . '.alates.org';
+    header('Content-Type: application/rss+xml; charset=utf-8');
+    echo "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n";
+    echo "<rss version=\"2.0\"><channel>\n";
+    echo "<title>" . htmlspecialchars($site['site_title'], ENT_XML1, 'UTF-8') . "</title>\n";
+    echo "<link>" . $baseUrl . "/</link>\n";
+    echo "<description>" . htmlspecialchars((string)($site['seo_description'] ?: $site['tagline']), ENT_XML1, 'UTF-8') . "</description>\n";
+    foreach ($feedPosts as $fp) {
+        $pDate = strtotime((string)$fp['created_at']) ?: time();
+        echo "<item><title>" . htmlspecialchars((string)$fp['title'], ENT_XML1, 'UTF-8') . "</title>";
+        echo "<link>" . $baseUrl . "/#articles</link>";
+        echo "<guid>" . $baseUrl . "/#post-" . (int)$fp['id'] . "</guid>";
+        echo "<pubDate>" . gmdate('D, d M Y H:i:s +0000', $pDate) . "</pubDate>";
+        echo "<description>" . htmlspecialchars((string)($fp['excerpt'] ?: $fp['title']), ENT_XML1, 'UTF-8') . "</description></item>\n";
+    }
+    echo "</channel></rss>";
+    exit;
+}
+
+// Subdomain XML Sitemap & Robots (/sitemap.xml, /robots.txt) via Radar SEO
+if (preg_match('#^/sitemap\.xml$#', $reqUri)) {
+    if (!$pluginsState['seo-sitemap']) {
+        http_response_code(404);
+        exit;
+    }
+    header('Content-Type: application/xml; charset=utf-8');
+    echo "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n";
+    echo "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n";
+    echo "  <url><loc>https://" . e($activeSub) . ".alates.org/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>\n";
+    echo "</urlset>";
+    exit;
+}
+if (preg_match('#^/robots\.txt$#', $reqUri)) {
+    header('Content-Type: text/plain; charset=utf-8');
+    echo "User-agent: *\nAllow: /\n";
+    if ($pluginsState['seo-sitemap']) {
+        echo "Sitemap: https://" . $activeSub . ".alates.org/sitemap.xml\n";
+    }
+    exit;
+}
+
 // Subdomain Admin Dashboard (/admin)
 if (preg_match('#^/admin/?$#', $reqUri)) {
     if (isset($_GET['logout'])) {
@@ -743,12 +914,27 @@ if (preg_match('#^/admin/?$#', $reqUri)) {
         }
     }
 
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['toggle_plugin'])) {
+        $slug = trim((string)($_POST['plugin_slug'] ?? ''));
+        $enable = (string)($_POST['plugin_active'] ?? '') === '1';
+        if (isset(NATIVE_PLUGINS[$slug])) {
+            $pluginsState[$slug] = $enable;
+            $pdo->prepare("UPDATE sites SET active_plugins = ?, updated_at = CURRENT_TIMESTAMP WHERE subdomain = ?")
+                ->execute([json_encode($pluginsState), $activeSub]);
+            $stmt->execute([$activeSub]);
+            $site = $stmt->fetch(PDO::FETCH_ASSOC);
+            $pluginsState = resolveSitePlugins($site);
+            $notice = NATIVE_PLUGINS[$slug]['name'] . ($enable ? ' activated!' : ' deactivated.');
+        }
+    }
+
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_site'])) {
         $newTheme = isset(THEMES[(string)($_POST['theme'] ?? '')]) ? (string)$_POST['theme'] : $site['theme'];
         $upd = $pdo->prepare("
             UPDATE sites SET
                 site_title = ?, tagline = ?, theme = ?, primary_color = ?, accent_color = ?, hero_badge = ?,
-                hero_title = ?, hero_subtitle = ?, cta_text = ?, about_html = ?, sections_html = ?, contact_email = ?,
+                hero_title = ?, hero_subtitle = ?, cta_text = ?, about_html = ?, sections_html = ?,
+                seo_description = ?, custom_css = ?, contact_email = ?,
                 updated_at = CURRENT_TIMESTAMP
             WHERE subdomain = ?
         ");
@@ -764,12 +950,19 @@ if (preg_match('#^/admin/?$#', $reqUri)) {
             trim((string)$_POST['cta_text']) ?: 'Get Started',
             cleanSafeHTML((string)$_POST['about_html']),
             cleanSafeHTML((string)($_POST['sections_html'] ?? '')),
+            trim((string)($_POST['seo_description'] ?? '')),
+            str_ireplace('</style', '', (string)($_POST['custom_css'] ?? '')),
             trim((string)$_POST['contact_email']),
             $activeSub,
         ]);
         $stmt->execute([$activeSub]);
         $site = $stmt->fetch(PDO::FETCH_ASSOC);
         $notice = 'Site settings and layout updated!';
+    }
+    if (isset($_GET['del_msg'])) {
+        $pdo->prepare("DELETE FROM site_messages WHERE id = ? AND subdomain = ?")->execute([(int)$_GET['del_msg'], $activeSub]);
+        header('Location: /admin');
+        exit;
     }
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_post'])) {
         $pt = trim((string)($_POST['post_title'] ?? ''));
@@ -795,6 +988,10 @@ if (preg_match('#^/admin/?$#', $reqUri)) {
     $postsStmt = $pdo->prepare("SELECT * FROM site_posts WHERE subdomain = ? ORDER BY id DESC");
     $postsStmt->execute([$activeSub]);
     $posts = $postsStmt->fetchAll(PDO::FETCH_ASSOC);
+
+    $msgStmt = $pdo->prepare("SELECT * FROM site_messages WHERE subdomain = ? ORDER BY id DESC LIMIT 20");
+    $msgStmt->execute([$activeSub]);
+    $inboxMsgs = $msgStmt->fetchAll(PDO::FETCH_ASSOC);
     ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -918,14 +1115,52 @@ if (preg_match('#^/admin/?$#', $reqUri)) {
           <div class="adm-f"><label>Hero Headline</label><input class="adm-in" name="hero_title" value="<?= e($site['hero_title']) ?>" required></div>
           <div class="adm-f"><label>Hero Subtitle</label><textarea class="adm-in" name="hero_subtitle" rows="2"><?= e($site['hero_subtitle']) ?></textarea></div>
           <div class="adm-f"><label>Primary CTA Button Label</label><input class="adm-in" name="cta_text" value="<?= e($site['cta_text']) ?>"></div>
-          <div class="adm-f"><label>AI-Designed Sections HTML</label><textarea class="adm-in" name="sections_html" rows="4" placeholder="Auto-generated by Claude AI Designer or custom cards HTML"><?= e((string)($site['sections_html'] ?? '')) ?></textarea></div>
+          <div class="adm-f"><label>AI-Designed Sections HTML</label><textarea class="adm-in" name="sections_html" rows="4" placeholder="Auto-generated by Claude Studio AI or custom cards HTML"><?= e((string)($site['sections_html'] ?? '')) ?></textarea></div>
           <div class="adm-f"><label>About Section (HTML allowed)</label><textarea class="adm-in" name="about_html" rows="5"><?= e($site['about_html']) ?></textarea></div>
+          <div class="adm-f"><label>Radar SEO Meta Description</label><input class="adm-in" name="seo_description" value="<?= e((string)($site['seo_description'] ?? '')) ?>" placeholder="Short summary for search engines"></div>
+          <div class="adm-f"><label>Palette Custom CSS</label><textarea class="adm-in" name="custom_css" rows="3" placeholder=".gp-hero h1 { letter-spacing: -0.03em; }"><?= e((string)($site['custom_css'] ?? '')) ?></textarea></div>
           <div class="adm-f"><label>Public Contact Email</label><input class="adm-in" type="email" name="contact_email" value="<?= e($site['contact_email']) ?>"></div>
           <button type="submit" class="al-btn al-btn-primary">Save &amp; Publish Changes</button>
         </form>
       </div>
 
       <div>
+        <div class="adm-card">
+          <h2 style="font-size:18px;margin-bottom:4px;">12 Free Native Plugins</h2>
+          <p style="font-size:12.5px;color:#50575e;margin:0 0 12px;">Active automatically on your site &amp; controllable by Claude Studio AI.</p>
+          <div style="display:grid;grid-template-columns:1fr;gap:8px;max-height:380px;overflow-y:auto;padding-right:4px;">
+            <?php foreach (NATIVE_PLUGINS as $pSlug => $pMeta): $isOn = !empty($pluginsState[$pSlug]); ?>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 11px;border:1px solid #e2e8f0;border-radius:6px;background:<?= $isOn ? '#f8fafc' : '#fff' ?>;">
+              <div style="min-width:0;">
+                <div style="font-weight:700;font-size:13px;"><?= e($pMeta['name']) ?> <span style="font-size:10.5px;padding:1px 6px;border-radius:999px;background:<?= $isOn ? '#dcfce7' : '#f1f5f9' ?>;color:<?= $isOn ? '#166534' : '#64748b' ?>;"><?= $isOn ? 'Active' : 'Off' ?></span></div>
+                <div style="font-size:11.5px;color:#64748b;"><?= e($pMeta['desc']) ?></div>
+              </div>
+              <form method="POST" action="/admin" style="flex-shrink:0;">
+                <input type="hidden" name="toggle_plugin" value="1">
+                <input type="hidden" name="plugin_slug" value="<?= e($pSlug) ?>">
+                <input type="hidden" name="plugin_active" value="<?= $isOn ? '0' : '1' ?>">
+                <button type="submit" class="al-btn <?= $isOn ? 'al-btn-outline' : 'al-btn-primary' ?> al-btn-sm" style="padding:4px 10px;font-size:11.5px;"><?= $isOn ? 'Disable' : 'Enable' ?></button>
+              </form>
+            </div>
+            <?php endforeach; ?>
+          </div>
+        </div>
+
+        <div class="adm-card">
+          <h2 style="font-size:18px;margin-bottom:12px;">Relay Forms Inbox (<?= count($inboxMsgs) ?>)</h2>
+          <?php if (!$inboxMsgs): ?>
+            <p style="font-size:13px;color:#50575e;margin:0;">Visitor submissions from your #contact form appear here.</p>
+          <?php else: foreach ($inboxMsgs as $im): ?>
+            <div style="padding:8px 0;border-bottom:1px solid #e5e7eb;font-size:13px;">
+              <div style="display:flex;justify-content:space-between;">
+                <strong><?= e($im['sender_name']) ?> &lt;<?= e($im['sender_email']) ?>&gt;</strong>
+                <a href="/admin?del_msg=<?= (int)$im['id'] ?>" style="color:#dc2626;font-size:11.5px;text-decoration:none;">Delete</a>
+              </div>
+              <div style="color:#475569;margin-top:3px;"><?= e($im['message']) ?></div>
+            </div>
+          <?php endforeach; endif; ?>
+        </div>
+
         <div class="adm-card">
           <h2 style="font-size:18px;margin-bottom:12px;">Publish New Post</h2>
           <form method="POST" action="/admin">
@@ -959,7 +1194,7 @@ if (preg_match('#^/admin/?$#', $reqUri)) {
     }
     function copyClaudeBridgePrompt() {
       var idea = (document.getElementById('aiPromptBox').value || 'Create a modern clean website for <?= e($site['site_title']) ?>').trim();
-      var prompt = "Act as an Alates CMS web designer. Return ONLY a single valid JSON object (no commentary outside JSON) for subdomain <?= e($activeSub) ?>.alates.org based on this request:\n\"" + idea + "\"\n\nUse this exact JSON schema:\n{\n  \"theme\": \"one of: bisnis_agency, conference_pro, berita_news, perusahaan_corp, pendidikan_edu, modern_saas\",\n  \"primary_color\": \"#RRGGBB\",\n  \"accent_color\": \"#RRGGBB\",\n  \"site_title\": \"Short brand name\",\n  \"tagline\": \"Short tagline\",\n  \"hero_badge\": \"SHORT BADGE\",\n  \"hero_title\": \"Main headline\",\n  \"hero_subtitle\": \"2-sentence subtitle\",\n  \"cta_text\": \"Action button\",\n  \"about_html\": \"<p>2 rich paragraphs about the site</p>\",\n  \"sections_html\": \"<div class='al-ai-grid'><article class='al-ai-card'><h3>Item 1</h3><p>Desc</p></article><article class='al-ai-card'><h3>Item 2</h3><p>Desc</p></article><article class='al-ai-card'><h3>Item 3</h3><p>Desc</p></article></div><blockquote class='al-ai-quote'>Highlight quote or offer</blockquote>\",\n  \"posts\": [{\"title\":\"Sample Post Title\",\"category\":\"Journal\",\"excerpt\":\"Short summary\",\"content_html\":\"<p>Article body</p>\"}]\n}";
+      var prompt = "Act as Claude Studio AI inside Alates CMS. Return ONLY a single valid JSON object (no commentary outside JSON) for subdomain <?= e($activeSub) ?>.alates.org based on this request:\n\"" + idea + "\"\n\nAvailable Alates plugins you can enable in enable_plugins: sayap, seo-sitemap, rss-feed, social-share, table-of-contents, code-highlight, contact-form, reading-time, custom-css, security-headers.\n\nUse this exact JSON schema:\n{\n  \"theme\": \"one of: bisnis_agency, conference_pro, berita_news, perusahaan_corp, pendidikan_edu, modern_saas\",\n  \"primary_color\": \"#RRGGBB\",\n  \"accent_color\": \"#RRGGBB\",\n  \"site_title\": \"Short brand name\",\n  \"tagline\": \"Short tagline\",\n  \"seo_description\": \"Concise SEO meta description\",\n  \"hero_badge\": \"SHORT BADGE\",\n  \"hero_title\": \"Main headline\",\n  \"hero_subtitle\": \"2-sentence subtitle\",\n  \"cta_text\": \"Action button\",\n  \"about_html\": \"<h2>Our Story</h2><p>Paragraph 1</p><h2>Why Choose Us</h2><p>Paragraph 2</p>\",\n  \"sections_html\": \"<div class='al-ai-grid'><article class='al-ai-card'><h3>Item 1</h3><p>Desc</p></article><article class='al-ai-card'><h3>Item 2</h3><p>Desc</p></article><article class='al-ai-card'><h3>Item 3</h3><p>Desc</p></article></div><blockquote class='al-ai-quote'>Highlight quote or offer</blockquote>\",\n  \"enable_plugins\": [\"sayap\",\"seo-sitemap\",\"rss-feed\",\"social-share\",\"table-of-contents\",\"code-highlight\",\"contact-form\",\"reading-time\",\"custom-css\",\"security-headers\"],\n  \"custom_css\": \"\",\n  \"posts\": [{\"title\":\"Sample Post Title\",\"category\":\"Journal\",\"excerpt\":\"Short summary\",\"content_html\":\"<p>Article body</p>\"}]\n}";
       if (navigator.clipboard) { navigator.clipboard.writeText(prompt); }
       document.getElementById('bridgeCopyMsg').textContent = 'Prompt copied! Paste in Claude.ai tab.';
       window.open('https://claude.ai/new', '_blank', 'noopener');
@@ -974,12 +1209,37 @@ if (preg_match('#^/admin/?$#', $reqUri)) {
 // =========================================================================
 // ROUTE 3: PUBLIC RENDER OF HOSTED SUBDOMAIN SITE
 // =========================================================================
+$isOwnerLoggedIn = ($_SESSION['site_auth_' . $activeSub] ?? '') === $activeSub || ($_SESSION['alates_site_auth'] ?? '') === $activeSub;
+if (!empty($pluginsState['maintenance-mode']) && !$isOwnerLoggedIn) {
+    http_response_code(503);
+    header('Retry-After: 3600');
+    ?>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= e($site['site_title']) ?> — Scheduled Maintenance</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f8fafc;color:#0f172a;font-family:system-ui,-apple-system,sans-serif;padding:24px}.card{max-width:480px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:36px 32px;text-align:center;box-shadow:0 12px 30px rgba(15,23,42,.06)}h1{margin:0 0 10px;font-size:1.5rem}p{margin:0 0 20px;color:#475569;line-height:1.6}a{color:#2563eb;text-decoration:none;font-size:.9rem;font-weight:600}</style></head><body><main class="card"><h1><?= e($site['site_title']) ?> is under maintenance</h1><p>We are updating this site via Alates Shutter 503 Mode and will be back shortly.</p><a href="/admin">Owner Sign In</a></main></body></html>
+<?php
+    exit;
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['relay_contact_submit']) && !empty($pluginsState['contact-form'])) {
+    $cname = trim((string)($_POST['contact_name'] ?? ''));
+    $cemail = trim((string)($_POST['contact_email'] ?? ''));
+    $cmsg = trim((string)($_POST['contact_message'] ?? ''));
+    if ($cname !== '' && filter_var($cemail, FILTER_VALIDATE_EMAIL) && $cmsg !== '') {
+        $pdo->prepare("INSERT INTO site_messages (subdomain, sender_name, sender_email, message) VALUES (?, ?, ?, ?)")
+            ->execute([$activeSub, $cname, $cemail, $cmsg]);
+        header('Location: /?sent=1#contact');
+        exit;
+    }
+}
+
 $themeSlug = isset(THEMES[$site['theme']]) ? $site['theme'] : 'bisnis_agency';
 $tMeta = THEMES[$themeSlug];
 $postsStmt = $pdo->prepare("SELECT * FROM site_posts WHERE subdomain = ? ORDER BY id DESC LIMIT 9");
 $postsStmt->execute([$activeSub]);
 $posts = $postsStmt->fetchAll(PDO::FETCH_ASSOC);
 $justCreated = isset($_GET['created']);
+$contactSent = isset($_GET['sent']);
+$metaDesc = trim((string)($site['seo_description'] ?? '')) ?: (string)$site['tagline'];
+$siteFullUrl = 'https://' . $activeSub . '.alates.org/';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -987,6 +1247,19 @@ $justCreated = isset($_GET['created']);
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= e($site['site_title']) ?> — <?= e($site['tagline']) ?></title>
+  <?php if (!empty($pluginsState['seo-sitemap'])): ?>
+  <link rel="canonical" href="<?= e($siteFullUrl) ?>">
+  <meta name="description" content="<?= e($metaDesc) ?>">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="<?= e($site['site_title']) ?>">
+  <meta property="og:description" content="<?= e($metaDesc) ?>">
+  <meta property="og:url" content="<?= e($siteFullUrl) ?>">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json"><?= json_encode(['@context' => 'https://schema.org', '@type' => 'WebSite', 'name' => $site['site_title'], 'description' => $metaDesc, 'url' => $siteFullUrl], JSON_UNESCAPED_SLASHES) ?></script>
+  <?php endif; ?>
+  <?php if (!empty($pluginsState['rss-feed'])): ?>
+  <link rel="alternate" type="application/rss+xml" title="<?= e($site['site_title']) ?> RSS Feed" href="/feed">
+  <?php endif; ?>
   <link rel="icon" href="/assets/alates-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1004,6 +1277,12 @@ $justCreated = isset($_GET['created']);
     .al-ai-card p { margin: 0; font-size: 14px; color: var(--gp-muted, #475569); line-height: 1.6; }
     .al-ai-quote { margin: 0; padding: 20px 24px; background: var(--gp-surface, #f8fafc); border-left: 4px solid var(--gp-primary); border-radius: var(--gp-radius, 8px); font-size: 16px; font-style: italic; }
   </style>
+  <?php if (!empty($pluginsState['code-highlight'])): ?>
+  <style id="gp-code-highlight">pre{background:#0f172a;color:#e2e8f0;padding:18px 20px;border-radius:10px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:.9rem;line-height:1.6;margin:1.4em 0}pre code{background:transparent;color:inherit;padding:0;font-size:inherit}:not(pre)>code{background:#f1f5f9;color:#0f172a;padding:2px 6px;border-radius:5px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:.88em}</style>
+  <?php endif; ?>
+  <?php if (!empty($pluginsState['custom-css']) && trim((string)($site['custom_css'] ?? '')) !== ''): ?>
+  <style id="gp-custom-css"><?= str_ireplace('</style', '', (string)$site['custom_css']) ?></style>
+  <?php endif; ?>
 </head>
 <body class="theme-<?= e($themeSlug) ?>">
   <?php if ($justCreated): ?>
@@ -1050,7 +1329,7 @@ $justCreated = isset($_GET['created']);
         </div>
       </section>
 
-      <?php if (trim((string)($site['sections_html'] ?? '')) !== ''): ?>
+      <?php if (!empty($pluginsState['sayap']) && trim((string)($site['sections_html'] ?? '')) !== ''): ?>
       <div id="highlights" class="gp-band gp-band-cards gp-band-odd">
         <div class="gp-container">
           <?= cleanSafeHTML((string)$site['sections_html']) ?>
@@ -1058,21 +1337,47 @@ $justCreated = isset($_GET['created']);
       </div>
       <?php endif; ?>
 
+      <?php
+        $renderedAbout = cleanSafeHTML($site['about_html']);
+        if (!empty($pluginsState['table-of-contents'])) {
+            $renderedAbout = injectTOCForHTML($renderedAbout);
+        }
+      ?>
       <div id="about" class="gp-band gp-band-columns gp-band-even">
         <div class="gp-container">
           <div class="gp-columns gp-cols-2">
             <div class="gp-col">
               <h2 class="gp-heading">About <?= e($site['site_title']) ?></h2>
-              <div class="gp-paragraph"><?= cleanSafeHTML($site['about_html']) ?></div>
+              <div class="gp-paragraph"><?= $renderedAbout ?></div>
+              <?php if (!empty($pluginsState['social-share'])): ?>
+              <div class="gp-share-bar" role="region" aria-label="Share this page">
+                <span class="gp-share-label">Share:</span>
+                <a class="gp-share-btn" target="_blank" rel="noopener noreferrer" href="https://twitter.com/intent/tweet?url=<?= rawurlencode($siteFullUrl) ?>&text=<?= rawurlencode((string)$site['site_title']) ?>">X</a>
+                <a class="gp-share-btn" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url=<?= rawurlencode($siteFullUrl) ?>">LinkedIn</a>
+                <a class="gp-share-btn" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=<?= rawurlencode($site['site_title'] . ' ' . $siteFullUrl) ?>">WhatsApp</a>
+                <button type="button" class="gp-share-btn" onclick="navigator.clipboard&&navigator.clipboard.writeText('<?= e($siteFullUrl) ?>');this.textContent='Copied';">Copy Link</button>
+              </div>
+              <?php endif; ?>
             </div>
             <div class="gp-col">
               <div class="gp-contact-box" id="contact">
                 <h2>Get in Touch</h2>
-                <p class="gp-muted" style="margin-bottom:14px;">Hosted free on Alates Cloud Subdomains with wildcard Let's Encrypt HTTPS.</p>
-                <?php if ($site['contact_email']): ?>
-                  <p><strong>Email:</strong> <a href="mailto:<?= e($site['contact_email']) ?>"><?= e($site['contact_email']) ?></a></p>
+                <?php if ($contactSent): ?>
+                  <div style="background:#dcfce7;border-left:4px solid #16a34a;color:#166534;padding:10px 12px;border-radius:4px;font-size:13px;margin-bottom:12px;">Thank you! Your message has been sent to <?= e($site['site_title']) ?>.</div>
                 <?php endif; ?>
-                <p style="margin:0;font-size:13.5px;color:var(--gp-muted);">Want your own free site like <strong><?= e($activeSub) ?>.alates.org</strong>? <a href="https://alates.org/register" style="color:var(--gp-primary);font-weight:700;">Register Free Subdomain &rarr;</a></p>
+                <?php if ($site['contact_email']): ?>
+                  <p style="margin-bottom:10px;"><strong>Email:</strong> <a href="mailto:<?= e($site['contact_email']) ?>"><?= e($site['contact_email']) ?></a></p>
+                <?php endif; ?>
+                <?php if (!empty($pluginsState['contact-form'])): ?>
+                <form method="POST" action="/#contact" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+                  <input type="hidden" name="relay_contact_submit" value="1">
+                  <input name="contact_name" placeholder="Your Name" required style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:6px;font-family:inherit;font-size:13.5px;">
+                  <input type="email" name="contact_email" placeholder="Your Email" required style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:6px;font-family:inherit;font-size:13.5px;">
+                  <textarea name="contact_message" rows="2" placeholder="Your message..." required style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:6px;font-family:inherit;font-size:13.5px;"></textarea>
+                  <button type="submit" class="gp-btn gp-btn-primary" style="align-self:flex-start;padding:8px 16px;font-size:13.5px;">Send Message</button>
+                </form>
+                <?php endif; ?>
+                <p style="margin:0;font-size:12.5px;color:var(--gp-muted);">Hosted free on Alates &bull; <a href="https://alates.org/register" style="color:var(--gp-primary);font-weight:700;">Create Free Subdomain &rarr;</a></p>
               </div>
             </div>
           </div>
@@ -1093,7 +1398,7 @@ $justCreated = isset($_GET['created']);
                     <span class="gp-post-cat"><?= e($p['category']) ?></span>
                     <h3><a href="#articles"><?= e($p['title']) ?></a></h3>
                     <?php if ($p['excerpt']): ?><p><?= e($p['excerpt']) ?></p><?php endif; ?>
-                    <div class="gp-post-meta"><?= e($site['site_title']) ?> &bull; <?= e(substr((string)$p['created_at'], 0, 10)) ?></div>
+                    <div class="gp-post-meta"><?= e($site['site_title']) ?> &bull; <?= e(substr((string)$p['created_at'], 0, 10)) ?><?php if (!empty($pluginsState['reading-time'])): $wc = str_word_count(strip_tags((string)$p['content_html'] . ' ' . (string)$p['excerpt'])); $mins = max(1, (int)ceil($wc / 200)); ?> &bull; <?= $mins ?> min read<?php endif; ?></div>
                   </div>
                 </article>
                 <?php endforeach; ?>

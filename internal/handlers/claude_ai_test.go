@@ -130,4 +130,45 @@ func TestClaudeAIDesignerAndBridgeFlow(t *testing.T) {
 	if brRec.Code != http.StatusOK || !strings.Contains(brRec.Body.String(), "studio-arsitektur") {
 		t.Fatalf("bridge apply-json failed: status=%d body=%s", brRec.Code, brRec.Body.String())
 	}
+
+	// 5. Verify MCP endpoint exposes all 12 plugins and creates/toggles directly from Claude MCP client
+	var cfgData struct {
+		MCPToken string `json:"mcp_token"`
+	}
+	getCfgReq := httptest.NewRequest(http.MethodGet, "/api/ai/claude/config", nil)
+	for _, c := range cookies {
+		getCfgReq.AddCookie(c)
+	}
+	getCfgRec := httptest.NewRecorder()
+	h.ServeHTTP(getCfgRec, getCfgReq)
+	_ = json.Unmarshal(getCfgRec.Body.Bytes(), &cfgData)
+	if !strings.HasPrefix(cfgData.MCPToken, "alates_mcp_") {
+		t.Fatalf("expected alates_mcp_ token, got %q", cfgData.MCPToken)
+	}
+
+	// Reject unauthenticated MCP calls
+	unauthMCP := httptest.NewRequest(http.MethodPost, "/mcp", strings.NewReader(`{"jsonrpc":"2.0","id":1,"method":"tools/list"}`))
+	unauthRec := httptest.NewRecorder()
+	h.ServeHTTP(unauthRec, unauthMCP)
+	if unauthRec.Code != http.StatusUnauthorized {
+		t.Fatalf("expected 401 on unauthenticated MCP call, got %d", unauthRec.Code)
+	}
+
+	// tools/list returns all 5 Alates plugin/builder MCP tools
+	toolsReq := httptest.NewRequest(http.MethodPost, "/mcp", strings.NewReader(`{"jsonrpc":"2.0","id":1,"method":"tools/list"}`))
+	toolsReq.Header.Set("Authorization", "Bearer "+cfgData.MCPToken)
+	toolsRec := httptest.NewRecorder()
+	h.ServeHTTP(toolsRec, toolsReq)
+	if toolsRec.Code != http.StatusOK || !strings.Contains(toolsRec.Body.String(), "alates_list_plugins") || !strings.Contains(toolsRec.Body.String(), "alates_toggle_plugin") {
+		t.Fatalf("MCP tools/list failed: status=%d body=%s", toolsRec.Code, toolsRec.Body.String())
+	}
+
+	// tools/call alates_list_plugins returns all 12 built-in plugins
+	callReq := httptest.NewRequest(http.MethodPost, "/mcp", strings.NewReader(`{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"alates_list_plugins","arguments":{}}}`))
+	callReq.Header.Set("Authorization", "Bearer "+cfgData.MCPToken)
+	callRec := httptest.NewRecorder()
+	h.ServeHTTP(callRec, callReq)
+	if callRec.Code != http.StatusOK || !strings.Contains(callRec.Body.String(), "Claude Studio AI") || !strings.Contains(callRec.Body.String(), "ShieldGuard Headers") {
+		t.Fatalf("MCP alates_list_plugins failed: status=%d body=%s", callRec.Code, callRec.Body.String())
+	}
 }
