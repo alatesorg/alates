@@ -42,6 +42,7 @@ $pdo->exec("
         seo_description TEXT NOT NULL DEFAULT '',
         claude_api_key TEXT NOT NULL DEFAULT '',
         claude_model TEXT NOT NULL DEFAULT 'claude-sonnet-4-20250514',
+        mcp_token TEXT NOT NULL DEFAULT '',
         ai_last_prompt TEXT NOT NULL DEFAULT '',
         contact_email TEXT NOT NULL DEFAULT '',
         owner_email TEXT NOT NULL,
@@ -82,6 +83,7 @@ $migrations = [
     'seo_description' => "ALTER TABLE sites ADD COLUMN seo_description TEXT NOT NULL DEFAULT ''",
     'claude_api_key' => "ALTER TABLE sites ADD COLUMN claude_api_key TEXT NOT NULL DEFAULT ''",
     'claude_model' => "ALTER TABLE sites ADD COLUMN claude_model TEXT NOT NULL DEFAULT 'claude-sonnet-4-20250514'",
+    'mcp_token' => "ALTER TABLE sites ADD COLUMN mcp_token TEXT NOT NULL DEFAULT ''",
     'ai_last_prompt' => "ALTER TABLE sites ADD COLUMN ai_last_prompt TEXT NOT NULL DEFAULT ''",
 ];
 foreach ($migrations as $col => $sql) {
@@ -494,6 +496,140 @@ if (isset($_GET['check'])) {
         'available' => !$exists,
         'reason' => $exists ? 'Subdomain already taken.' : ($cand . '.alates.org is available!'),
     ]);
+    exit;
+}
+
+// =========================================================================
+// ROUTE 0: REMOTE CLAUDE MCP SERVER ON ALATES.ORG (/mcp)
+// =========================================================================
+if ($activeSub === '' && ($action === 'mcp' || preg_match('#^/mcp/?$#', $reqUri))) {
+    header('Content-Type: application/json; charset=utf-8');
+    if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+        echo json_encode([
+            'name' => 'alates-studio-mcp',
+            'version' => '1.0.0',
+            'protocol' => '2024-11-05',
+            'plugin_download' => 'https://alates.org/downloads/alates-studio-plugin.zip',
+        ]);
+        exit;
+    }
+    $raw = file_get_contents('php://input');
+    $req = json_decode((string)$raw, true);
+    if (!is_array($req) || empty($req['method'])) {
+        http_response_code(400);
+        echo json_encode(['jsonrpc' => '2.0', 'id' => null, 'error' => ['code' => -32700, 'message' => 'Parse error']]);
+        exit;
+    }
+    $id = $req['id'] ?? null;
+    $method = (string)$req['method'];
+    $params = is_array($req['params'] ?? null) ? $req['params'] : [];
+
+    if ($method === 'initialize') {
+        echo json_encode([
+            'jsonrpc' => '2.0',
+            'id' => $id,
+            'result' => [
+                'protocolVersion' => '2024-11-05',
+                'capabilities' => ['tools' => new stdClass()],
+                'serverInfo' => ['name' => 'alates-studio-mcp', 'version' => '1.0.0'],
+            ],
+        ]);
+        exit;
+    }
+    if ($method === 'notifications/initialized') {
+        echo json_encode(['jsonrpc' => '2.0', 'id' => $id, 'result' => new stdClass()]);
+        exit;
+    }
+    if ($method === 'tools/list') {
+        echo json_encode([
+            'jsonrpc' => '2.0',
+            'id' => $id,
+            'result' => [
+                'tools' => [
+                    [
+                        'name' => 'alates_list_plugins',
+                        'description' => 'List all 12 native free Alates CMS plugins and their slugs.',
+                        'inputSchema' => ['type' => 'object', 'properties' => new stdClass()],
+                    ],
+                    [
+                        'name' => 'alates_list_themes',
+                        'description' => 'List available Alates visual themes.',
+                        'inputSchema' => ['type' => 'object', 'properties' => new stdClass()],
+                    ],
+                    [
+                        'name' => 'alates_apply_site_design',
+                        'description' => 'Publish a website design (theme, colors, hero, sections_html, about_html, enable_plugins, posts) directly to a hosted *.alates.org subdomain.',
+                        'inputSchema' => [
+                            'type' => 'object',
+                            'required' => ['subdomain', 'mcp_token', 'design'],
+                            'properties' => [
+                                'subdomain' => ['type' => 'string'],
+                                'mcp_token' => ['type' => 'string'],
+                                'design' => ['type' => 'object'],
+                            ],
+                        ],
+                    ],
+                    [
+                        'name' => 'alates_toggle_plugin',
+                        'description' => 'Enable or disable any of the 12 native Alates plugins on a hosted *.alates.org subdomain.',
+                        'inputSchema' => [
+                            'type' => 'object',
+                            'required' => ['subdomain', 'mcp_token', 'slug', 'active'],
+                            'properties' => [
+                                'subdomain' => ['type' => 'string'],
+                                'mcp_token' => ['type' => 'string'],
+                                'slug' => ['type' => 'string'],
+                                'active' => ['type' => 'boolean'],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ]);
+        exit;
+    }
+    if ($method === 'tools/call') {
+        $tool = (string)($params['name'] ?? '');
+        $args = is_array($params['arguments'] ?? null) ? $params['arguments'] : [];
+        if ($tool === 'alates_list_plugins') {
+            echo json_encode(['jsonrpc' => '2.0', 'id' => $id, 'result' => ['content' => [['type' => 'text', 'text' => json_encode(NATIVE_PLUGINS, JSON_PRETTY_PRINT)]]]]);
+            exit;
+        }
+        if ($tool === 'alates_list_themes') {
+            echo json_encode(['jsonrpc' => '2.0', 'id' => $id, 'result' => ['content' => [['type' => 'text', 'text' => json_encode(THEMES, JSON_PRETTY_PRINT)]]]]);
+            exit;
+        }
+        if ($tool === 'alates_apply_site_design' || $tool === 'alates_toggle_plugin') {
+            $sub = strtolower(trim((string)($args['subdomain'] ?? '')));
+            $tok = trim((string)($args['mcp_token'] ?? ''));
+            $sStmt = $pdo->prepare("SELECT * FROM sites WHERE subdomain = ?");
+            $sStmt->execute([$sub]);
+            $targetSite = $sStmt->fetch(PDO::FETCH_ASSOC);
+            if (!$targetSite || trim((string)($targetSite['mcp_token'] ?? '')) === '' || !hash_equals((string)$targetSite['mcp_token'], $tok)) {
+                echo json_encode(['jsonrpc' => '2.0', 'id' => $id, 'result' => ['isError' => true, 'content' => [['type' => 'text', 'text' => 'Unauthorized: invalid subdomain or mcp_token. Copy your Site MCP Token from /admin.']]]]);
+                exit;
+            }
+            if ($tool === 'alates_apply_site_design') {
+                $design = is_array($args['design'] ?? null) ? $args['design'] : [];
+                applyAIDesignToSite($pdo, $sub, $targetSite, $design, 'Published directly from Claude MCP');
+                echo json_encode(['jsonrpc' => '2.0', 'id' => $id, 'result' => ['content' => [['type' => 'text', 'text' => 'Published new design cleanly to https://' . $sub . '.alates.org/']]]]);
+                exit;
+            }
+            $slug = trim((string)($args['slug'] ?? ''));
+            if (!isset(NATIVE_PLUGINS[$slug])) {
+                echo json_encode(['jsonrpc' => '2.0', 'id' => $id, 'result' => ['isError' => true, 'content' => [['type' => 'text', 'text' => 'Unknown plugin slug: ' . $slug]]]]);
+                exit;
+            }
+            $ps = resolveSitePlugins($targetSite);
+            $ps[$slug] = !empty($args['active']);
+            $pdo->prepare("UPDATE sites SET active_plugins = ?, updated_at = CURRENT_TIMESTAMP WHERE subdomain = ?")->execute([json_encode($ps), $sub]);
+            echo json_encode(['jsonrpc' => '2.0', 'id' => $id, 'result' => ['content' => [['type' => 'text', 'text' => $slug . ' is now ' . ($ps[$slug] ? 'active' : 'inactive') . ' on ' . $sub . '.alates.org']]]]);
+            exit;
+        }
+        echo json_encode(['jsonrpc' => '2.0', 'id' => $id, 'result' => ['isError' => true, 'content' => [['type' => 'text', 'text' => 'Unknown tool: ' . $tool]]]]);
+        exit;
+    }
+    echo json_encode(['jsonrpc' => '2.0', 'id' => $id, 'error' => ['code' => -32601, 'message' => 'Method not found']]);
     exit;
 }
 
@@ -992,6 +1128,12 @@ if (preg_match('#^/admin/?$#', $reqUri)) {
     $msgStmt = $pdo->prepare("SELECT * FROM site_messages WHERE subdomain = ? ORDER BY id DESC LIMIT 20");
     $msgStmt->execute([$activeSub]);
     $inboxMsgs = $msgStmt->fetchAll(PDO::FETCH_ASSOC);
+
+    if (trim((string)($site['mcp_token'] ?? '')) === '') {
+        $genTok = 'alates_tok_' . bin2hex(random_bytes(16));
+        $pdo->prepare("UPDATE sites SET mcp_token = ? WHERE subdomain = ?")->execute([$genTok, $activeSub]);
+        $site['mcp_token'] = $genTok;
+    }
     ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -1089,6 +1231,13 @@ if (preg_match('#^/admin/?$#', $reqUri)) {
             <textarea class="adm-in" name="claude_json_payload" rows="3" placeholder='{"theme":"bisnis_agency","site_title":"...","hero_title":"...","sections_html":"..."}' required></textarea>
             <button type="submit" class="al-btn al-btn-primary al-btn-sm" style="margin-top:8px;">🚀 Apply Claude Design</button>
           </form>
+        </div>
+        <div style="margin-top:14px;padding:14px;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div style="font-size:13px;color:#78350f;">
+            <strong>Using Claude.ai Plugins (<a href="https://claude.ai/plugins/new/upload" target="_blank" rel="noopener" style="color:#b45309;">claude.ai/plugins/new/upload</a>)?</strong>
+            <div>Download the Alates Studio plugin ZIP &amp; paste subdomain <code><?= e($activeSub) ?></code> + Site MCP Token <code><?= e((string)$site['mcp_token']) ?></code> when asked.</div>
+          </div>
+          <a href="https://alates.org/downloads/alates-studio-plugin.zip" class="al-btn al-btn-dark al-btn-sm">⬇ Download Claude Plugin (.zip)</a>
         </div>
       </details>
     </section>

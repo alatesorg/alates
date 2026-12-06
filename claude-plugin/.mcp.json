@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "alates": {
+      "type": "http",
+      "url": "https://alates.org/mcp"
+    }
+  }
+}

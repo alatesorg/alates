@@ -1,0 +1,12 @@
+{
+  "name": "alates-studio",
+  "version": "1.0.0",
+  "description": "Design and manage Alates CMS websites, Sayap visual layouts, themes, and all 12 native plugins directly inside Claude.",
+  "author": {
+    "name": "Alates CMS",
+    "url": "https://alates.org"
+  },
+  "homepage": "https://alates.org",
+  "repository": "https://github.com/triandi30/alates",
+  "license": "MIT"
+}
