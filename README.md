@@ -46,24 +46,24 @@ Official website & live showcase: **[alates.org](https://alates.org)**
 
 ---
 
-## 12 Free Built-In WordPress-Equivalent Plugins
+## 12 Free Native Plugins
 
-All plugins ship compiled into Alates under the MIT license—no paid Pro upgrades or third-party PHP dependencies required:
+All plugins ship compiled into Alates under the MIT license—no paid upgrades or third-party dependencies required:
 
-| Slug | Plugin | WordPress Equivalent | Default |
+| Slug | Plugin | Capability | Default |
 | :--- | :--- | :--- | :--- |
-| `claude-ai` | **Claude AI Designer** | Elementor AI / Divi AI | Active |
-| `sayap` | **Sayap Visual Builder** | Gutenberg / Elementor | Active |
-| `seo-sitemap` | **SEO Pro & Sitemaps** | Yoast SEO / Rank Math | Active |
-| `rss-feed` | **RSS 2.0 Feed** (`/feed`, `/rss.xml`) | WordPress Core Feeds | Active |
-| `social-share` | **Social Share** (X, LinkedIn, WhatsApp, Copy) | Shared Counts / AddToAny | Active |
-| `table-of-contents` | **Table of Contents** (H2/H3 jump links) | Easy Table of Contents | Active |
-| `code-highlight` | **Code Highlight** (`<pre>` & `<code>` styling) | SyntaxHighlighter Evolved | Active |
-| `contact-form` | **Contact Form & Submissions Inbox** | Contact Form 7 / WPForms | Active |
-| `reading-time` | **Reading Time Estimator** | Reading Time WP | Active |
-| `custom-css` | **Custom CSS Customizer** | Simple Custom CSS | Active |
-| `security-headers` | **Security Hardening Headers** | Wordfence / Security Headers | Active |
-| `maintenance-mode` | **Maintenance Mode** (HTTP 503 for guests) | WP Maintenance Mode | Off (toggleable) |
+| `claude-ai` | **Claude Studio AI** | AI site & Sayap page design via Anthropic API or Claude.ai chat | Active |
+| `sayap` | **Sayap Visual Builder** | Drag-and-drop canvas, columns, cards, forms & TinyMCE 6 | Active |
+| `seo-sitemap` | **Radar SEO & Sitemaps** | Meta tags, OpenGraph, Schema.org JSON-LD, `/sitemap.xml` | Active |
+| `rss-feed` | **Beacon RSS 2.0** | Standards-compliant XML feeds at `/feed` & `/rss.xml` | Active |
+| `social-share` | **SpreadBar Social** | Privacy-first X, LinkedIn, WhatsApp & copy-link sharing | Active |
+| `table-of-contents` | **Compass Outline** | Automatic H2 & H3 jump-link navigation anchors | Active |
+| `code-highlight` | **PrismSlate Code** | Offline dark-mode styling for `<pre>` & `<code>` blocks | Active |
+| `contact-form` | **Relay Forms & Inbox** | Embeddable contact form block & SQLite lead inbox | Active |
+| `reading-time` | **Tempo Read Meter** | Automatic estimated reading duration badge | Active |
+| `custom-css` | **Palette Custom CSS** | Safe live stylesheet overrides from Site Settings | Active |
+| `security-headers` | **ShieldGuard Headers** | HTTP `nosniff`, `SAMEORIGIN` & `Referrer-Policy` middleware | Active |
+| `maintenance-mode` | **Shutter 503 Mode** | Guest HTTP 503 maintenance curtain with admin bypass | Off (toggleable) |
 
 ## Quick Start
 

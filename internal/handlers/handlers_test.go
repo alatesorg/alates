@@ -297,7 +297,7 @@ func TestInstallLoginAndPageBuilderFlow(t *testing.T) {
 	req.AddCookie(sessionCookie)
 	rec = httptest.NewRecorder()
 	h.ServeHTTP(rec, req)
-	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), `"slug":"sayap","name":"Alates Sayap Page Builder"`) || !strings.Contains(rec.Body.String(), `"active":true`) {
+	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), `"slug":"sayap","name":"Sayap Visual Builder"`) || !strings.Contains(rec.Body.String(), `"active":true`) {
 		t.Fatalf("expected active sayap plugin in /api/plugins, got %d: %s", rec.Code, rec.Body.String())
 	}
 

@@ -45,7 +45,7 @@ func NewRegistry() *Registry {
 	r.Register(&Plugin{
 		Info: models.PluginInfo{
 			Slug:        "sayap",
-			Name:        "Alates Sayap Page Builder",
+			Name:        "Sayap Visual Builder",
 			Version:     "2.0.0",
 			Author:      "Alates Core",
 			Description: "Visual drag-and-drop website builder with TinyMCE WYSIWYG, Content/Style/Advanced tabs, Navigator, Undo/Redo History, Templates Library & 20+ widgets.",
@@ -55,10 +55,10 @@ func NewRegistry() *Registry {
 	r.Register(&Plugin{
 		Info: models.PluginInfo{
 			Slug:        "seo-sitemap",
-			Name:        "Alates SEO Pro & Sitemap XML",
+			Name:        "Radar SEO & Sitemaps",
 			Version:     "2.0.0",
 			Author:      "Alates Core",
-			Description: "Yoast/RankMath-style SEO suite: Meta Tags, OpenGraph, Twitter Cards, Canonical URLs, Schema.org JSON-LD, /robots.txt, and /sitemap.xml.",
+			Description: "Full technical SEO suite: Meta Tags, OpenGraph, Twitter Cards, Canonical URLs, Schema.org JSON-LD, /robots.txt, and /sitemap.xml.",
 		},
 		OnHead: func(ctx RenderContext) string {
 			title := ctx.Settings.SiteTitle
@@ -156,7 +156,7 @@ func NewRegistry() *Registry {
 	r.Register(&Plugin{
 		Info: models.PluginInfo{
 			Slug:        "reading-time",
-			Name:        "Reading Time Estimator",
+			Name:        "Tempo Read Meter",
 			Version:     "1.0.0",
 			Author:      "Alates Core",
 			Description: "Calculates and displays estimated reading time at the top of published blog posts.",
@@ -178,7 +178,7 @@ func NewRegistry() *Registry {
 	r.Register(&Plugin{
 		Info: models.PluginInfo{
 			Slug:        "contact-form",
-			Name:        "Contact Form & Shortcodes",
+			Name:        "Relay Forms & Inbox",
 			Version:     "1.0.0",
 			Author:      "Alates Core",
 			Description: "Enables the drag-and-drop Contact Form block and [contact_form] shortcode with inbox storage.",
@@ -188,7 +188,7 @@ func NewRegistry() *Registry {
 	r.Register(&Plugin{
 		Info: models.PluginInfo{
 			Slug:        "custom-css",
-			Name:        "Customizer CSS Injector",
+			Name:        "Palette Custom CSS",
 			Version:     "1.0.0",
 			Author:      "Alates Core",
 			Description: "Safely injects your Appearance Customizer CSS rules directly into the active theme.",
@@ -208,7 +208,7 @@ func NewRegistry() *Registry {
 	r.Register(&Plugin{
 		Info: models.PluginInfo{
 			Slug:        "social-share",
-			Name:        "Social Share",
+			Name:        "SpreadBar Social",
 			Description: "Lightweight X, LinkedIn, WhatsApp, and Copy Link share buttons for articles with zero tracking scripts.",
 			Author:      "Alates Core",
 			Version:     "1.0.0",
@@ -222,7 +222,7 @@ func NewRegistry() *Registry {
 	r.Register(&Plugin{
 		Info: models.PluginInfo{
 			Slug:        "table-of-contents",
-			Name:        "Table of Contents",
+			Name:        "Compass Outline",
 			Description: "Automatically extracts H2 and H3 headings into an anchored jump-link navigation box for long posts.",
 			Author:      "Alates Core",
 			Version:     "1.0.0",
@@ -236,7 +236,7 @@ func NewRegistry() *Registry {
 	r.Register(&Plugin{
 		Info: models.PluginInfo{
 			Slug:        "code-highlight",
-			Name:        "Code Highlight",
+			Name:        "PrismSlate Code",
 			Description: "Clean dark-mode styling and monospace formatting for preformatted code snippets without external CDNs.",
 			Author:      "Alates Core",
 			Version:     "1.0.0",
@@ -250,7 +250,7 @@ func NewRegistry() *Registry {
 	r.Register(&Plugin{
 		Info: models.PluginInfo{
 			Slug:        "rss-feed",
-			Name:        "RSS 2.0 Feed",
+			Name:        "Beacon RSS 2.0",
 			Description: "Publishes standards-compliant RSS 2.0 XML at /feed and /rss.xml with automatic feed discovery headers.",
 			Author:      "Alates Core",
 			Version:     "1.0.0",
@@ -264,7 +264,7 @@ func NewRegistry() *Registry {
 	r.Register(&Plugin{
 		Info: models.PluginInfo{
 			Slug:        "security-headers",
-			Name:        "Security Hardening",
+			Name:        "ShieldGuard Headers",
 			Description: "Sends X-Content-Type-Options, X-Frame-Options, Referrer-Policy, and Permissions-Policy headers on every response.",
 			Author:      "Alates Core",
 			Version:     "1.0.0",
@@ -275,7 +275,7 @@ func NewRegistry() *Registry {
 	r.Register(&Plugin{
 		Info: models.PluginInfo{
 			Slug:        "maintenance-mode",
-			Name:        "Maintenance Mode",
+			Name:        "Shutter 503 Mode",
 			Description: "Shows an HTTP 503 maintenance screen to public visitors while signed-in administrators continue editing.",
 			Author:      "Alates Core",
 			Version:     "1.0.0",
@@ -286,7 +286,7 @@ func NewRegistry() *Registry {
 	r.Register(&Plugin{
 		Info: models.PluginInfo{
 			Slug:        "claude-ai",
-			Name:        "Claude AI Designer",
+			Name:        "Claude Studio AI",
 			Description: "Connect Anthropic Claude AI (API Key or free Claude.ai JSON Bridge) to generate full Sayap page layouts, copy, and articles from plain-language prompts.",
 			Author:      "Alates Core",
 			Version:     "1.0.0",
