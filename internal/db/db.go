@@ -208,7 +208,7 @@ func (s *Store) GetSettings() (models.SiteSettings, error) {
 		PrimaryColor:    "#ea580c",
 		AccentColor:     "#111827",
 		FontFamily:      "system",
-		LogoURL:         "/static/img/alates-logo.jpg",
+		LogoURL:         "/static/img/alates-logo.png",
 		HomepageMode:    "page",
 		PostsPerPage:    9,
 		FooterText:      "Powered by Alates CMS — Collaborative Content Ecosystem • One Colony. Infinite Possibilities.",

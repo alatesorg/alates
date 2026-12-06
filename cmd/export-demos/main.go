@@ -54,7 +54,7 @@ func main() {
 	baseSettings := models.SiteSettings{
 		SiteTitle:    "Alates Demo",
 		SiteTagline:  "Collaborative Content Ecosystem",
-		LogoURL:      "/assets/alates-logo.jpg",
+		LogoURL:      "/assets/alates-logo.png",
 		FooterText:   "Alates CMS Showcase — alates.org",
 		PostsPerPage: 10,
 	}
@@ -68,7 +68,7 @@ func main() {
 	}
 	footerMenu := []models.MenuItem{
 		{Label: "Home", URL: "/"},
-		{Label: "Themes", URL: "/#tema"},
+		{Label: "Themes", URL: "/#themes"},
 		{Label: "GitHub", URL: "https://github.com/triandi30/alates", Target: "_blank"},
 	}
 
@@ -106,7 +106,7 @@ func main() {
 		}
 		htmlOut := buf.String()
 		htmlOut = strings.ReplaceAll(htmlOut, `"/static/css/themes.css"`, `"/assets/themes.css"`)
-		htmlOut = strings.ReplaceAll(htmlOut, `"/static/img/alates-logo.jpg"`, `"/assets/alates-logo.jpg"`)
+		htmlOut = strings.ReplaceAll(htmlOut, `"/static/img/alates-logo.png"`, `"/assets/alates-logo.png"`)
 		htmlOut = strings.ReplaceAll(htmlOut, `"/static/img/demos/`, `"/assets/demos/`)
 
 		outDir := filepath.Join("site", "demos", t.Slug)

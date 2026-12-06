@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./site/assets/alates-logo.jpg" alt="Alates CMS Logo" width="110" />
+  <img src="./site/assets/alates-logo.png" alt="Alates CMS Logo" width="130" />
 </p>
 
 <h1 align="center">Alates CMS</h1>
