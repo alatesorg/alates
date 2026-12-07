@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=20261207b">
+  <link rel="stylesheet" href="/styles.css?v=20261207c">
 </head>
 <body>
   <div class="al-top-strip">
@@ -277,81 +277,62 @@
     <!-- Native Core Plugins -->
     <section id="plugins" class="al-section al-plugins-sec">
       <div class="al-container">
-        <div class="al-plugins-split">
-          <div class="al-plugins-aside">
-            <span class="al-plugins-kicker">Core Modules &middot; Included Free</span>
-            <h2>12 native modules compiled into core.</h2>
-            <p>Visual layout building, technical SEO, syndication feeds, lead capture, and security headers come built straight into the binary. Toggle any module in Admin without third-party packages or paid upgrades.</p>
-            <div class="al-plugins-tabs" id="pluginsFilter">
-              <button type="button" class="al-ptab active" onclick="filterPlugins('all', this)">All</button>
-              <button type="button" class="al-ptab" onclick="filterPlugins('design', this)">Builder &amp; AI</button>
-              <button type="button" class="al-ptab" onclick="filterPlugins('growth', this)">SEO &amp; Feeds</button>
-              <button type="button" class="al-ptab" onclick="filterPlugins('editorial', this)">Publishing</button>
-              <button type="button" class="al-ptab" onclick="filterPlugins('ops', this)">Security</button>
-            </div>
-            <a href="/downloads/alates-studio-plugin.zip" class="al-plugins-link">Download Claude Studio Plugin (.zip) &rarr;</a>
+        <div class="al-sec-head" style="max-width:780px;">
+          <span class="al-eyebrow">100% Free Core Plugins · Zero Upsells</span>
+          <h2>12 Free Native Plugins Built Into Alates</h2>
+          <p>Every capability compiles straight into the single Go binary under the MIT License—select any plugin on the left to inspect its details.</p>
+        </div>
+
+        <div class="al-pi-shell">
+          <div class="al-pi-nav" id="pluginNav" role="tablist" aria-label="Native plugins">
+            <button type="button" class="al-pi-btn active" onclick="selectPlugin('sayap', this)"><span class="al-pi-idx">01</span><span class="al-pi-name">Sayap Visual Builder</span><span class="al-pi-arrow">&rarr;</span></button>
+            <button type="button" class="al-pi-btn" onclick="selectPlugin('claude-ai', this)"><span class="al-pi-idx">02</span><span class="al-pi-name">Claude Studio AI</span><span class="al-pi-arrow">&rarr;</span></button>
+            <button type="button" class="al-pi-btn" onclick="selectPlugin('seo-sitemap', this)"><span class="al-pi-idx">03</span><span class="al-pi-name">Radar SEO &amp; Sitemaps</span><span class="al-pi-arrow">&rarr;</span></button>
+            <button type="button" class="al-pi-btn" onclick="selectPlugin('rss-feed', this)"><span class="al-pi-idx">04</span><span class="al-pi-name">Beacon RSS 2.0</span><span class="al-pi-arrow">&rarr;</span></button>
+            <button type="button" class="al-pi-btn" onclick="selectPlugin('social-share', this)"><span class="al-pi-idx">05</span><span class="al-pi-name">SpreadBar Social</span><span class="al-pi-arrow">&rarr;</span></button>
+            <button type="button" class="al-pi-btn" onclick="selectPlugin('table-of-contents', this)"><span class="al-pi-idx">06</span><span class="al-pi-name">Compass Outline</span><span class="al-pi-arrow">&rarr;</span></button>
+            <button type="button" class="al-pi-btn" onclick="selectPlugin('code-highlight', this)"><span class="al-pi-idx">07</span><span class="al-pi-name">PrismSlate Code</span><span class="al-pi-arrow">&rarr;</span></button>
+            <button type="button" class="al-pi-btn" onclick="selectPlugin('contact-form', this)"><span class="al-pi-idx">08</span><span class="al-pi-name">Relay Forms &amp; Inbox</span><span class="al-pi-arrow">&rarr;</span></button>
+            <button type="button" class="al-pi-btn" onclick="selectPlugin('reading-time', this)"><span class="al-pi-idx">09</span><span class="al-pi-name">Tempo Read Meter</span><span class="al-pi-arrow">&rarr;</span></button>
+            <button type="button" class="al-pi-btn" onclick="selectPlugin('custom-css', this)"><span class="al-pi-idx">10</span><span class="al-pi-name">Palette Custom CSS</span><span class="al-pi-arrow">&rarr;</span></button>
+            <button type="button" class="al-pi-btn" onclick="selectPlugin('security-headers', this)"><span class="al-pi-idx">11</span><span class="al-pi-name">ShieldGuard Headers</span><span class="al-pi-arrow">&rarr;</span></button>
+            <button type="button" class="al-pi-btn" onclick="selectPlugin('maintenance-mode', this)"><span class="al-pi-idx">12</span><span class="al-pi-name">Shutter 503 Mode</span><span class="al-pi-arrow">&rarr;</span></button>
           </div>
 
-          <div class="al-mod-grid" id="pluginsGrid">
-            <article class="al-mod-row" data-pcat="design">
-              <div class="al-mod-top"><h3>Sayap Visual Builder</h3><span class="al-mod-code">sayap</span></div>
-              <p>Drag-and-drop grid studio with 20+ blocks, Navigator layer tree, responsive previews, and Undo/Redo history.</p>
-            </article>
+          <div class="al-pi-stage">
+            <div>
+              <div class="al-pi-meta">
+                <span class="al-pi-cat" id="piCat">Visual Builder</span>
+                <span class="al-pi-slug" id="piSlug">slug: sayap</span>
+              </div>
+              <h3 id="piTitle">Sayap Visual Builder</h3>
+              <p class="al-pi-desc" id="piDesc">Drag-and-drop page studio built directly into Alates Admin. Arrange heroes, multi-column grids, TinyMCE 6 rich-text blocks, cards, videos, and custom HTML with live viewport previews and instant Undo/Redo.</p>
+              <ul class="al-pi-specs" id="piSpecs">
+                <li><span>Block Library</span>20+ responsive visual blocks</li>
+                <li><span>Workspace</span>Navigator layer tree &amp; Undo/Redo</li>
+                <li><span>Rich Editor</span>Self-hosted TinyMCE 6 built in</li>
+              </ul>
+            </div>
 
-            <article class="al-mod-row" data-pcat="design">
-              <div class="al-mod-top"><h3>Claude Studio AI</h3><span class="al-mod-code">claude-ai</span></div>
-              <p>Draft and edit Sayap page layouts via Anthropic API, Claude.ai Chat Bridge, or Remote MCP. <a href="/downloads/alates-studio-plugin.zip">Get .zip</a></p>
-            </article>
+            <div class="al-pi-preview">
+              <div class="al-pi-prev-bar">
+                <span id="piPrevTitle">Sayap JSON Block Structure</span>
+                <span id="piStatus" style="color:#4ade80;">Default: Active</span>
+              </div>
+              <pre class="al-pi-prev-pre" id="piCode">{
+  "type": "hero",
+  "props": {
+    "title": "Build Websites Without Legacy Bloat",
+    "buttonText": "Get Started",
+    "align": "center"
+  }
+}</pre>
+            </div>
 
-            <article class="al-mod-row" data-pcat="growth">
-              <div class="al-mod-top"><h3>Radar SEO &amp; Sitemaps</h3><span class="al-mod-code">seo-sitemap</span></div>
-              <p>Live search snippet preview, Open Graph tags, Schema.org JSON-LD, <code>/sitemap.xml</code>, and <code>/robots.txt</code>.</p>
-            </article>
-
-            <article class="al-mod-row" data-pcat="growth">
-              <div class="al-mod-top"><h3>Beacon RSS 2.0</h3><span class="al-mod-code">rss-feed</span></div>
-              <p>Standards-compliant XML feeds served at <code>/feed</code> and <code>/rss.xml</code> with automatic head link discovery.</p>
-            </article>
-
-            <article class="al-mod-row" data-pcat="growth">
-              <div class="al-mod-top"><h3>SpreadBar Social</h3><span class="al-mod-code">social-share</span></div>
-              <p>Zero-tracker X, LinkedIn, WhatsApp, and Copy Link actions rendered cleanly below published posts.</p>
-            </article>
-
-            <article class="al-mod-row" data-pcat="editorial">
-              <div class="al-mod-top"><h3>Compass Outline</h3><span class="al-mod-code">table-of-contents</span></div>
-              <p>Extracts H2 and H3 headings into a clean anchored jump-link outline for long-form guides.</p>
-            </article>
-
-            <article class="al-mod-row" data-pcat="editorial">
-              <div class="al-mod-top"><h3>PrismSlate Code</h3><span class="al-mod-code">code-highlight</span></div>
-              <p>Dark-mode syntax framing and horizontal scroll handling for technical <code>&lt;pre&gt;</code> and <code>&lt;code&gt;</code> blocks.</p>
-            </article>
-
-            <article class="al-mod-row" data-pcat="editorial">
-              <div class="al-mod-top"><h3>Relay Forms &amp; Inbox</h3><span class="al-mod-code">contact-form</span></div>
-              <p>Embed inquiry forms on any page and manage incoming messages directly inside the SQLite dashboard.</p>
-            </article>
-
-            <article class="al-mod-row" data-pcat="editorial">
-              <div class="al-mod-top"><h3>Tempo Read Meter</h3><span class="al-mod-code">reading-time</span></div>
-              <p>Computes and prints estimated reading duration badges automatically from article word counts.</p>
-            </article>
-
-            <article class="al-mod-row" data-pcat="design">
-              <div class="al-mod-top"><h3>Palette Custom CSS</h3><span class="al-mod-code">custom-css</span></div>
-              <p>Applies safe site-level CSS overrides directly from Site Settings without touching theme files.</p>
-            </article>
-
-            <article class="al-mod-row" data-pcat="ops">
-              <div class="al-mod-top"><h3>ShieldGuard Headers</h3><span class="al-mod-code">security-headers</span></div>
-              <p>Enforces <code>X-Content-Type-Options</code>, <code>X-Frame-Options</code>, <code>Referrer-Policy</code>, and <code>Permissions-Policy</code>.</p>
-            </article>
-
-            <article class="al-mod-row" data-pcat="ops">
-              <div class="al-mod-top"><h3>Shutter 503 Mode</h3><span class="al-mod-code">maintenance-mode</span></div>
-              <p>Returns an HTTP 503 maintenance screen to guests while signed-in administrators keep editing live.</p>
-            </article>
+            <div class="al-pi-foot" id="piFoot">
+              <span style="font-size:13px;color:var(--wp-muted);">Toggle anytime inside <strong>Admin &rarr; Plugins</strong> or via <strong>MCP</strong>.</span>
+              <a href="/downloads/alates-studio-plugin.zip" id="piAction" class="al-btn al-btn-outline al-btn-sm">Download Claude Plugin (.zip) &darr;</a>
+            </div>
           </div>
         </div>
       </div>
@@ -551,12 +532,139 @@ cd alates &amp;&amp; ./bin/alates</pre>
       });
     }
 
-    function filterPlugins(cat, btn) {
-      document.querySelectorAll('#pluginsFilter .al-ptab').forEach(b => b.classList.remove('active'));
+    const NATIVE_PLUGINS = {
+      'sayap': {
+        cat: 'Visual Builder',
+        title: 'Sayap Visual Builder',
+        desc: 'Drag-and-drop page studio built directly into Alates Admin. Arrange heroes, multi-column grids, TinyMCE 6 rich-text blocks, cards, videos, and custom HTML with live viewport previews and instant Undo/Redo.',
+        specs: [['Block Library', '20+ responsive visual blocks'], ['Workspace', 'Navigator layer tree & Undo/Redo'], ['Rich Editor', 'Self-hosted TinyMCE 6 built in']],
+        prevTitle: 'Sayap JSON Block Structure',
+        status: 'Default: Active',
+        code: '{\n  "type": "hero",\n  "props": {\n    "title": "Build Websites Without Legacy Bloat",\n    "buttonText": "Get Started",\n    "align": "center"\n  }\n}'
+      },
+      'claude-ai': {
+        cat: 'AI Studio',
+        title: 'Claude Studio AI',
+        desc: 'Generate or update full pages, themes, and navigation menus using plain English. Works with Anthropic API keys, the zero-cost Claude.ai Chat Bridge, or Remote MCP tools directly from Claude.',
+        specs: [['Integration', 'API Key, Chat Bridge & MCP'], ['Endpoints', 'POST /mcp (JSON-RPC 2.0)'], ['Plugin Pack', 'Downloadable .zip for Claude.ai']],
+        prevTitle: 'Remote MCP Tool Call',
+        status: 'Default: Active',
+        code: 'POST /mcp -> tools/call\n{\n  "name": "create_sayap_page",\n  "arguments": { "title": "Pricing", "prompt": "3-tier SaaS pricing layout" }\n}'
+      },
+      'seo-sitemap': {
+        cat: 'Search & Schema',
+        title: 'Radar SEO & Sitemaps',
+        desc: 'Built-in search optimization with real-time Google SERP previews, canonical links, Open Graph and Twitter Cards, Schema.org JSON-LD structured output, plus dynamic XML sitemaps and robots rules.',
+        specs: [['Routes', '/sitemap.xml & /robots.txt'], ['Structured Data', 'Automatic Schema.org JSON-LD'], ['Editor', 'Live SERP snippet & keyword check']],
+        prevTitle: 'Generated Head Metadata',
+        status: 'Default: Active',
+        code: '<meta property="og:type" content="article">\n<script type="application/ld+json">\n  { "@context": "https://schema.org", "@type": "Article" }\n<\/script>'
+      },
+      'rss-feed': {
+        cat: 'Syndication',
+        title: 'Beacon RSS 2.0',
+        desc: 'Automatically publishes standards-compliant RSS 2.0 XML feeds for every published post and injects auto-discovery link tags into public page heads.',
+        specs: [['Feed Routes', '/feed & /rss.xml'], ['Discovery', 'Automatic <link rel="alternate">'], ['Dependencies', 'Zero external libraries']],
+        prevTitle: 'GET /feed (XML Output)',
+        status: 'Default: Active',
+        code: '<rss version="2.0">\n  <channel>\n    <title>Alates Editorial Feed</title>\n    <link>https://yoursite.alates.org/feed</link>\n  </channel>\n</rss>'
+      },
+      'social-share': {
+        cat: 'Audience Growth',
+        title: 'SpreadBar Social',
+        desc: 'Clean, zero-tracker share bar appended below published articles for X, LinkedIn, WhatsApp, and one-click URL copy—with zero third-party tracking scripts.',
+        specs: [['Networks', 'X, LinkedIn, WhatsApp & Copy Link'], ['Privacy', 'Zero cookies or external scripts'], ['Placement', 'Automatic post footer injection']],
+        prevTitle: 'Rendered Article Share Actions',
+        status: 'Default: Active',
+        code: '<div class="al-share-bar">\n  Share: [ X ]  [ LinkedIn ]  [ WhatsApp ]  [ Copy Link ]\n</div>'
+      },
+      'table-of-contents': {
+        cat: 'Editorial UX',
+        title: 'Compass Outline',
+        desc: 'Parses H2 and H3 headings in long-form posts at render time and inserts an anchored jump-link outline so readers can scan and navigate sections effortlessly.',
+        specs: [['Parsing', 'Automatic H2 & H3 heading extraction'], ['Links', 'Slugified anchor IDs per section'], ['Render Hook', 'Server-side content filter']],
+        prevTitle: 'Auto-Generated Article Outline',
+        status: 'Default: Active',
+        code: 'Table of Contents\n  • 1. Single-Binary Architecture (#single-binary)\n  • 2. Configuring Themes & Menus (#themes-menus)\n  • 3. Headless JSON API v1 (#headless-api)'
+      },
+      'code-highlight': {
+        cat: 'Developer Experience',
+        title: 'PrismSlate Code',
+        desc: 'Applies crisp dark-mode contrast, monospace typography, and clean horizontal overflow containment to preformatted code blocks without heavy client JS bundles.',
+        specs: [['Styling', 'Offline dark slate CSS theme'], ['Targets', '<pre> and inline <code> tags'], ['Bundle Cost', 'Zero client JS required']],
+        prevTitle: 'Styled Technical Snippet',
+        status: 'Default: Active',
+        code: '$ curl -fsSL https://raw.githubusercontent.com/alatesorg/alates/main/install.sh | bash\n$ ./bin/alates   # Listening on :8080 (SQLite WAL ready)'
+      },
+      'contact-form': {
+        cat: 'Lead Capture',
+        title: 'Relay Forms & Inbox',
+        desc: 'Drop an interactive contact form onto any Sayap page via visual blocks or shortcode, store visitor inquiries safely in SQLite, and review every submission inside Admin Inbox.',
+        specs: [['Storage', 'Persisted in embedded SQLite'], ['Validation', 'Rate-limited & sanitized inputs'], ['Management', 'Built-in Admin Messages inbox']],
+        prevTitle: 'POST /api/contact -> SQLite Inbox',
+        status: 'Default: Active',
+        code: '{\n  "status": "saved",\n  "inbox_id": 42,\n  "message": "Thanks! Your inquiry has been received."\n}'
+      },
+      'reading-time': {
+        cat: 'Reader Metrics',
+        title: 'Tempo Read Meter',
+        desc: 'Calculates estimated reading duration automatically from article word count and displays a minimal clock badge next to post metadata.',
+        specs: [['Speed Basis', '200 words/minute average'], ['Iconography', 'Inline lightweight SVG clock'], ['Output', 'Shown on blog archive & post header']],
+        prevTitle: 'Post Metadata Badge',
+        status: 'Default: Active',
+        code: 'Published Dec 7, 2026  •  Guides  •  ⏱ 4 min read'
+      },
+      'custom-css': {
+        cat: 'Appearance & Styling',
+        title: 'Palette Custom CSS',
+        desc: 'Add safe site-wide CSS overrides directly from Appearance & Settings to fine-tune fonts, spacing, and brand colors without recompiling theme templates.',
+        specs: [['Scope', 'Injected into public <head>'], ['Safety', 'HTML tag-escaped output'], ['Workflow', 'Saved in SQLite site_settings']],
+        prevTitle: 'Site Settings Custom Stylesheet',
+        status: 'Default: Active',
+        code: ':root {\n  --brand-accent: #2563eb;\n}\n.hero-title { letter-spacing: -0.03em; }'
+      },
+      'security-headers': {
+        cat: 'Protection',
+        title: 'ShieldGuard Headers',
+        desc: 'Middleware layer that attaches strict browser hardening headers to every HTTP response served by Alates.',
+        specs: [['Content Sniffing', 'X-Content-Type-Options: nosniff'], ['Clickjacking', 'X-Frame-Options: SAMEORIGIN'], ['Privacy', 'Strict Referrer & Permissions Policy']],
+        prevTitle: 'HTTP Response Headers Middleware',
+        status: 'Default: Active',
+        code: 'X-Content-Type-Options: nosniff\nX-Frame-Options: SAMEORIGIN\nReferrer-Policy: strict-origin-when-cross-origin'
+      },
+      'maintenance-mode': {
+        cat: 'Site Operations',
+        title: 'Shutter 503 Mode',
+        desc: 'Flip maintenance mode on during migrations or redesigns: public visitors see a clean HTTP 503 status screen with Retry-After header while signed-in admins keep full site access.',
+        specs: [['Status Code', 'HTTP 503 Service Unavailable'], ['Admin Bypass', 'Logged-in editors preview normally'], ['Activation', 'One-click toggle in Plugins']],
+        prevTitle: 'Public Visitor Response (When Enabled)',
+        status: 'Default: Toggleable (Off)',
+        code: 'HTTP/1.1 503 Service Unavailable\nRetry-After: 3600\nContent-Type: text/html; charset=utf-8'
+      }
+    };
+
+    function selectPlugin(key, btn) {
+      const d = NATIVE_PLUGINS[key];
+      if (!d) return;
+      document.querySelectorAll('#pluginNav .al-pi-btn').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
-      document.querySelectorAll('#pluginsGrid .al-mod-row').forEach(row => {
-        row.hidden = cat !== 'all' && row.dataset.pcat !== cat;
+      document.getElementById('piCat').textContent = d.cat;
+      document.getElementById('piSlug').textContent = 'slug: ' + key;
+      document.getElementById('piTitle').textContent = d.title;
+      document.getElementById('piDesc').textContent = d.desc;
+      const specsUl = document.getElementById('piSpecs');
+      specsUl.textContent = '';
+      d.specs.forEach(([label, val]) => {
+        const li = document.createElement('li');
+        const sp = document.createElement('span');
+        sp.textContent = label;
+        li.appendChild(sp);
+        li.appendChild(document.createTextNode(val));
+        specsUl.appendChild(li);
       });
+      document.getElementById('piPrevTitle').textContent = d.prevTitle;
+      document.getElementById('piStatus').textContent = d.status;
+      document.getElementById('piCode').textContent = d.code;
     }
 
     function openDemo(url, name) {

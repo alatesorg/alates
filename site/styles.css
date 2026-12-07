@@ -250,119 +250,193 @@ h1, h2, h3, h4 { letter-spacing: -0.025em; margin-top: 0; color: var(--wp-ink); 
   .al-nav { display: none; }
 }
 
-/* Built-In Core Modules (Editorial Index Layout) */
+/* Built-In Native Plugins Interactive Split Preview */
 .al-plugins-sec {
   background: #ffffff;
   border-bottom: 1px solid var(--wp-border);
 }
-.al-plugins-split {
+.al-pi-shell {
   display: grid;
-  grid-template-columns: 330px minmax(0, 1fr);
-  gap: 56px;
-  align-items: start;
+  grid-template-columns: 350px minmax(0, 1fr);
+  border: 1px solid var(--wp-border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 12px 32px rgba(16, 21, 23, 0.05);
 }
-.al-plugins-aside {
-  position: sticky;
-  top: 96px;
+.al-pi-nav {
+  background: var(--wp-surface);
+  border-right: 1px solid var(--wp-border);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
-.al-plugins-kicker {
-  display: block;
-  font-size: 12px;
+.al-pi-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--wp-text);
+  transition: background .12s, border-color .12s, color .12s;
+}
+.al-pi-btn:hover {
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--wp-ink);
+}
+.al-pi-btn.active {
+  background: #ffffff;
+  border-color: var(--wp-border);
+  color: var(--wp-ink);
+  box-shadow: 0 1px 3px rgba(16, 21, 23, 0.06);
+}
+.al-pi-idx {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  color: #94a3b8;
+  width: 20px;
+  flex-shrink: 0;
+}
+.al-pi-btn.active .al-pi-idx {
+  color: var(--wp-blue);
   font-weight: 600;
-  color: var(--wp-muted);
+}
+.al-pi-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  flex: 1;
+}
+.al-pi-arrow {
+  font-size: 13px;
+  color: var(--wp-blue);
+  opacity: 0;
+  transition: opacity .12s;
+}
+.al-pi-btn.active .al-pi-arrow { opacity: 1; }
+
+.al-pi-stage {
+  padding: 36px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+.al-pi-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
   margin-bottom: 10px;
 }
-.al-plugins-aside h2 {
-  font-size: clamp(26px, 2.8vw, 34px);
-  line-height: 1.18;
-  letter-spacing: -0.025em;
-  margin-bottom: 14px;
+.al-pi-cat {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--wp-blue);
 }
-.al-plugins-aside p {
-  margin: 0 0 24px;
-  font-size: 14.5px;
+.al-pi-slug {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--wp-muted);
+  background: var(--wp-surface);
+  border: 1px solid var(--wp-border);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+.al-pi-stage h3 {
+  font-size: 26px;
+  margin: 0 0 10px;
+  color: var(--wp-ink);
+}
+.al-pi-desc {
+  margin: 0 0 22px;
+  font-size: 15px;
   line-height: 1.65;
   color: var(--wp-muted);
 }
-.al-plugins-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 14px;
-  border-bottom: 1px solid var(--wp-border);
-  margin-bottom: 20px;
-}
-.al-ptab {
-  background: none;
-  border: none;
-  border-bottom: 2px solid transparent;
-  padding: 8px 0;
-  margin-bottom: -1px;
-  font-family: inherit;
-  font-size: 12.5px;
-  font-weight: 600;
-  white-space: nowrap;
-  color: var(--wp-muted);
-  cursor: pointer;
-  transition: color .15s, border-color .15s;
-}
-.al-ptab:hover { color: var(--wp-ink); }
-.al-ptab.active { color: var(--wp-ink); border-bottom-color: var(--wp-ink); }
-.al-plugins-link {
-  display: inline-block;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--wp-blue);
-  text-decoration: none;
-}
-.al-plugins-link:hover { text-decoration: underline; }
-
-.al-mod-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 40px;
-}
-.al-mod-row {
-  padding: 20px 0;
-  border-top: 1px solid var(--wp-border);
-}
-.al-mod-row[hidden] { display: none; }
-.al-mod-top {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 6px;
-}
-.al-mod-top h3 {
-  font-size: 15.5px;
-  font-weight: 600;
+.al-pi-specs {
+  list-style: none;
   margin: 0;
-  letter-spacing: -0.015em;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.al-pi-specs li {
+  background: var(--wp-surface);
+  border: 1px solid var(--wp-border);
+  border-radius: 6px;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.45;
   color: var(--wp-ink);
 }
-.al-mod-code {
+.al-pi-specs li span {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--wp-muted);
+  margin-bottom: 4px;
+}
+.al-pi-preview {
+  background: #101517;
+  color: #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #2c3338;
+}
+.al-pi-prev-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 16px;
+  background: #1d2327;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   font-family: "IBM Plex Mono", ui-monospace, monospace;
   font-size: 11.5px;
-  color: #78716c;
-  flex-shrink: 0;
+  color: #94a3b8;
 }
-.al-mod-row p {
+.al-pi-prev-pre {
   margin: 0;
-  font-size: 13.5px;
-  line-height: 1.6;
-  color: var(--wp-muted);
+  padding: 18px 20px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #cbd5e1;
+  white-space: pre-wrap;
+  overflow-x: auto;
 }
-.al-mod-row a {
-  color: var(--wp-blue);
-  text-decoration: none;
-  font-weight: 500;
+.al-pi-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 6px;
 }
-.al-mod-row a:hover { text-decoration: underline; }
 
 @media (max-width: 960px) {
-  .al-plugins-split { grid-template-columns: 1fr; gap: 28px; }
-  .al-plugins-aside { position: static; }
-}
-@media (max-width: 620px) {
-  .al-mod-grid { grid-template-columns: 1fr; }
+  .al-pi-shell { grid-template-columns: 1fr; }
+  .al-pi-nav {
+    border-right: none;
+    border-bottom: 1px solid var(--wp-border);
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 6px;
+  }
+  .al-pi-btn { width: auto; flex-shrink: 0; padding: 8px 12px; }
+  .al-pi-arrow { display: none; }
+  .al-pi-stage { padding: 24px 20px; }
+  .al-pi-specs { grid-template-columns: 1fr; }
 }
