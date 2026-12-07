@@ -1,7 +1,4 @@
 *.min.js linguist-vendored
 *.min.css linguist-vendored
 site/assets/** linguist-vendored
-site/assets/js/* linguist-vendored
-site/assets/css/* linguist-vendored
 site/demos/** linguist-vendored
-site/demos/*/* linguist-vendored
