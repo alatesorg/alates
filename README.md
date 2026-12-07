@@ -22,7 +22,7 @@
   <img src="./site/assets/demos/hero-conseil.jpg" alt="Alates Conseil BizPro Showcase" width="760" />
 </p>
 
-Official website & live showcase: **[alates.org](https://alates.org)**
+Official website & live showcase: **[alates.org](https://alates.org)** &middot; Source & releases: **[github.com/alatesorg/alates](https://github.com/alatesorg/alates)**
 
 ---
 
