@@ -631,8 +631,8 @@ if (preg_match('#^/(?:admin|al-admin|al-login)/?$#', $reqUri)) {
   <div class="gp-modal-backdrop" id="gpMediaModal" hidden><div class="gp-modal"><div class="gp-modal-head"><h3>Select or Upload Media</h3><button class="gp-btn gp-btn-sm gp-btn-ghost" onclick="GP.closeMediaModal()">✕</button></div><div class="gp-modal-body" id="gpMediaModalBody"></div></div></div>
   <div class="gp-toast" id="gpToast"></div>
   <script src="/static/vendor/tinymce/tinymce.min.js"></script>
-  <script src="/static/js/builder.js"></script>
-  <script src="/static/js/admin.js"></script>
+  <script src="/static/js/builder.min.js"></script>
+  <script src="/static/js/admin.min.js"></script>
 </body>
 </html>
 <?php
