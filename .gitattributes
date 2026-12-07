@@ -1,8 +1,10 @@
-# Treat vendored libraries and synced cloud mirrors/demos cleanly for GitHub Linguist
 *.min.js linguist-vendored
 *.min.css linguist-vendored
-site/assets/vendor/** linguist-vendored
-site/assets/js/** linguist-generated
-site/assets/css/** linguist-generated
+site/assets/vendor/* linguist-vendored
+site/assets/vendor/*/* linguist-vendored
+site/assets/vendor/*/*/* linguist-vendored
+site/assets/js/*.js linguist-generated
+site/assets/css/*.css linguist-generated
 site/assets/themes.css linguist-generated
-site/demos/** linguist-generated
+site/demos/*/*.html linguist-generated
+site/demos/*/*/*.html linguist-generated
